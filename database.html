@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Database ID · Dzerofour Project</title>
+<meta name="description" content="Team and player IDs in Dzerofour Patch. Search a name or ID, then copy it. Free.">
+<meta property="og:title" content="Database ID · Dzerofour Project">
+<meta property="og:image" content="https://priskojrmod.github.io/assets/logo/d04-icon-512.png">
+<meta property="og:url" content="https://priskojrmod.github.io/database.html">
+<meta name="theme-color" content="#141414">
+<link rel="icon" href="assets/logo/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/logo/d04-icon-32.png">
+<link rel="apple-touch-icon" href="assets/logo/d04-icon-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+/* database · hero */
+.bh{position:relative;overflow:hidden;padding:clamp(56px,7vw,100px) 0 clamp(32px,4vw,48px)}
+.bh .g1{width:50vw;height:36vw;right:-10vw;top:-10vw;background:radial-gradient(circle,rgba(157,255,200,.12),transparent 65%)}
+.bh .g2{width:40vw;height:30vw;left:-12vw;top:-10vw;background:radial-gradient(circle,rgba(120,112,100,.16),transparent 70%)}
+.bhin{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:32px 60px;flex-wrap:wrap}
+.free{display:inline-flex;align-items:center;margin-left:12px;vertical-align:middle;height:26px;padding:0 11px;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--on-mint);background:linear-gradient(180deg,#c4ffdf,#5fd69a)}
+.bh h1{margin:22px 0 0;font-size:clamp(44px,5.8vw,90px);line-height:.98;font-weight:500;letter-spacing:-.035em;max-width:13ch;text-wrap:balance}
+.bh .lead{margin:22px 0 0;font-size:clamp(16px,1.4vw,19px);color:var(--tx2);max-width:46ch}
+.bst{display:flex;gap:clamp(24px,3vw,48px);margin:0;padding:0;list-style:none}
+.bst b{display:block;font-size:clamp(32px,3.2vw,48px);font-weight:600;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums}
+.bst span{display:block;margin-top:8px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--tx2)}
+.upd{display:flex;align-items:center;gap:8px;margin-top:20px;font-size:13.5px;color:var(--tx3)}
+.upd::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--mint3);box-shadow:0 0 0 4px rgba(46,230,176,.15)}
+
+/* search */
+.sbx{position:relative;border-radius:24px;padding:1px;background:linear-gradient(150deg,rgba(157,255,200,.5),rgba(255,255,255,.06) 40%,rgba(255,255,255,.05) 70%,rgba(157,255,200,.3))}
+.sbx>div{border-radius:23px;padding:clamp(14px,1.6vw,20px);background:radial-gradient(120% 140% at 0% 0%,#1b211e 0%,#141514 55%,#111 100%)}
+.srow{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.sin{position:relative;flex:1 1 320px}
+.sin svg{position:absolute;left:20px;top:50%;width:20px;height:20px;transform:translateY(-50%);color:var(--mint)}
+.sin input{width:100%;height:58px;padding:0 54px 0 54px;border-radius:16px;border:1px solid rgba(255,255,255,.12);background:#0d0e0d;color:var(--tx);font:inherit;font-size:17px;outline:none;transition:border-color .2s,box-shadow .2s}
+.sin input::placeholder{color:var(--tx3)}
+.sin input:focus{border-color:rgba(157,255,200,.6);box-shadow:0 0 0 4px rgba(157,255,200,.08)}
+.sin input::-webkit-search-cancel-button{display:none}
+.sx{position:absolute;right:12px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;display:none;place-items:center;color:var(--tx2);font-size:20px;line-height:1}
+.sx:hover{color:var(--tx);background:rgba(255,255,255,.06)}
+.sin.has .sx{display:grid}
+.seg{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
+.seg button{height:42px;padding:0 18px;border-radius:999px;font-size:13.5px;font-weight:500;color:var(--tx2);transition:background .2s,color .2s}
+.seg button:hover{color:var(--tx)}
+.seg button[aria-pressed=true]{background:linear-gradient(180deg,#c4ffdf,#45c28a);color:var(--on-mint)}
+.res{margin-top:14px;border-top:1px solid rgba(255,255,255,.07);padding-top:10px}
+.res[hidden]{display:none}
+.rh{display:flex;justify-content:space-between;gap:12px;padding:4px 6px 10px;font-size:13px;color:var(--tx3)}
+.rl{display:grid;gap:4px;max-height:min(460px,60vh);overflow:auto;padding-right:4px}
+.ri{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:14px;padding:10px 12px;border-radius:12px;transition:background .15s}
+.ri:hover{background:rgba(255,255,255,.04)}
+.ty{font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:4px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.18);color:var(--tx2);min-width:64px;text-align:center}
+.ty.t{border-color:rgba(157,255,200,.45);color:var(--mint)}
+.ri .nm{font-size:15.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ri .nm mark{background:none;color:var(--mint);font-weight:600}
+.ri small{display:block;margin-top:2px;font-size:12.5px;color:var(--tx3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ri small a{color:var(--tx2)}.ri small a:hover{color:var(--mint)}
+.none{padding:24px 6px;text-align:center;color:var(--tx3)}
+
+/* ID pill: click to copy */
+.id{display:inline-flex;align-items:center;gap:8px;flex-shrink:0;min-width:max-content;white-space:nowrap;height:32px;padding:0 10px 0 12px;border-radius:10px;font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.01em;
+  background:rgba(157,255,200,.07);border:1px solid rgba(157,255,200,.22);color:var(--tx);transition:background .15s,border-color .15s}
+.id svg{width:14px;height:14px;color:var(--mint);opacity:.75}
+.id:hover{background:rgba(157,255,200,.14);border-color:rgba(157,255,200,.5)}
+.id.ok{background:linear-gradient(180deg,#c4ffdf,#5fd69a);color:var(--on-mint);border-color:transparent}
+.id.ok svg{color:var(--on-mint);opacity:1}
+
+/* explorer */
+.ex{display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr) minmax(0,1.25fr);gap:14px;margin-top:20px;align-items:start}
+.pn{border-radius:22px;background:linear-gradient(160deg,#171716,#111);border:1px solid rgba(255,255,255,.08);overflow:hidden}
+.ph2{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 18px;border-bottom:1px solid rgba(255,255,255,.07);min-height:64px}
+.ph2 h2{margin:0;font-size:17px;font-weight:500;letter-spacing:-.005em;line-height:1.25;min-width:0}
+.ph2 h2 small{display:block;margin-top:2px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--tx3);font-weight:500}
+.ph2 .k{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--tx3);white-space:nowrap}
+.sc{max-height:min(640px,72vh);overflow:auto;overscroll-behavior:contain}
+.sc::-webkit-scrollbar{width:8px}.sc::-webkit-scrollbar-thumb{background:rgba(255,255,255,.12);border-radius:8px}
+
+.gp{border-bottom:1px solid rgba(255,255,255,.05)}
+.gp>button{display:flex;justify-content:space-between;align-items:center;width:100%;padding:14px 18px;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--tx2);text-align:left}
+.gp>button:hover{color:var(--tx)}
+.gp>button i{width:9px;height:9px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .2s}
+.gp.open>button{color:var(--mint)}
+.gp.open>button i{transform:rotate(225deg) translateY(-1px)}
+.gp ul{list-style:none;margin:0;padding:0 8px 10px;display:none}
+.gp.open ul{display:grid;gap:2px}
+.cb{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:9px 12px;border-radius:10px;font-size:14.5px;text-align:left;color:var(--tx2);transition:background .15s,color .15s}
+.cb:hover{background:rgba(255,255,255,.04);color:var(--tx)}
+.cb small{font-size:12px;color:var(--tx3);font-variant-numeric:tabular-nums}
+.cb[aria-current=true]{background:rgba(157,255,200,.1);color:var(--tx)}
+.cb[aria-current=true] small{color:var(--mint)}
+
+.tl{list-style:none;margin:0;padding:8px}
+.tb{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:6px 6px 6px 12px;border-radius:12px;transition:background .15s}
+.tb:hover{background:rgba(255,255,255,.035)}
+.tb[aria-current=true]{background:rgba(157,255,200,.09);box-shadow:inset 3px 0 0 var(--mint)}
+.tb>button:not(.id){display:block;text-align:left;min-width:0;padding:6px 0}
+.tb>button:not(.id) b{display:block;font-size:15px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb>button:not(.id) small{display:block;margin-top:2px;font-size:12.5px;color:var(--tx3)}
+
+.sqh{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid rgba(255,255,255,.07)}
+.sqh input{flex:1 1 160px;height:40px;padding:0 14px;border-radius:12px;border:1px solid rgba(255,255,255,.12);background:#0d0e0d;color:var(--tx);font:inherit;font-size:14px;outline:none}
+.sqh input:focus{border-color:rgba(157,255,200,.5)}
+.ca{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px;border-radius:12px;font-size:13px;font-weight:500;color:var(--mint);border:1px solid rgba(157,255,200,.35);background:rgba(157,255,200,.05);transition:background .15s}
+.ca:hover{background:rgba(157,255,200,.12)}
+.ca svg{width:15px;height:15px}
+.pt{width:100%;border-collapse:collapse;font-size:14.5px}
+.pt th{position:sticky;top:0;z-index:1;padding:10px 18px;text-align:left;font-size:11.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--tx3);background:#141414;border-bottom:1px solid rgba(255,255,255,.07)}
+.pt td{padding:7px 18px;border-bottom:1px solid rgba(255,255,255,.04)}
+.pt tr:hover td{background:rgba(255,255,255,.025)}
+.pt td:first-child{width:44px;color:var(--tx3);font-variant-numeric:tabular-nums;font-size:13px}
+.pt td:last-child{width:1%;white-space:nowrap}
+.more{display:block;width:calc(100% - 36px);margin:14px 18px 18px;height:44px;border-radius:12px;border:1px dashed rgba(255,255,255,.2);color:var(--tx2);font-size:14px}
+.more:hover{border-color:var(--mint);color:var(--mint)}
+.empty{padding:48px 24px;text-align:center;color:var(--tx3);font-size:15px}
+.empty svg{display:block;margin:0 auto 14px;width:30px;height:30px;color:rgba(157,255,200,.5)}
+
+.dnote{display:flex;align-items:center;gap:10px;margin-top:18px;font-size:14px;color:var(--tx3)}
+.dnote svg{color:var(--mint)}
+
+/* toast */
+.toast{position:fixed;left:50%;bottom:28px;z-index:60;transform:translate(-50%,20px);opacity:0;pointer-events:none;display:flex;align-items:center;gap:10px;height:46px;padding:0 20px;border-radius:999px;
+  background:#16201b;border:1px solid rgba(157,255,200,.4);color:var(--tx);font-size:14.5px;box-shadow:0 20px 50px -20px rgba(0,0,0,1);transition:opacity .25s,transform .25s}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.toast svg{color:var(--mint)}
+
+@media (max-width:1100px){
+.ex{grid-template-columns:minmax(0,240px) minmax(0,1fr)}
+.ex>.pn:last-child{grid-column:1/-1}
+}
+@media (max-width:760px){
+.ex{grid-template-columns:minmax(0,1fr)}
+.sc{max-height:none}
+#gpn .sc{max-height:340px}
+#tpn .sc{max-height:420px}
+.seg{width:100%}.seg button{flex:1;padding:0 10px}
+.bst{width:100%;justify-content:space-between}
+.pt td,.pt th{padding-left:12px;padding-right:12px}
+.ri{grid-template-columns:minmax(0,1fr) auto}.ri .ty{display:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="srch" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20.5 20.5l-4.5-4.5"/></symbol>
+<symbol id="copy" viewBox="0 0 24 24"><rect x="8.5" y="8.5" width="12" height="12" rx="2.5"/><path d="M15.5 8.5V6a2.5 2.5 0 0 0-2.5-2.5H6A2.5 2.5 0 0 0 3.5 6v7A2.5 2.5 0 0 0 6 15.5h2.5"/></symbol>
+<symbol id="chk" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.8v.01"/></symbol>
+<symbol id="pick" viewBox="0 0 24 24"><path d="M4 6h16M4 12h10M4 18h7"/><path d="M17 15l3 3-3 3"/></symbol>
+<symbol id="wa" viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9.5 9.5c.3 1.6 1.4 3 3 3.9l1-.9 1.6.8c-.2 1-1 1.6-2 1.5-2.6-.4-4.6-2.4-5-5-.1-1 .5-1.8 1.5-2l.8 1.6z"/></symbol>
+<symbol id="fb" viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></symbol>
+<symbol id="gh" viewBox="0 0 24 24"><path d="M9 19c-4 1.4-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.9-2.4c3-.3 6-1.4 6-6.5a5 5 0 0 0-1.4-3.5 4.6 4.6 0 0 0-.1-3.5s-1.1-.3-3.6 1.4a12.4 12.4 0 0 0-6.5 0C6 1.3 4.9 1.6 4.9 1.6a4.6 4.6 0 0 0-.1 3.5A5 5 0 0 0 3.4 8.6c0 5 3 6.2 6 6.5a3 3 0 0 0-.9 2.4V21"/></symbol>
+<symbol id="d04" viewBox="0 0 2475 1075"><path fill-rule="evenodd" d="M0 0H727.5A537.5 537.5 0 0 1 727.5 1075H241A80 80 0 0 1 161 995V178C161 55.24 50 0 0 0ZM457 296V779H727.5A241.5 241.5 0 0 0 727.5 296Z"/><path d="M1088.5 40.22A537.5 537.5 0 1 1 1088.5 1034.78A614.5 614.5 0 0 0 1292.56 779A241.5 241.5 0 0 0 1534 537.5A241.5 241.5 0 0 0 1292.56 296A614.5 614.5 0 0 0 1088.5 40.22Z"/><path d="M2031 148A148 148 0 0 1 2327 148V927A148 148 0 0 1 2031 927Z"/><path d="M1906.09 571H2327A148 148 0 0 1 2327 867H1811.19A614.5 614.5 0 0 0 1906.09 571Z"/></symbol>
+</svg>
+
+<header class="hdr" id="hdr">
+  <div class="bar">
+    <a class="logo" href="./" aria-label="Dzerofour Project"><span class="badge"><svg class="mark"><use href="#d04"/></svg></span><span class="word">Dzerofour</span></a>
+    <nav class="nav" aria-label="Main menu">
+      <a href="./#top" data-k="home">Home</a>
+      <a href="patchoverhaul.html" data-k="patch">Patch</a>
+      <a href="toolkit.html" data-k="toolkit">Toolkit</a>
+      <a href="./#updates" data-k="updates">Updates</a>
+      <a href="database.html" data-k="dbid">Database ID</a>
+    </nav>
+    <div class="hr">
+      <button class="lang" id="lang" type="button" aria-label="Ganti ke Bahasa Indonesia">ID</button>
+      <a class="cta gold" href="member.html" data-k="cta">Become a member</a>
+      <button class="menu" id="menuB" type="button" aria-label="Open menu" aria-expanded="false"><i></i></button>
+    </div>
+  </div>
+  <div class="drop" id="drop">
+    <a href="./#top" data-k="home">Home</a>
+    <a href="patchoverhaul.html" data-k="patch">Patch</a>
+    <a href="toolkit.html" data-k="toolkit">Toolkit</a>
+    <a href="./#updates" data-k="updates">Updates</a>
+    <a href="database.html" data-k="dbid">Database ID</a>
+    <a class="cta gold" href="member.html" data-k="cta">Become a member</a>
+  </div>
+</header>
+
+<main>
+<section class="bh" id="top">
+  <div class="glow g1"></div><div class="glow g2"></div><div class="grain"></div>
+  <div class="wrap bhin">
+    <div>
+      <span class="eyebrow">Database ID</span><span class="free" data-k="free">Free</span>
+      <h1 data-kh="dH1">Every ID, <span class="mint-t">one search away.</span></h1>
+      <p class="lead" data-k="dP">Team and player IDs in Dzerofour Patch. Search a name or an ID, then tap it to copy.</p>
+      <p class="upd" id="upd"></p>
+    </div>
+    <ul class="bst" id="bst"></ul>
+  </div>
+</section>
+
+<section class="sec" id="find" style="padding-top:0">
+  <div class="wrap">
+    <div class="sbx"><div>
+      <div class="srow">
+        <label class="sin" id="sinW"><span class="sr" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)" data-k="sLbl">Search teams and players</span>
+          <svg class="ic"><use href="#srch"/></svg><input id="q" type="search" autocomplete="off" spellcheck="false"><button class="sx" id="qx" type="button" aria-label="Clear">×</button></label>
+        <div class="seg" id="seg" role="group"></div>
+      </div>
+      <div class="res" id="res" hidden><div class="rh" id="rh"></div><div class="rl" id="rl"></div></div>
+    </div></div>
+
+    <div class="ex">
+      <div class="pn" id="gpn"><div class="ph2"><h2 data-k="cH">Competitions</h2><span class="k" id="gk"></span></div><div class="sc" id="groups"></div></div>
+      <div class="pn" id="tpn"><div class="ph2"><h2 id="tH"></h2><span class="k" id="tk"></span></div><div class="sc" id="teams"></div></div>
+      <div class="pn" id="spn"><div class="ph2"><h2 id="sH"></h2><span id="sId"></span></div><div id="sqTools"></div><div class="sc" id="squad"></div></div>
+    </div>
+    <p class="dnote"><svg class="ic"><use href="#info"/></svg><span data-k="dN">Names and IDs only. The catalog is refreshed with every database release.</span></p>
+  </div>
+</section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"><svg class="ic"><use href="#chk"/></svg><span id="toastT"></span></div>
+
+<footer class="foot" id="community">
+  <div class="glow"></div>
+  <div class="wrap">
+    <div class="fcta"><div>
+      <div><h3 data-k="fH">Ready for the Overhaul Edition?</h3><p data-k="fP">One membership: the patch, the launcher and every update while you're active.</p></div>
+      <a class="cta gold" href="member.html" data-k="cta">Become a member</a>
+    </div></div>
+    <div class="fgrid">
+      <div class="fbrand">
+        <a class="logo" href="./" aria-label="Dzerofour Project"><span class="badge"><svg class="mark"><use href="#d04"/></svg></span><span class="word">Dzerofour</span></a>
+        <p data-k="fTag">Make your game dreams come true. A project by Prisko Jr Mod.</p>
+      </div>
+      <div class="fcol"><h4 data-k="fc1">Project</h4><ul>
+        <li><a href="patchoverhaul.html">Dzerofour Patch</a></li>
+        <li><a href="toolkit.html" data-k="toolkit">Toolkit</a></li>
+        <li><a href="#top" data-k="dbid">Database ID</a></li>
+      </ul></div>
+      <div class="fcol"><h4>Member</h4><ul>
+        <li><a class="g" href="member.html" data-k="fJoin">Join</a></li>
+        <li><a href="member.html#faq">FAQ</a></li>
+      </ul></div>
+      <div class="fcol"><h4 data-k="community">Community</h4><ul>
+        <li><a data-wa="wa" href="#"><svg><use href="#wa"/></svg>WhatsApp</a></li>
+        <li><a href="https://www.facebook.com/priskojrmod"><svg><use href="#fb"/></svg>Facebook</a></li>
+        <li><a href="https://github.com/priskojrmod"><svg><use href="#gh"/></svg>GitHub</a></li>
+      </ul></div>
+    </div>
+    <div class="fword" aria-hidden="true">DZEROFOUR</div>
+    <div class="fbot">
+      <p data-k="fLegal">© 2026 Dzerofour Project by Prisko Jr Mod. Fan-made, not affiliated with or endorsed by Konami or Electronic Arts. eFootball is a trademark of Konami Digital Entertainment. FC 27 is a trademark of Electronic Arts.</p>
+      <a class="totop" href="#top" aria-label="Back to top"><svg><use href="#arr"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+<script src="assets/data/database.js"></script>
+<script>
+{
+const {T,esc}=DZ,D=window.DATABASE_CATALOG||{groups:[],teams:{}};
+DZ.text({
+en:{free:"Free",dH1:'Every ID, <span class="mint-t">one search away.</span>',dP:"Team and player IDs in Dzerofour Patch. Search a name or an ID, then tap it to copy.",
+  sLbl:"Search teams and players",cH:"Competitions",dN:"Names and IDs only. The catalog is refreshed with every database release."},
+id:{free:"Gratis",dH1:'Semua ID, <span class="mint-t">tinggal cari.</span>',dP:"ID tim dan pemain di Dzerofour Patch. Cari nama atau ID, lalu ketuk untuk menyalin.",
+  sLbl:"Cari tim dan pemain",cH:"Kompetisi",dN:"Hanya nama dan ID. Katalog diperbarui setiap database baru dirilis."}});
+const X={teams:{en:"Teams",id:"Tim"},players:{en:"Players",id:"Pemain"},comps:{en:"Competitions",id:"Kompetisi"},all:{en:"All",id:"Semua"},
+  team:{en:"Team",id:"Tim"},player:{en:"Player",id:"Pemain"},ph:{en:"Search a team, a player or an ID",id:"Cari tim, pemain, atau ID"},
+  upd:{en:"Updated ",id:"Diperbarui "},found:{en:" results",id:" hasil"},first:{en:"Showing the first ",id:"Menampilkan "},of:{en:" of ",id:" dari "},
+  none:{en:"Nothing found. Try another name or ID.",id:"Tidak ada yang cocok. Coba nama atau ID lain."},
+  pickC:{en:"Pick a competition",id:"Pilih kompetisi"},pickT:{en:"Pick a team to see its players",id:"Pilih tim untuk melihat pemainnya"},
+  squad:{en:"Squad",id:"Skuad"},filter:{en:"Filter players",id:"Saring pemain"},copyAll:{en:"Copy all IDs",id:"Salin semua ID"},
+  copied:{en:"Copied ",id:"Disalin "},copiedN:{en:" IDs copied",id:" ID disalin"},more:{en:"Show more",id:"Tampilkan lebih banyak"},
+  name:{en:"Name",id:"Nama"},pl:{en:"players",id:"pemain"},alsoIn:{en:"also in ",id:"juga di "},copyId:{en:"Copy ID ",id:"Salin ID "},clear:{en:"Clear",id:"Hapus"}};
+
+/* indexes: every team, every player once (with the teams they play for), and the competitions of each team */
+const fold=s=>s.normalize("NFD").replace(/[̀-ͯ]/g,"").toLowerCase();
+const TEAMS=Object.entries(D.teams).map(([id,t])=>({id:+id,n:t.n,p:t.p,f:fold(t.n)}));
+const TBY=new Map(TEAMS.map(t=>[t.id,t]));
+const PL=new Map();
+TEAMS.forEach(t=>t.p.forEach(([id,n])=>{let p=PL.get(id);if(!p)PL.set(id,p={id,n,f:fold(n),t:[]});p.t.push(t.id)}));
+const PLAYERS=[...PL.values()];
+const COMPS=[];D.groups.forEach((g,gi)=>g.competitions.forEach(c=>COMPS.push({g:gi,n:c.name,t:c.teams})));
+const fmt=n=>n.toLocaleString(DZ.lang==="id"?"id-ID":"en-US");
+const fmtD=s=>{const d=new Date(s+"T00:00:00");return isNaN(d)?s:d.toLocaleDateString(DZ.lang==="id"?"id-ID":"en-GB",{day:"numeric",month:"long",year:"numeric"})};
+
+let comp=Math.max(0,COMPS.findIndex(c=>c.n==="Premier League")),team=null,mode="all",shown=150,sqf="";
+const openG=new Set([COMPS[comp]?COMPS[comp].g:0]);
+const idPill=(id,label)=>`<button class="id" type="button" data-copy="${id}" aria-label="${T(X.copyId)}${id}${label?" · "+esc(label):""}">${id}<svg class="ic"><use href="#copy"/></svg></button>`;
+
+/* copy to the clipboard, with a fallback for older browsers */
+const toast=document.getElementById("toast");let tt;
+const say=m=>{document.getElementById("toastT").textContent=m;toast.classList.add("on");clearTimeout(tt);tt=setTimeout(()=>toast.classList.remove("on"),1600)};
+const copy=async(text,btn,msg)=>{try{await navigator.clipboard.writeText(text)}catch(e){const a=document.createElement("textarea");a.value=text;a.style.position="fixed";a.style.opacity="0";document.body.appendChild(a);a.select();try{document.execCommand("copy")}catch(_){}a.remove()}
+  say(msg);if(btn&&btn.classList.contains("id")){btn.classList.add("ok");setTimeout(()=>btn.classList.remove("ok"),1200)}};
+document.addEventListener("click",e=>{const b=e.target.closest("[data-copy]");if(b){e.preventDefault();copy(b.dataset.copy,b,T(X.copied)+b.dataset.copy)}});
+
+/* explorer: competitions → teams → squad */
+const drawGroups=()=>{document.getElementById("gk").textContent=COMPS.length;
+  document.getElementById("groups").innerHTML=D.groups.map((g,gi)=>`<div class="gp${openG.has(gi)?" open":""}"><button type="button" data-g="${gi}" aria-expanded="${openG.has(gi)}">${esc(T(g.name))}<i></i></button><ul>`+
+    COMPS.map((c,ci)=>c.g!==gi?"":`<li><button class="cb" type="button" data-c="${ci}" aria-current="${ci===comp}"><span>${esc(c.n)}</span><small>${c.t.length}</small></button></li>`).join("")+`</ul></div>`).join("")};
+const drawTeams=()=>{const c=COMPS[comp];
+  document.getElementById("tH").innerHTML=c?`${esc(c.n)}<small>${esc(T(D.groups[c.g].name))}</small>`:esc(T(X.pickC));
+  document.getElementById("tk").textContent=c?c.t.length+" "+T(X.teams).toLowerCase():"";
+  document.getElementById("teams").innerHTML=c?`<ul class="tl">${c.t.map(id=>{const t=TBY.get(id);if(!t)return"";
+    return `<li class="tb" aria-current="${id===team}"><button type="button" data-t="${id}"><b>${esc(t.n)}</b><small>${fmt(t.p.length)} ${T(X.pl)}</small></button>${id?idPill(id,t.n):""}</li>`}).join("")}</ul>`:""};
+const drawSquad=()=>{const t=TBY.get(team),box=document.getElementById("squad"),tools=document.getElementById("sqTools");
+  if(!t){document.getElementById("sH").textContent=T(X.squad);document.getElementById("sId").innerHTML="";tools.innerHTML="";
+    box.innerHTML=`<div class="empty"><svg class="ic"><use href="#pick"/></svg>${T(X.pickT)}</div>`;return}
+  document.getElementById("sH").innerHTML=`${esc(t.n)}<small>${T(X.squad)} · ${fmt(t.p.length)} ${T(X.pl)}</small>`;
+  document.getElementById("sId").innerHTML=t.id?idPill(t.id,t.n):"";
+  if(!tools.firstChild){tools.innerHTML=`<div class="sqh"><input id="sqf" type="search" autocomplete="off"><button class="ca" type="button" id="cAll"><svg class="ic"><use href="#copy"/></svg><span></span></button></div>`;
+    document.getElementById("sqf").addEventListener("input",e=>{sqf=fold(e.target.value.trim());shown=150;drawRows()})}
+  const inp=document.getElementById("sqf");inp.placeholder=T(X.filter);inp.setAttribute("aria-label",T(X.filter));if(fold(inp.value.trim())!==sqf)inp.value="";
+  document.querySelector("#cAll span").textContent=T(X.copyAll);
+  drawRows()};
+const drawRows=()=>{const t=TBY.get(team);if(!t)return;
+  const rows=t.p.map((p,i)=>[i+1,p[0],p[1]]).filter(r=>!sqf||fold(r[2]).includes(sqf)||String(r[1]).startsWith(sqf));
+  const box=document.getElementById("squad");
+  box.innerHTML=rows.length?`<table class="pt"><thead><tr><th>#</th><th>${T(X.name)}</th><th>ID</th></tr></thead><tbody>`+
+    rows.slice(0,shown).map(r=>`<tr><td>${r[0]}</td><td>${esc(r[2])}</td><td>${idPill(r[1],r[2])}</td></tr>`).join("")+`</tbody></table>`+
+    (rows.length>shown?`<button class="more" type="button" id="more">${T(X.more)} (${fmt(rows.length-shown)})</button>`:""):`<div class="empty">${T(X.none)}</div>`;
+  document.getElementById("cAll").onclick=()=>copy(rows.map(r=>r[1]).join("\n"),null,fmt(rows.length)+T(X.copiedN))};
+
+const ex=document.querySelector(".ex"),narrow=()=>matchMedia("(max-width:760px)").matches;
+ex.addEventListener("click",e=>{
+  const g=e.target.closest("[data-g]");if(g){const i=+g.dataset.g;openG.has(i)?openG.delete(i):openG.add(i);drawGroups();return}
+  const c=e.target.closest("[data-c]");if(c){comp=+c.dataset.c;team=null;sqf="";drawGroups();drawTeams();drawSquad();document.getElementById("teams").scrollTop=0;if(narrow())document.getElementById("tpn").scrollIntoView({behavior:"smooth",block:"start"});return}
+  const t=e.target.closest("[data-t]");if(t)pickTeam(+t.dataset.t,true);
+  if(e.target.id==="more"){shown+=300;drawRows()}});
+const pickTeam=(id,fromList)=>{team=id;sqf="";shown=150;history.replaceState(null,"","#team="+id);drawTeams();drawSquad();document.getElementById("squad").scrollTop=0;
+  if(narrow()||!fromList)document.getElementById("spn").scrollIntoView({behavior:"smooth",block:"start"})};
+
+/* search: names fold accents, numbers match IDs from the start */
+const q=document.getElementById("q"),res=document.getElementById("res");
+const hl=(n,f)=>{if(!f||/^\d+$/.test(f))return esc(n);const i=fold(n).indexOf(f);return i<0?esc(n):esc(n.slice(0,i))+"<mark>"+esc(n.slice(i,i+f.length))+"</mark>"+esc(n.slice(i+f.length))};
+const compOf=tid=>{const i=COMPS.findIndex(c=>c.t.includes(tid));return i};
+const search=()=>{const raw=q.value.trim(),f=fold(raw);document.getElementById("sinW").classList.toggle("has",!!raw);
+  if(!f){res.hidden=true;return}
+  const num=/^\d+$/.test(f),hit=x=>num?String(x.id).startsWith(f):x.f.includes(f);
+  const rank=x=>{if(num)return String(x.id)===f?0:1;if(x.f===f)return 0;
+    const w=x.f.split(/[\s.\-']+/);return w.includes(f)?1:x.f.startsWith(f)?2:w.some(s=>s.startsWith(f))?3:4};
+  let list=[];
+  if(mode!=="players")list=list.concat(TEAMS.filter(t=>t.id&&hit(t)).map(t=>({k:"t",x:t})));
+  if(mode!=="teams")list=list.concat(PLAYERS.filter(hit).map(p=>({k:"p",x:p})));
+  list.sort((a,b)=>rank(a.x)-rank(b.x)||(a.k===b.k?0:a.k==="t"?-1:1)||a.x.n.localeCompare(b.x.n));
+  const max=60,shownL=list.slice(0,max);
+  document.getElementById("rh").innerHTML=`<span>${fmt(list.length)}${T(X.found)}</span>${list.length>max?`<span>${T(X.first)}${max}${T(X.of)}${fmt(list.length)}</span>`:""}`;
+  document.getElementById("rl").innerHTML=shownL.length?shownL.map(({k,x})=>k==="t"
+    ?`<div class="ri"><span class="ty t">${T(X.team)}</span><div><div class="nm"><a href="#team=${x.id}" data-open="${x.id}">${hl(x.n,f)}</a></div><small>${fmt(x.p.length)} ${T(X.pl)}</small></div>${idPill(x.id,x.n)}</div>`
+    :`<div class="ri"><span class="ty">${T(X.player)}</span><div><div class="nm">${hl(x.n,f)}</div><small>${x.t.slice(0,3).map(tid=>{const t=TBY.get(tid);return t?`<a href="#team=${tid}" data-open="${tid}">${esc(t.n)}</a>`:""}).join(" · ")}</small></div>${idPill(x.id,x.n)}</div>`).join("")
+    :`<div class="none">${T(X.none)}</div>`;
+  res.hidden=false};
+let qt;q.addEventListener("input",()=>{clearTimeout(qt);qt=setTimeout(search,120)});
+q.addEventListener("keydown",e=>{if(e.key==="Escape"){q.value="";search()}});
+document.getElementById("qx").addEventListener("click",()=>{q.value="";search();q.focus()});
+res.addEventListener("click",e=>{const a=e.target.closest("[data-open]");if(!a)return;e.preventDefault();openTeam(+a.dataset.open)});
+const openTeam=id=>{const ci=compOf(id);if(ci>=0){comp=ci;openG.add(COMPS[ci].g)}drawGroups();pickTeam(id,false);
+  const cb=document.querySelector(`.cb[data-c="${comp}"]`);if(cb)cb.scrollIntoView({block:"nearest"});
+  const tb=document.querySelector(`.tb [data-t="${id}"]`);if(tb)tb.scrollIntoView({block:"nearest"})};
+
+const drawSeg=()=>{document.getElementById("seg").innerHTML=[["all",X.all],["teams",X.teams],["players",X.players]].map(([k,l])=>`<button type="button" data-m="${k}" aria-pressed="${k===mode}">${T(l)}</button>`).join("")};
+document.getElementById("seg").addEventListener("click",e=>{const b=e.target.closest("[data-m]");if(!b)return;mode=b.dataset.m;drawSeg();search()});
+
+const draw=()=>{
+  document.getElementById("bst").innerHTML=[[TEAMS.filter(t=>t.id).length,X.teams],[PLAYERS.length,X.players],[COMPS.length,X.comps]].map(([n,l])=>`<li><b class="met">${fmt(n)}</b><span>${T(l)}</span></li>`).join("");
+  document.getElementById("upd").textContent=T(X.upd)+fmtD(D.updated);
+  q.placeholder=T(X.ph);q.setAttribute("aria-label",T(X.ph));document.getElementById("qx").setAttribute("aria-label",T(X.clear));
+  drawSeg();drawGroups();drawTeams();drawSquad();search()};
+DZ.onLang(draw);
+
+/* a shared link to one team: database.html#team=101 */
+const m=location.hash.match(/^#team=(\d+)$/);
+if(m&&TBY.has(+m[1])){const id=+m[1],ci=compOf(id);if(ci>=0){comp=ci;openG.clear();openG.add(COMPS[ci].g)}team=id;
+  addEventListener("load",()=>document.getElementById("spn").scrollIntoView({block:"start"}))}
+addEventListener("hashchange",()=>{const h=location.hash.match(/^#team=(\d+)$/);if(h&&TBY.has(+h[1])&&+h[1]!==team)openTeam(+h[1])});
+}
+</script>
+</body>
+</html>

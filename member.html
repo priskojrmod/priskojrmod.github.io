@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Become a member · Dzerofour Project</title>
+<meta name="description" content="Exclusive Member: one membership for Dzerofour Patch, Dzerofour Launcher and every update while you're active.">
+<meta property="og:title" content="Become a member · Dzerofour Project">
+<meta property="og:image" content="https://priskojrmod.github.io/assets/logo/d04-icon-512.png">
+<meta property="og:url" content="https://priskojrmod.github.io/member.html">
+<meta name="theme-color" content="#141414">
+<link rel="icon" href="assets/logo/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/logo/d04-icon-32.png">
+<link rel="apple-touch-icon" href="assets/logo/d04-icon-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+/* member · hero */
+.mh{position:relative;overflow:hidden;padding:clamp(56px,8vw,120px) 0 clamp(64px,8vw,110px)}
+.mh .g1{width:50vw;height:40vw;right:-6vw;top:0;background:radial-gradient(circle,rgba(212,171,69,.16),transparent 65%)}
+.mh .g2{width:40vw;height:30vw;left:-12vw;top:-10vw;background:radial-gradient(circle,rgba(120,112,100,.16),transparent 70%)}
+.mhin{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);align-items:center;gap:clamp(40px,6vw,96px)}
+.mh h1{margin:24px 0 0;font-size:clamp(44px,6vw,92px);line-height:.98;font-weight:500;letter-spacing:-.035em;max-width:11ch;text-wrap:balance}
+.mh .lead{margin:24px 0 0;font-size:clamp(16px,1.4vw,19px);color:var(--tx2);max-width:40ch}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:34px}
+.pts{display:flex;flex-wrap:wrap;gap:10px 22px;margin:30px 0 0;padding:0;list-style:none;font-size:14px;color:var(--tx2)}
+.pts li{display:flex;align-items:center;gap:8px}
+.pts li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
+
+/* member pass card */
+.stage{position:relative;display:grid;place-items:center;perspective:1400px;padding:30px 0}
+.stage>.float{position:relative;z-index:1;width:min(500px,94%)}
+.pass{--rx:0deg;--ry:0deg;--sx:50%;--sy:50%;position:relative;z-index:1;width:100%;aspect-ratio:1.586;border-radius:26px;padding:1.5px;
+  background:linear-gradient(140deg,#fff0bf 0%,#c99f3a 22%,#3d2f10 48%,#b88f2e 74%,#f7e3a0 100%);
+  transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .6s cubic-bezier(.2,.7,.2,1);
+  box-shadow:0 50px 100px -40px rgba(0,0,0,1),0 0 90px -25px rgba(212,171,69,.35)}
+.pass.live{transition:transform .08s linear}
+.back{position:absolute;width:min(440px,82%);aspect-ratio:1.586;border-radius:24px;transform:rotate(-9deg) translate(-8%,-10%);
+  background:linear-gradient(150deg,#3a3a38,#191918 60%,#0f0f0f);border:1px solid rgba(255,255,255,.14);box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
+.back::after{content:"";position:absolute;left:0;right:0;top:22%;height:16%;background:#070707}
+.pi{position:relative;height:100%;border-radius:24.5px;overflow:hidden;padding:clamp(18px,2.4vw,28px);display:flex;flex-direction:column;justify-content:space-between;
+  background:radial-gradient(130% 120% at 0% 0%,#4a3c1c 0%,#231d10 42%,#0e0d0a 100%)}
+.pi::before{content:"";position:absolute;inset:0;opacity:.5;background:repeating-linear-gradient(125deg,rgba(232,196,100,.05) 0 1px,transparent 1px 14px)}
+.pi::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
+  background:linear-gradient(115deg,transparent 35%,rgba(255,230,160,.22) 48%,transparent 62%);background-size:260% 260%;background-position:var(--sx) var(--sy)}
+.pi .wm{position:absolute;right:-8%;bottom:-14%;width:62%;opacity:.07;color:#f3d77e}
+.prow{position:relative;display:flex;justify-content:space-between;align-items:center}
+.prow .logo-g{width:clamp(56px,6vw,76px);height:auto;aspect-ratio:2475/1075}
+.ptag{font-size:11.5px;letter-spacing:.22em;text-transform:uppercase;padding:5px 12px;border-radius:999px;border:1px solid rgba(232,196,100,.55);color:#f0d27a;background:rgba(212,171,69,.08)}
+.emv{position:relative;width:clamp(40px,4.4vw,54px);aspect-ratio:1.3;border-radius:8px;background:linear-gradient(135deg,#f8e6ab,#c49a35 55%,#8e6a1d);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
+.emv::before{content:"";position:absolute;inset:22% 0;border-top:1px solid rgba(70,50,10,.45);border-bottom:1px solid rgba(70,50,10,.45)}
+.emv::after{content:"";position:absolute;inset:0 38%;border-left:1px solid rgba(70,50,10,.45);border-right:1px solid rgba(70,50,10,.45)}
+.pbot{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:14px}
+.pbot small{display:block;font-size:11.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(240,210,122,.8)}
+.pbot b{display:block;margin-top:4px;font-size:clamp(20px,2.2vw,28px);font-weight:600;letter-spacing:-.01em}
+.pprice{font-size:clamp(30px,3.6vw,46px);font-weight:600;letter-spacing:-.03em;line-height:.9;white-space:nowrap}
+
+/* plans */
+.plans{margin-top:48px}
+.plan{border-radius:28px;padding:1px;background:linear-gradient(150deg,rgba(255,255,255,.3),rgba(255,255,255,.05) 40%,rgba(255,255,255,.04) 60%,rgba(255,255,255,.18))}
+.plan.gold{background:linear-gradient(150deg,rgba(243,215,126,.85),rgba(212,171,69,.12) 40%,rgba(212,171,69,.08) 60%,rgba(243,215,126,.6))}
+.pl{height:100%;border-radius:27px;padding:clamp(24px,3.4vw,52px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center;background:radial-gradient(110% 70% at 0% 0%,#232322 0%,#151515 55%,#101010 100%)}
+.plan.gold .pl{background:radial-gradient(110% 70% at 0% 0%,#2c2516 0%,#16140f 55%,#101010 100%)}
+.plh{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.plh h3{margin:0;font-size:20px;font-weight:500;letter-spacing:.01em}
+.badge2{font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:5px 11px;border-radius:999px;background:linear-gradient(180deg,#f3d77e,#c49a35);color:#1c1506}
+.badge2.s{background:rgba(255,255,255,.08);color:var(--tx2);border:1px solid rgba(255,255,255,.16)}
+.amt{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-top:26px}
+.amt b{font-size:clamp(48px,5.6vw,76px);font-weight:600;letter-spacing:-.04em;line-height:.9}
+.amt span{font-size:15px;color:var(--tx2)}
+.pa>p{margin:14px 0 0;color:var(--tx2);font-size:15.5px;max-width:38ch}
+.inc{list-style:none;margin:0;padding:8px 0 8px clamp(28px,4vw,64px);border-left:1px solid rgba(232,196,100,.18);display:grid;gap:18px}
+.inc li{display:flex;gap:12px;align-items:flex-start;font-size:16.5px}
+.inc svg{margin-top:2px;color:var(--tx2)}
+.plan.gold .inc svg{color:var(--gold)}
+.pl .cta{margin-top:32px;min-width:220px}
+.note{margin-top:22px;display:flex;justify-content:center;align-items:center;gap:8px 14px;flex-wrap:wrap;font-size:14.5px;color:var(--tx2)}
+.note a{display:inline-flex;align-items:center;gap:6px;color:var(--mint);border-bottom:1px solid rgba(157,255,200,.35);padding-bottom:1px}
+.note a:hover{border-color:var(--mint)}
+
+/* inside */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:48px;border-radius:24px;overflow:hidden;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08)}
+.stat{padding:clamp(24px,3vw,38px);background:#111}
+.stat b{display:block;font-size:clamp(40px,4.4vw,64px);font-weight:600;letter-spacing:-.035em;line-height:1}
+.stat span{display:block;margin-top:10px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--mint)}
+.stat small{display:block;margin-top:6px;font-size:14.5px;color:var(--tx2)}
+
+/* steps */
+.steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;margin:56px 0 0;padding:0;list-style:none}
+.steps::before{content:"";position:absolute;left:28px;right:28px;top:28px;height:1px;background:linear-gradient(90deg,rgba(232,196,100,.6),rgba(255,255,255,.12) 60%,rgba(255,255,255,.04))}
+.steps li{position:relative}
+.num{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:600;letter-spacing:.04em;background:#141414;border:1px solid rgba(255,255,255,.2);color:var(--tx)}
+.steps li:first-child .num{border-color:rgba(232,196,100,.7);color:#f0d27a;box-shadow:0 0 0 6px rgba(212,171,69,.08)}
+.steps h3{margin:24px 0 0;font-size:22px;font-weight:500;letter-spacing:-.01em}
+.steps p{margin:8px 0 0;color:var(--tx2);font-size:15px;max-width:30ch}
+
+/* existing members */
+.exist{border-radius:24px;padding:1px;background:linear-gradient(120deg,rgba(243,215,126,.5),rgba(255,255,255,.06) 40%,rgba(255,255,255,.04) 70%,rgba(243,215,126,.3))}
+.exist>div{border-radius:23px;padding:clamp(24px,3vw,40px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:20px 28px;background:#121110}
+.exist .ico{width:56px;height:56px;border-radius:16px;display:grid;place-items:center;background:rgba(212,171,69,.1);border:1px solid rgba(232,196,100,.35);color:#f0d27a}
+.exist .ico svg{width:24px;height:24px}
+.exist h3{margin:0;font-size:clamp(22px,2.2vw,30px);font-weight:500;letter-spacing:-.015em}
+.exist p{margin:8px 0 0;color:var(--tx2);font-size:15.5px;max-width:70ch}
+.exist p b{color:var(--tx);font-weight:500}
+
+/* faq */
+.fq{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,80px);align-items:start}
+.fq .sh h2{max-width:10ch}
+details{border-bottom:1px solid rgba(255,255,255,.09)}
+details:first-child{border-top:1px solid rgba(255,255,255,.09)}
+summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 0;font-size:18px;font-weight:500;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+summary i{position:relative;width:30px;height:30px;flex:none;border-radius:50%;border:1px solid rgba(255,255,255,.2)}
+summary i::before,summary i::after{content:"";position:absolute;left:50%;top:50%;width:11px;height:1.5px;background:var(--tx);transform:translate(-50%,-50%);transition:transform .25s}
+summary i::after{transform:translate(-50%,-50%) rotate(90deg)}
+details[open] summary i::after{transform:translate(-50%,-50%) rotate(0deg)}
+summary:hover i{border-color:rgba(255,255,255,.45)}
+details p{margin:-4px 0 0;padding:0 50px 24px 0;color:var(--tx2);font-size:15.5px;line-height:1.6}
+
+@media (max-width:1000px){.steps{grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 24px}.steps::before{display:none}}
+@media (max-width:900px){
+.mhin{grid-template-columns:minmax(0,1fr)}
+.stage{padding:10px 0 20px}
+.pl,.fq{grid-template-columns:minmax(0,1fr)}
+.inc{border-left:0;border-top:1px solid rgba(232,196,100,.18);padding:26px 0 0}
+.pl .cta{width:100%}
+.stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+.exist>div{grid-template-columns:auto minmax(0,1fr)}.exist .cta{grid-column:1/-1}
+}
+@media (max-width:560px){
+.stats{grid-template-columns:minmax(0,1fr)}
+.steps{grid-template-columns:minmax(0,1fr)}
+.acts{flex-direction:column}.acts .cta{width:100%}
+.exist>div{grid-template-columns:minmax(0,1fr)}
+.back{display:none}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs><linearGradient id="goldm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#e6c25e"/><stop offset="1" stop-color="#9a7320"/></linearGradient></defs>
+<symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="chk" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="bell" viewBox="0 0 24 24"><path d="M6 16V11a6 6 0 1 1 12 0v5l1.5 2h-15z"/><path d="M10 20.5a2 2 0 0 0 4 0"/></symbol>
+<symbol id="wa" viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9.5 9.5c.3 1.6 1.4 3 3 3.9l1-.9 1.6.8c-.2 1-1 1.6-2 1.5-2.6-.4-4.6-2.4-5-5-.1-1 .5-1.8 1.5-2l.8 1.6z"/></symbol>
+<symbol id="fb" viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></symbol>
+<symbol id="gh" viewBox="0 0 24 24"><path d="M9 19c-4 1.4-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.9-2.4c3-.3 6-1.4 6-6.5a5 5 0 0 0-1.4-3.5 4.6 4.6 0 0 0-.1-3.5s-1.1-.3-3.6 1.4a12.4 12.4 0 0 0-6.5 0C6 1.3 4.9 1.6 4.9 1.6a4.6 4.6 0 0 0-.1 3.5A5 5 0 0 0 3.4 8.6c0 5 3 6.2 6 6.5a3 3 0 0 0-.9 2.4V21"/></symbol>
+<symbol id="d04" viewBox="0 0 2475 1075"><path fill-rule="evenodd" d="M0 0H727.5A537.5 537.5 0 0 1 727.5 1075H241A80 80 0 0 1 161 995V178C161 55.24 50 0 0 0ZM457 296V779H727.5A241.5 241.5 0 0 0 727.5 296Z"/><path d="M1088.5 40.22A537.5 537.5 0 1 1 1088.5 1034.78A614.5 614.5 0 0 0 1292.56 779A241.5 241.5 0 0 0 1534 537.5A241.5 241.5 0 0 0 1292.56 296A614.5 614.5 0 0 0 1088.5 40.22Z"/><path d="M2031 148A148 148 0 0 1 2327 148V927A148 148 0 0 1 2031 927Z"/><path d="M1906.09 571H2327A148 148 0 0 1 2327 867H1811.19A614.5 614.5 0 0 0 1906.09 571Z"/></symbol>
+</svg>
+
+<header class="hdr" id="hdr">
+  <div class="bar">
+    <a class="logo" href="./" aria-label="Dzerofour Project"><span class="badge"><svg class="mark"><use href="#d04"/></svg></span><span class="word">Dzerofour</span></a>
+    <nav class="nav" aria-label="Main menu">
+      <a href="./#top" data-k="home">Home</a>
+      <a href="patchoverhaul.html" data-k="patch">Patch</a>
+      <a href="toolkit.html" data-k="toolkit">Toolkit</a>
+      <a href="./#updates" data-k="updates">Updates</a>
+      <a href="database.html" data-k="dbid">Database ID</a>
+    </nav>
+    <div class="hr">
+      <button class="lang" id="lang" type="button" aria-label="Ganti ke Bahasa Indonesia">ID</button>
+      <a class="cta gold" href="#plans" aria-current="page" data-k="cta">Become a member</a>
+      <button class="menu" id="menuB" type="button" aria-label="Open menu" aria-expanded="false"><i></i></button>
+    </div>
+  </div>
+  <div class="drop" id="drop">
+    <a href="./#top" data-k="home">Home</a>
+    <a href="patchoverhaul.html" data-k="patch">Patch</a>
+    <a href="toolkit.html" data-k="toolkit">Toolkit</a>
+    <a href="./#updates" data-k="updates">Updates</a>
+    <a href="database.html" data-k="dbid">Database ID</a>
+    <a class="cta gold" href="#plans" data-k="cta">Become a member</a>
+  </div>
+</header>
+
+<main>
+<section class="mh" id="top">
+  <div class="glow g1"></div><div class="glow g2"></div><div class="grain"></div>
+  <div class="wrap mhin">
+    <div>
+      <span class="eyebrow g">Exclusive Member</span>
+      <h1 data-kh="mH1">Your pass to the <span class="gold-t">Overhaul Edition.</span></h1>
+      <p class="lead" data-k="mP">One membership for Dzerofour Patch, Dzerofour Launcher and every update while you're active.</p>
+      <div class="acts">
+        <a class="cta gold" href="https://bit.ly/dzerofourmember" data-k="mJoin">Join now</a>
+        <a class="cta ghost" data-wa="mAskMsg" href="#"><svg class="ic"><use href="#wa"/></svg><span data-k="mAsk">Chat with the admin</span></a>
+      </div>
+      <ul class="pts"><li data-k="m1">12 months</li><li data-k="m3">One PC at a time</li></ul>
+    </div>
+    <div class="stage">
+      <div class="back" aria-hidden="true"></div>
+      <div class="float">
+        <article class="pass" id="pass" aria-label="Exclusive Member pass, 12 months">
+          <div class="pi">
+            <svg class="wm" viewBox="0 0 2475 1075" aria-hidden="true"><use href="#d04" fill="currentColor"/></svg>
+            <div class="prow"><svg class="logo-g" viewBox="0 0 2475 1075" aria-hidden="true"><use href="#d04" fill="url(#goldm)"/></svg><span class="ptag">Member</span></div>
+            <div class="prow"><span class="emv" aria-hidden="true"></span></div>
+            <div class="pbot"><div><small>Exclusive Member</small><b data-k="pDur">12 Months</b></div><span class="pprice gold-t" data-k="nPrice">US$20</span></div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="plans" style="padding-top:clamp(40px,5vw,72px)">
+  <div class="wrap">
+    <div class="sh" data-rv>
+      <div>
+        <span class="eyebrow" data-k="plEye">Membership</span>
+        <h2 data-kh="plH">One price. <span class="met">Every update.</span></h2>
+      </div>
+      <p data-k="plP">Pay for 12 months and everything released while you're active is yours to install.</p>
+    </div>
+    <div class="plans">
+      <article class="plan gold" data-rv><div class="pl">
+        <div class="pa">
+          <div class="plh"><h3>Exclusive Member</h3><span class="badge2" data-k="nB">12 months</span></div>
+          <div class="amt"><b class="gold-t" data-k="nPrice">US$20</b><span data-k="per">/ 12 months</span></div>
+          <p data-k="nD">Everything you need to play the Overhaul Edition.</p>
+          <a class="cta gold" href="https://bit.ly/dzerofourmember" data-k="mJoin">Join now</a>
+        </div>
+        <ul class="inc" data-inc></ul>
+      </div></article>
+    </div>
+    <p class="note"><span data-k="nx">Toolkit apps are sold separately.</span><a href="toolkit.html"><span data-k="nxA">See the toolkit</span><svg class="ic" style="width:15px;height:15px"><use href="#arr"/></svg></a></p>
+  </div>
+</section>
+
+<section class="sec" id="inside" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh" data-rv>
+      <div>
+        <span class="eyebrow" data-k="inEye">What's inside</span>
+        <h2 data-kh="inH">Built for the <span class="met">2026/27 season.</span></h2>
+      </div>
+      <p data-k="inP">Dzerofour Patch, Overhaul Edition 1.0, installed and kept up to date by Dzerofour Launcher.</p>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+</section>
+
+<section class="sec" id="join" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh" data-rv>
+      <div>
+        <span class="eyebrow" data-k="stEye">How to join</span>
+        <h2 data-kh="stH">Four steps <span class="met">to kick-off.</span></h2>
+      </div>
+    </div>
+    <ol class="steps" id="steps"></ol>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="exist" data-rv><div>
+      <span class="ico"><svg class="ic"><use href="#bell"/></svg></span>
+      <div><h3 data-k="exT">Already a member?</h3><p data-kh="exP">Every member from the old system re-registers through the same form by <b>December 23, 2026</b>. It's free if your membership runs until <b>May 7, 2027</b> or later.</p></div>
+      <a class="cta gold" href="https://bit.ly/dzerofourmember" data-k="exB">Re-register</a>
+    </div></div>
+  </div>
+</section>
+
+<section class="sec" id="faq" style="padding-top:0">
+  <div class="wrap fq">
+    <div class="sh" data-rv>
+      <div>
+        <span class="eyebrow">FAQ</span>
+        <h2 data-kh="fqH">Questions, <span class="met">answered.</span></h2>
+      </div>
+    </div>
+    <div id="faqs"></div>
+  </div>
+</section>
+</main>
+
+<footer class="foot" id="community">
+  <div class="glow"></div>
+  <div class="wrap">
+    <div class="fgrid">
+      <div class="fbrand">
+        <a class="logo" href="./" aria-label="Dzerofour Project"><span class="badge"><svg class="mark"><use href="#d04"/></svg></span><span class="word">Dzerofour</span></a>
+        <p data-k="fTag">Make your game dreams come true. A project by Prisko Jr Mod.</p>
+      </div>
+      <div class="fcol"><h4 data-k="fc1">Project</h4><ul>
+        <li><a href="patchoverhaul.html">Dzerofour Patch</a></li>
+        <li><a href="toolkit.html" data-k="toolkit">Toolkit</a></li>
+        <li><a href="database.html" data-k="dbid">Database ID</a></li>
+      </ul></div>
+      <div class="fcol"><h4>Member</h4><ul>
+        <li><a class="g" href="#plans" data-k="fJoin">Join</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul></div>
+      <div class="fcol"><h4 data-k="community">Community</h4><ul>
+        <li><a data-wa="wa" href="#"><svg><use href="#wa"/></svg>WhatsApp</a></li>
+        <li><a href="https://www.facebook.com/priskojrmod"><svg><use href="#fb"/></svg>Facebook</a></li>
+        <li><a href="https://github.com/priskojrmod"><svg><use href="#gh"/></svg>GitHub</a></li>
+      </ul></div>
+    </div>
+    <div class="fword" aria-hidden="true">DZEROFOUR</div>
+    <div class="fbot">
+      <p data-k="fLegal">© 2026 Dzerofour Project by Prisko Jr Mod. Fan-made, not affiliated with or endorsed by Konami or Electronic Arts. eFootball is a trademark of Konami Digital Entertainment. FC 27 is a trademark of Electronic Arts.</p>
+      <a class="totop" href="#top" aria-label="Back to top"><svg><use href="#arr"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+<script>
+{
+const {T,esc}=DZ;
+DZ.text({
+en:{mH1:'Your pass to the <span class="gold-t">Overhaul Edition.</span>',mP:"One membership for Dzerofour Patch, Dzerofour Launcher and every update while you're active.",
+  mJoin:"Join now",mAsk:"Chat with the admin",mAskMsg:"Hi Prisko, I have a question about Exclusive Member.",m1:"12 months",m3:"One PC at a time",pDur:"12 Months",
+  plEye:"Membership",plH:'One price. <span class="met">Every update.</span>',plP:"Pay for 12 months and everything released while you're active is yours to install.",
+  nB:"12 months",nPrice:"US$20",per:"/ 12 months",nD:"Everything you need to play the Overhaul Edition.",
+  nx:"Toolkit apps are sold separately.",nxA:"See the toolkit",
+  inEye:"What's inside",inH:'Built for the <span class="met">2026/27 season.</span>',inP:"Dzerofour Patch, Overhaul Edition 1.0, installed and kept up to date by Dzerofour Launcher.",
+  stEye:"How to join",stH:'Four steps <span class="met">to kick-off.</span>',
+  exT:"Already a member?",exP:"Every member from the old system re-registers through the same form by <b>December 23, 2026</b>. It's free if your membership runs until <b>May 7, 2027</b> or later.",exB:"Re-register",
+  fqH:'Questions, <span class="met">answered.</span>'},
+id:{mH1:'Tiketmu ke <span class="gold-t">Overhaul Edition.</span>',mP:"Satu keanggotaan untuk Dzerofour Patch, Dzerofour Launcher, dan semua update selama masa aktif.",
+  mJoin:"Daftar sekarang",mAsk:"Chat admin",mAskMsg:"Halo Prisko, saya mau tanya soal Exclusive Member.",m1:"12 bulan",m3:"Satu PC dalam satu waktu",pDur:"12 Bulan",
+  plEye:"Keanggotaan",plH:'Satu harga. <span class="met">Semua update.</span>',plP:"Bayar untuk 12 bulan, dan semua yang rilis selama masa aktif bisa langsung kamu pasang.",
+  nB:"12 bulan",nPrice:"Rp 200.000",per:"/ 12 bulan",nD:"Semua yang kamu butuhkan untuk main Overhaul Edition.",
+  nx:"Aplikasi Toolkit dijual terpisah.",nxA:"Lihat toolkit",
+  inEye:"Isinya",inH:'Dibangun untuk <span class="met">musim 2026/27.</span>',inP:"Dzerofour Patch, Overhaul Edition 1.0, dipasang dan diperbarui lewat Dzerofour Launcher.",
+  stEye:"Cara bergabung",stH:'Empat langkah <span class="met">menuju kick-off.</span>',
+  exT:"Sudah jadi member?",exP:"Semua member dari sistem lama daftar ulang lewat form yang sama paling lambat <b>23 Desember 2026</b>. Gratis bila masa aktif sampai <b>7 Mei 2027</b> atau lebih.",exB:"Daftar ulang",
+  fqH:'Pertanyaan, <span class="met">terjawab.</span>'}});
+
+/* content lists: edit here */
+const INC=[{en:"Dzerofour Patch · Overhaul Edition 1.0",id:"Dzerofour Patch · Overhaul Edition 1.0"},{en:"A Dzerofour Launcher account",id:"Akun Dzerofour Launcher"},{en:"Every update while you're active",id:"Semua update selama masa aktif"},{en:"Database install and updates from the launcher",id:"Pasang dan update database dari launcher"},{en:"Mod List and one-click add-ons",id:"Mod List dan add-on sekali klik"}];
+const STATS=[[{en:"25,219",id:"25.219"},{en:"Players",id:"Pemain"},{en:"Not a single dummy",id:"Tanpa satu pun pemain dummy"}],["92",{en:"Competitions",id:"Kompetisi"},{en:"31 of them new",id:"31 di antaranya baru"}],[{en:"19,336",id:"19.336"},{en:"Minifaces",id:"Miniface"},{en:"Player photos",id:"Foto pemain"}],["773",{en:"Team logos",id:"Logo tim"},{en:"Logos and badges",id:"Logo dan badge"}],["4",{en:"Launcher languages",id:"Bahasa launcher"},{en:"English, Indonesian, Portuguese, Spanish",id:"Inggris, Indonesia, Portugis, Spanyol"}],[{en:"±1.7 GB",id:"±1,7 GB"},{en:"Database download",id:"Unduhan database"},{en:"Resumes if interrupted",id:"Bisa dilanjutkan bila terputus"}]];
+const STEPS=[[{en:"Fill in the form",id:"Isi formulir"},{en:"Sign up through the membership form.",id:"Daftar lewat formulir keanggotaan."}],[{en:"Get your account",id:"Terima akun"},{en:"Once your order is approved, the admin sends your launcher account.",id:"Setelah order disetujui, admin mengirim akun launcher-mu."}],[{en:"Sign in",id:"Masuk"},{en:"Sign in to Dzerofour Launcher, one PC at a time.",id:"Login di Dzerofour Launcher, satu PC dalam satu waktu."}],[{en:"Install and play",id:"Pasang dan main"},{en:"Press Install Database, arrange your mods, then play.",id:"Tekan Pasang Database, atur mod, lalu main."}]];
+const FAQ=[
+[{en:"How do I get Dzerofour Patch?",id:"Bagaimana cara mendapatkan Dzerofour Patch?"},{en:"Become an Exclusive Member through the sign-up form. Once your order is approved, the admin sends your launcher account. Sign in to Dzerofour Launcher and press Install Database.",id:"Jadi Exclusive Member lewat form pendaftaran. Setelah order disetujui, admin mengirim akun launcher. Login di Dzerofour Launcher, lalu tekan Pasang Database."}],
+[{en:"Are the toolkit apps included?",id:"Apakah aplikasi Toolkit termasuk?"},{en:"No. The toolkit apps are sold separately with a personal licence: one account, one PC at a time.",id:"Tidak. Aplikasi Toolkit dijual terpisah dengan lisensi pribadi: satu akun, satu PC dalam satu waktu."}],
+[{en:"How many PCs can I use?",id:"Bisa dipakai di berapa PC?"},{en:"One account signs in on one PC at a time.",id:"Satu akun login di satu PC dalam satu waktu."}],
+[{en:"I'm an existing member. Do I need to re-register?",id:"Saya member lama. Perlu daftar ulang?"},{en:"Yes. Every member from the old system fills in the same form by December 23, 2026. It's free if your membership runs until May 7, 2027 or later.",id:"Ya. Semua member dari sistem lama mengisi form yang sama paling lambat 23 Desember 2026. Gratis bila masa aktif sampai 7 Mei 2027 atau lebih."}],
+[{en:"The launcher shows a DZ-xx code. What does it mean?",id:"Launcher menampilkan kode DZ-xx. Apa artinya?"},{en:"It's a problem code. Message the admin on WhatsApp with the code so you can be helped right away.",id:"Itu kode kendala. Chat admin lewat WhatsApp dan sebutkan kodenya supaya bisa langsung dibantu."}]];
+
+const draw=()=>{
+  document.querySelectorAll("[data-inc]").forEach(ul=>ul.innerHTML=INC.map(x=>`<li><svg class="ic"><use href="#chk"/></svg><span>${esc(T(x))}</span></li>`).join(""));
+  document.getElementById("stats").innerHTML=STATS.map(s=>`<div class="stat" data-rv><b class="met">${esc(T(s[0]))}</b><span>${esc(T(s[1]))}</span><small>${esc(T(s[2]))}</small></div>`).join("");
+  document.getElementById("steps").innerHTML=STEPS.map((s,i)=>`<li data-rv><span class="num">0${i+1}</span><h3>${esc(T(s[0]))}</h3><p>${esc(T(s[1]))}</p></li>`).join("");
+  const open=[...document.querySelectorAll("#faqs details")].map(d=>d.open);
+  document.getElementById("faqs").innerHTML=FAQ.map((f,i)=>`<details${(open.length?open[i]:i===0)?" open":""}><summary>${esc(T(f[0]))}<i aria-hidden="true"></i></summary><p>${esc(T(f[1]))}</p></details>`).join("");
+  DZ.reveal(document.querySelectorAll("#stats [data-rv],#steps [data-rv]"))};
+DZ.onLang(draw);
+DZ.tilt(document.getElementById("pass"));
+}
+</script>
+</body>
+</html>

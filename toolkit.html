@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Toolkit · Dzerofour Project</title>
+<meta name="description" content="Dzerofour Toolkit: Face Converter, Database Editor, Audio Editor, CPK Manager and HUD Editor. In-house modding apps with a personal licence.">
+<meta property="og:title" content="Toolkit · Dzerofour Project">
+<meta property="og:image" content="https://priskojrmod.github.io/assets/logo/d04-icon-512.png">
+<meta property="og:url" content="https://priskojrmod.github.io/toolkit.html">
+<meta name="theme-color" content="#141414">
+<link rel="icon" href="assets/logo/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/logo/d04-icon-32.png">
+<link rel="apple-touch-icon" href="assets/logo/d04-icon-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<style>
+/* toolkit · hero */
+.kh{position:relative;overflow:hidden;padding:clamp(56px,7vw,104px) 0 clamp(36px,4vw,56px)}
+.kh .g1{width:46vw;height:34vw;right:-8vw;top:-8vw;background:radial-gradient(circle,rgba(255,255,255,.08),transparent 65%)}
+.kh .g2{width:40vw;height:30vw;left:-12vw;top:-10vw;background:radial-gradient(circle,rgba(120,112,100,.16),transparent 70%)}
+.khin{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:32px 60px;flex-wrap:wrap}
+.kh h1{margin:22px 0 0;font-size:clamp(44px,5.6vw,88px);line-height:.98;font-weight:500;letter-spacing:-.035em;max-width:16ch;text-wrap:balance}
+.kh .lead{margin:22px 0 0;font-size:clamp(16px,1.4vw,19px);color:var(--tx2);max-width:46ch}
+.kst{display:flex;gap:clamp(24px,3vw,48px);margin:0;padding:0;list-style:none}
+.kst b{display:block;font-size:clamp(34px,3.4vw,50px);font-weight:600;letter-spacing:-.03em;line-height:1}
+.kst span{display:block;margin-top:8px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--tx2)}
+
+/* toolkit · app switcher */
+.dock{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.dk{position:relative;display:flex;flex-direction:column;text-align:left;border-radius:20px;padding:8px 8px 14px;background:linear-gradient(160deg,#1b1b1a,#121212);border:1px solid rgba(255,255,255,.08);transition:border-color .25s,transform .25s,background .25s}
+.dk:hover{border-color:rgba(255,255,255,.22);transform:translateY(-2px)}
+.dk[aria-selected=true]{border-color:rgba(157,255,200,.6);background:linear-gradient(160deg,#262625,#161616);box-shadow:0 24px 50px -28px rgba(0,0,0,1)}
+.dk[aria-selected=true]::after{content:"";position:absolute;left:50%;bottom:-9px;width:26px;height:3px;border-radius:3px;background:var(--tx);transform:translateX(-50%);background:var(--mint)}
+.dk .tart{aspect-ratio:16/9;border-radius:14px}
+.dk .tapp{width:clamp(44px,32%,64px)}
+.dk:not([aria-selected=true]) .tapp{filter:brightness(.8)}
+.dk .nm{margin:12px 6px 0;font-size:16px;font-weight:500;letter-spacing:-.005em;line-height:1.2}
+.dk .mt{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:4px 8px;margin:8px 6px 0;font-size:12px;color:var(--tx3)}
+.dot{white-space:nowrap;display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--tx2)}
+.dot::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.dot.rel{color:var(--tx)}
+.dot.soon::before{opacity:.6}
+@media (prefers-reduced-motion:no-preference){.dot.soon::before{animation:pulse 1.8s ease-in-out infinite}}
+@keyframes pulse{50%{opacity:.15}}
+
+/* toolkit · selected app */
+.app{margin-top:40px}
+@media (prefers-reduced-motion:no-preference){.app.swap{animation:swap .5s cubic-bezier(.2,.7,.2,1)}}
+@keyframes swap{from{opacity:0;transform:translateY(14px)}}
+.ah{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr) minmax(0,340px);gap:clamp(24px,3vw,44px);align-items:stretch}
+.ah>.tart{aspect-ratio:1;border-radius:28px;border:1px solid rgba(255,255,255,.1)}
+.ah>.tart .tapp{width:46%}
+.ai{align-self:center}
+.ai .mt{display:flex;align-items:center;gap:14px;font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--tx2)}
+.chip{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 12px;border-radius:999px;font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.chip.rel{background:linear-gradient(180deg,#f4f3ef,#b9b8b3);color:#121212}
+.chip.soon{border:1px solid rgba(255,255,255,.28);color:var(--tx)}
+.chip.soon::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.75}
+@media (prefers-reduced-motion:no-preference){.chip.soon::before{animation:pulse 1.8s ease-in-out infinite}}
+.ai h2{margin:18px 0 0;font-size:clamp(40px,4.6vw,68px);font-weight:500;letter-spacing:-.035em;line-height:1}
+.ai .tl{margin:14px 0 0;font-size:clamp(19px,1.7vw,24px);letter-spacing:-.01em}
+.ai .td{margin:10px 0 0;font-size:16px;color:var(--tx2);max-width:46ch}
+.buy{border-radius:24px;padding:1px;background:linear-gradient(150deg,rgba(255,255,255,.34),rgba(255,255,255,.06) 40%,rgba(255,255,255,.04) 60%,rgba(255,255,255,.22))}
+.buy>div{height:100%;border-radius:23px;padding:clamp(22px,2.4vw,30px);display:flex;flex-direction:column;background:radial-gradient(120% 70% at 50% 0%,#262625 0%,#161616 55%,#0f0f0f 100%)}
+.buy small{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--tx2)}
+.buy .pr{margin-top:12px;font-size:clamp(40px,3.8vw,54px);font-weight:600;letter-spacing:-.035em;line-height:1}
+.buy .pr.s{font-size:clamp(26px,2.4vw,32px);letter-spacing:-.02em;line-height:1.15}
+.buy ul{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:10px;font-size:14.5px;color:var(--tx2)}
+.buy li{display:flex;gap:10px;align-items:flex-start}
+.buy li svg{margin-top:2px;color:var(--mint)}
+.buy .cta{margin-top:auto;width:100%}
+.buy ul+.cta{margin-top:26px}
+
+/* screenshot in a window frame */
+.win{margin-top:clamp(40px,4vw,56px);border-radius:20px;padding:1px;background:linear-gradient(160deg,rgba(255,255,255,.3),rgba(255,255,255,.05) 50%,rgba(255,255,255,.16))}
+.win>div{border-radius:19px;overflow:hidden;background:#0c0c0c}
+.wbar{display:flex;align-items:center;gap:14px;height:44px;padding:0 16px;border-bottom:1px solid rgba(255,255,255,.07);background:#151515;font-size:13px;color:var(--tx2)}
+.wbar i{display:flex;gap:7px}.wbar i::before,.wbar i::after,.wbar b{content:"";width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.16)}
+.wbar b{display:block}
+.wbar span{flex:1;text-align:center;margin-right:50px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.shot{position:relative;display:block;width:100%;cursor:zoom-in}
+.shot img{display:block;width:100%;height:auto}
+.shot em{position:absolute;right:14px;bottom:14px;display:inline-flex;align-items:center;gap:8px;height:34px;padding:0 14px;border-radius:999px;font-style:normal;font-size:12.5px;font-weight:500;background:rgba(14,14,14,.75);border:1px solid rgba(255,255,255,.2);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);opacity:0;transition:opacity .25s}
+.shot:hover em,.shot:focus-visible em{opacity:1}
+
+/* features and specs */
+.fx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:clamp(40px,4vw,56px)}
+.fi{padding:24px 24px 26px;border-radius:20px;background:radial-gradient(120% 90% at 0% 0%,#1d1d1c 0%,#141414 60%,#111 100%);border:1px solid rgba(255,255,255,.08)}
+.fi span{font-size:13px;font-weight:600;letter-spacing:.14em;color:var(--mint2)}
+.fi h3{margin:14px 0 0;font-size:19px;font-weight:500;letter-spacing:-.01em;line-height:1.25}
+.fi p{margin:8px 0 0;font-size:14.5px;color:var(--tx2);line-height:1.55}
+.spec{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;margin-top:14px;border-radius:20px;overflow:hidden;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08)}
+.spec div{padding:20px 22px;background:#111}
+.spec small{display:block;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--tx3)}
+.spec b{display:block;margin-top:8px;font-size:16px;font-weight:500}
+.pn{display:flex;justify-content:space-between;gap:14px;margin-top:28px}
+.pn button{display:inline-flex;align-items:center;gap:12px;padding:14px 20px;border-radius:16px;border:1px solid rgba(255,255,255,.1);text-align:left;transition:border-color .2s}
+.pn button:hover{border-color:rgba(157,255,200,.5)}
+.pn svg{color:var(--mint)}
+.pn small{display:block;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--tx3)}
+.pn b{display:block;margin-top:3px;font-size:16px;font-weight:500}
+.pn .pv svg{transform:rotate(180deg)}
+.pn .nx{margin-left:auto;text-align:right}
+
+/* how buying works */
+.steps{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:56px 0 0;padding:0;list-style:none}
+.steps::before{content:"";position:absolute;left:28px;right:28px;top:28px;height:1px;background:linear-gradient(90deg,rgba(157,255,200,.6),rgba(255,255,255,.1) 70%,rgba(255,255,255,.03))}
+.steps li:first-child .num{border-color:rgba(157,255,200,.7);color:var(--mint);box-shadow:0 0 0 6px rgba(157,255,200,.07)}
+.num{position:relative;width:56px;height:56px;border-radius:50%;display:grid;place-items:center;font-size:15px;font-weight:600;background:#141414;border:1px solid rgba(255,255,255,.22)}
+.steps h3{margin:24px 0 0;font-size:22px;font-weight:500;letter-spacing:-.01em}
+.steps p{margin:8px 0 0;color:var(--tx2);font-size:15px;max-width:32ch}
+.sep{display:flex;align-items:center;justify-content:space-between;gap:16px 28px;flex-wrap:wrap;margin-top:56px;padding:22px 26px;border-radius:20px;background:#121212;border:1px solid rgba(255,255,255,.08);font-size:15px;color:var(--tx2)}
+.sep b{color:var(--tx);font-weight:500}
+.sep a{display:inline-flex;align-items:center;gap:8px;color:var(--gold);font-weight:500;white-space:nowrap}
+.sep a:hover{color:#f3d77e}
+
+/* lightbox */
+.lb{width:min(1400px,94vw);max-width:none;max-height:92vh;padding:0;border:0;border-radius:16px;background:#0c0c0c;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.9)}
+.lb::backdrop{background:rgba(0,0,0,.82);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.lb img{display:block;width:100%;height:auto;max-height:92vh;object-fit:contain}
+.lbx{position:absolute;top:12px;right:12px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:rgba(14,14,14,.8);border:1px solid rgba(255,255,255,.25);font-size:22px;line-height:1}
+
+@media (max-width:1100px){
+.ah{grid-template-columns:minmax(0,220px) minmax(0,1fr)}
+.buy{grid-column:1/-1}
+}
+@media (max-width:900px){
+.dock{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 2px 16px;margin:0 -2px;scrollbar-width:none}
+.dock::-webkit-scrollbar{display:none}
+.dk{flex:0 0 200px;scroll-snap-align:start}
+.fx{grid-template-columns:repeat(2,minmax(0,1fr))}
+.spec{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:640px){
+.ah{grid-template-columns:minmax(0,1fr)}
+.ah>.tart{aspect-ratio:16/10}
+.ah>.tart .tapp{width:30%}
+.fx{grid-template-columns:minmax(0,1fr)}
+.steps{grid-template-columns:minmax(0,1fr);gap:36px}.steps::before{display:none}
+.wbar span{margin-right:0}
+.pn b{font-size:14.5px}.pn button{padding:12px 14px}
+.kst{width:100%;justify-content:space-between}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+<symbol id="chk" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5M11 8.5v5M8.5 11h5"/></symbol>
+<symbol id="wa" viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9.5 9.5c.3 1.6 1.4 3 3 3.9l1-.9 1.6.8c-.2 1-1 1.6-2 1.5-2.6-.4-4.6-2.4-5-5-.1-1 .5-1.8 1.5-2l.8 1.6z"/></symbol>
+<symbol id="fb" viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></symbol>
+<symbol id="gh" viewBox="0 0 24 24"><path d="M9 19c-4 1.4-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.9-2.4c3-.3 6-1.4 6-6.5a5 5 0 0 0-1.4-3.5 4.6 4.6 0 0 0-.1-3.5s-1.1-.3-3.6 1.4a12.4 12.4 0 0 0-6.5 0C6 1.3 4.9 1.6 4.9 1.6a4.6 4.6 0 0 0-.1 3.5A5 5 0 0 0 3.4 8.6c0 5 3 6.2 6 6.5a3 3 0 0 0-.9 2.4V21"/></symbol>
+<symbol id="d04" viewBox="0 0 2475 1075"><path fill-rule="evenodd" d="M0 0H727.5A537.5 537.5 0 0 1 727.5 1075H241A80 80 0 0 1 161 995V178C161 55.24 50 0 0 0ZM457 296V779H727.5A241.5 241.5 0 0 0 727.5 296Z"/><path d="M1088.5 40.22A537.5 537.5 0 1 1 1088.5 1034.78A614.5 614.5 0 0 0 1292.56 779A241.5 241.5 0 0 0 1534 537.5A241.5 241.5 0 0 0 1292.56 296A614.5 614.5 0 0 0 1088.5 40.22Z"/><path d="M2031 148A148 148 0 0 1 2327 148V927A148 148 0 0 1 2031 927Z"/><path d="M1906.09 571H2327A148 148 0 0 1 2327 867H1811.19A614.5 614.5 0 0 0 1906.09 571Z"/></symbol>
+</svg>
+
+<header class="hdr" id="hdr">
+  <div class="bar">
+    <a class="logo" href="./" aria-label="Dzerofour Project"><span class="badge"><svg class="mark"><use href="#d04"/></svg></span><span class="word">Dzerofour</span></a>
+    <nav class="nav" aria-label="Main menu">
+      <a href="./#top" data-k="home">Home</a>
+      <a href="patchoverhaul.html" data-k="patch">Patch</a>
+      <a href="toolkit.html" data-k="toolkit">Toolkit</a>
+      <a href="./#updates" data-k="updates">Updates</a>
+      <a href="database.html" data-k="dbid">Database ID</a>
+    </nav>
+    <div class="hr">
+      <button class="lang" id="lang" type="button" aria-label="Ganti ke Bahasa Indonesia">ID</button>
+      <a class="cta gold" href="member.html" data-k="cta">Become a member</a>
+      <button class="menu" id="menuB" type="button" aria-label="Open menu" aria-expanded="false"><i></i></button>
+    </div>
+  </div>
+  <div class="drop" id="drop">
+    <a href="./#top" data-k="home">Home</a>
+    <a href="patchoverhaul.html" data-k="patch">Patch</a>
+    <a href="toolkit.html" data-k="toolkit">Toolkit</a>
+    <a href="./#updates" data-k="updates">Updates</a>
+    <a href="database.html" data-k="dbid">Database ID</a>
+    <a class="cta gold" href="member.html" data-k="cta">Become a member</a>
+  </div>
+</header>
+
+<main>
+<section class="kh" id="top">
+  <div class="glow g1"></div><div class="glow g2"></div><div class="grain"></div>
+  <div class="wrap khin">
+    <div>
+      <span class="eyebrow" data-k="toolkit">Toolkit</span>
+      <h1 data-kh="kH1">Built in&#8209;house. <span class="met">Made for modders.</span></h1>
+      <p class="lead" data-k="kP">The apps used to build Dzerofour Patch, now for your own projects. Buy once and it's yours, with a personal licence.</p>
+    </div>
+    <ul class="kst" id="kst"></ul>
+  </div>
+</section>
+
+<section class="sec" id="apps" style="padding-top:clamp(8px,2vw,24px)">
+  <div class="wrap">
+    <div class="dock" id="dock" role="tablist" aria-label="Toolkit apps"></div>
+    <div class="app" id="app" role="tabpanel"></div>
+  </div>
+</section>
+
+<section class="sec" id="buy" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh" data-rv>
+      <div>
+        <span class="eyebrow" data-k="bEye">How buying works</span>
+        <h2 data-kh="bH">Three steps <span class="met">to your app.</span></h2>
+      </div>
+      <p data-k="bP">One order is one app. Each app is bought once and stays yours.</p>
+    </div>
+    <ol class="steps" id="steps"></ol>
+    <div class="sep" data-rv><span data-kh="sepT"><b>Toolkit and Exclusive Member are separate.</b> Membership doesn't include toolkit apps, and a toolkit app doesn't unlock Dzerofour Patch.</span><a href="member.html"><span data-k="sepA">See Exclusive Member</span><svg class="ic"><use href="#arr"/></svg></a></div>
+  </div>
+</section>
+</main>
+
+<dialog class="lb" id="lb"><img id="lbi" alt=""><button class="lbx" id="lbx" type="button" aria-label="Close">×</button></dialog>
+
+<footer class="foot" id="community">
+  <div class="glow"></div>
+  <div class="wrap">
+    <div class="fcta"><div>
+      <div><h3 data-k="fH">Ready for the Overhaul Edition?</h3><p data-k="fP">One membership: the patch, the launcher and every update while you're active.</p></div>
+      <a class="cta gold" href="member.html" data-k="cta">Become a member</a>
+    </div></div>
+    <div class="fgrid">
+      <div class="fbrand">
+        <a class="logo" href="./" aria-label="Dzerofour Project"><span class="badge"><svg class="mark"><use href="#d04"/></svg></span><span class="word">Dzerofour</span></a>
+        <p data-k="fTag">Make your game dreams come true. A project by Prisko Jr Mod.</p>
+      </div>
+      <div class="fcol"><h4 data-k="fc1">Project</h4><ul>
+        <li><a href="patchoverhaul.html">Dzerofour Patch</a></li>
+        <li><a href="#top" data-k="toolkit">Toolkit</a></li>
+        <li><a href="database.html" data-k="dbid">Database ID</a></li>
+      </ul></div>
+      <div class="fcol"><h4>Member</h4><ul>
+        <li><a class="g" href="member.html" data-k="fJoin">Join</a></li>
+        <li><a href="member.html#faq">FAQ</a></li>
+      </ul></div>
+      <div class="fcol"><h4 data-k="community">Community</h4><ul>
+        <li><a data-wa="wa" href="#"><svg><use href="#wa"/></svg>WhatsApp</a></li>
+        <li><a href="https://www.facebook.com/priskojrmod"><svg><use href="#fb"/></svg>Facebook</a></li>
+        <li><a href="https://github.com/priskojrmod"><svg><use href="#gh"/></svg>GitHub</a></li>
+      </ul></div>
+    </div>
+    <div class="fword" aria-hidden="true">DZEROFOUR</div>
+    <div class="fbot">
+      <p data-k="fLegal">© 2026 Dzerofour Project by Prisko Jr Mod. Fan-made, not affiliated with or endorsed by Konami or Electronic Arts. eFootball is a trademark of Konami Digital Entertainment. FC 27 is a trademark of Electronic Arts.</p>
+      <a class="totop" href="#top" aria-label="Back to top"><svg><use href="#arr"/></svg></a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/site.js"></script>
+<script src="assets/js/tools.js"></script>
+<script>
+{
+const {T,esc,WA}=DZ,{TOOLS,TX,art}=DZT;
+DZ.text({
+en:{kH1:'Built in&#8209;house. <span class="met">Made for modders.</span>',kP:"The apps used to build Dzerofour Patch, now for your own projects. Buy once and it's yours, with a personal licence.",
+  bEye:"How buying works",bH:'Three steps <span class="met">to your app.</span>',bP:"One order is one app. Each app is bought once and stays yours.",
+  sepT:"<b>Toolkit and Exclusive Member are separate.</b> Membership doesn't include toolkit apps, and a toolkit app doesn't unlock Dzerofour Patch.",sepA:"See Exclusive Member"},
+id:{kH1:'Dibuat sendiri. <span class="met">Untuk para modder.</span>',kP:"Aplikasi yang dipakai membangun Dzerofour Patch, kini untuk proyekmu sendiri. Sekali beli jadi milikmu, dengan lisensi pribadi.",
+  bEye:"Cara membeli",bH:'Tiga langkah <span class="met">menuju aplikasimu.</span>',bP:"Satu order untuk satu aplikasi. Setiap aplikasi dibeli sekali dan tetap jadi milikmu.",
+  sepT:"<b>Toolkit dan Exclusive Member terpisah.</b> Keanggotaan tidak termasuk aplikasi Toolkit, dan aplikasi Toolkit tidak membuka Dzerofour Patch.",sepA:"Lihat Exclusive Member"}});
+
+const W=n=>({pes_face_00:[1584,992],pes_database_01:[1600,950],pes_audio_00:[1600,950],cpk_manager_00:[1600,975],"hud-editor":[1400,813]}[n]||[1600,1000]);
+const P={
+  apps:{en:"Apps",id:"Aplikasi"},out:{en:"Released",id:"Rilis"},win:{en:"Platform",id:"Platform"},
+  ver:{en:"Version",id:"Versi"},st:{en:"Status",id:"Status"},lic:{en:"Licence",id:"Lisensi"},pay:{en:"Purchase",id:"Pembelian"},
+  licV:{en:"Personal, one PC at a time",id:"Pribadi, satu PC dalam satu waktu"},payR:{en:"One-time, yours forever",id:"Sekali bayar, milikmu selamanya"},payS:{en:"Price at release",id:"Harga saat rilis"},
+  price:{en:"Price",id:"Harga"},soonT:{en:"Not out yet",id:"Belum rilis"},soonP:{en:"The price is announced at release.",id:"Harganya diumumkan saat rilis."},
+  b1:{en:"Pay once, yours forever",id:"Sekali bayar, milikmu selamanya"},b2:{en:"One account, one PC at a time",id:"Satu akun, satu PC dalam satu waktu"},b3:{en:"For Windows",id:"Untuk Windows"},
+  s1:{en:"Ask the admin to be told first when it's out.",id:"Tanya admin supaya dikabari lebih dulu saat rilis."},
+  zoom:{en:"Enlarge",id:"Perbesar"},shotOf:{en:"Screenshot of ",id:"Tangkapan layar "},prev:{en:"Previous",id:"Sebelumnya"},next:{en:"Next",id:"Berikutnya"},close:{en:"Close",id:"Tutup"}};
+const STEPS=[[{en:"Message the admin",id:"Chat admin"},{en:"Tell the admin on WhatsApp which app you want.",id:"Sebutkan ke admin lewat WhatsApp aplikasi yang kamu mau."}],
+  [{en:"Pay",id:"Bayar"},{en:"Pay the price shown, in rupiah or US dollars.",id:"Bayar sesuai harga yang tertera, dalam rupiah atau dolar AS."}],
+  [{en:"Get your app",id:"Terima aplikasinya"},{en:"You receive the download link and your account. Sign in on one PC at a time.",id:"Kamu menerima link unduh dan akunmu. Login di satu PC dalam satu waktu."}]];
+
+const dock=document.getElementById("dock"),pane=document.getElementById("app");
+const idx=()=>Math.max(0,TOOLS.findIndex(t=>"#"+t.id===location.hash));
+let cur=idx();
+
+const drawDock=()=>{dock.innerHTML=TOOLS.map((t,i)=>`<button class="dk" type="button" role="tab" id="tab-${t.id}" aria-controls="app" aria-selected="${i===cur}" tabindex="${i===cur?0:-1}" data-i="${i}">
+  ${art(t)}<span class="nm">${esc(t.n)}</span><span class="mt"><span class="dot ${t.rel?"rel":"soon"}">${T(t.rel?TX.rel:TX.soon)}</span><span>${esc(t.v)}</span></span></button>`).join("")};
+
+const drawApp=()=>{const t=TOOLS[cur],[w,h]=W(t.shot),pv=TOOLS[(cur+TOOLS.length-1)%TOOLS.length],nx=TOOLS[(cur+1)%TOOLS.length];
+  pane.setAttribute("aria-labelledby","tab-"+t.id);
+  const box=t.rel
+    ?`<small>${T(P.price)}</small><div class="pr met">${esc(T(t.p))}</div><ul><li><svg class="ic"><use href="#chk"/></svg>${T(P.b1)}</li><li><svg class="ic"><use href="#chk"/></svg>${T(P.b2)}</li><li><svg class="ic"><use href="#chk"/></svg>${T(P.b3)}</li></ul><a class="cta mint" href="${WA(T(TX.buyMsg)+t.n)}"><svg class="ic"><use href="#wa"/></svg>${T(TX.buy)}</a>`
+    :`<small>${T(TX.soon)}</small><div class="pr s">${T(P.soonT)}</div><ul><li><svg class="ic"><use href="#chk"/></svg>${T(P.soonP)}</li><li><svg class="ic"><use href="#chk"/></svg>${T(P.s1)}</li></ul><a class="cta ghost" href="${WA(T(TX.askMsg)+t.n)}"><svg class="ic"><use href="#wa"/></svg>${T(TX.ask)}</a>`;
+  pane.innerHTML=`<div class="ah">${art(t)}
+    <div class="ai"><div class="mt"><span class="chip ${t.rel?"rel":"soon"}">${T(t.rel?TX.rel:TX.soon)}</span><span>${esc(t.v)}</span></div>
+      <h2>${esc(t.n)}</h2><p class="tl">${esc(T(t.tag))}</p><p class="td">${esc(T(t.d))}</p></div>
+    <div class="buy"><div>${box}</div></div></div>
+  <div class="win"><div><div class="wbar"><i><b></b></i><span>${esc(t.n)} ${esc(t.v)}</span></div>
+    <button class="shot" type="button" data-zoom aria-label="${T(P.zoom)}: ${esc(t.n)}"><img src="assets/img/tools/${t.shot}.jpg" width="${w}" height="${h}" alt="${T(P.shotOf)}${esc(t.n)}"><em><svg class="ic"><use href="#zoom"/></svg>${T(P.zoom)}</em></button></div></div>
+  <div class="fx">${t.f.map((f,i)=>`<div class="fi"><span>0${i+1}</span><h3>${esc(T(f[0]))}</h3><p>${esc(T(f[1]))}</p></div>`).join("")}</div>
+  <div class="spec"><div><small>${T(P.ver)}</small><b>${esc(t.v)}</b></div><div><small>${T(P.st)}</small><b>${T(t.rel?TX.rel:TX.soon)}</b></div><div><small>${T(P.lic)}</small><b>${T(P.licV)}</b></div><div><small>${T(P.pay)}</small><b>${T(t.rel?P.payR:P.payS)}</b></div></div>
+  <div class="pn"><button class="pv" type="button" data-go="-1"><svg class="ic"><use href="#arr"/></svg><span><small>${T(P.prev)}</small><b>${esc(pv.n)}</b></span></button><button class="nx" type="button" data-go="1"><span><small>${T(P.next)}</small><b>${esc(nx.n)}</b></span><svg class="ic"><use href="#arr"/></svg></button></div>`;
+  pane.classList.remove("swap");void pane.offsetWidth;pane.classList.add("swap")};
+
+const draw=()=>{const nRel=TOOLS.filter(t=>t.rel).length;
+  document.getElementById("kst").innerHTML=`<li><b class="met">${TOOLS.length}</b><span>${T(P.apps)}</span></li><li><b class="met">${nRel}</b><span>${T(P.out)}</span></li><li><b class="met">Win</b><span>${T(P.win)}</span></li>`;
+  document.getElementById("steps").innerHTML=STEPS.map((s,i)=>`<li data-rv><span class="num">0${i+1}</span><h3>${esc(T(s[0]))}</h3><p>${esc(T(s[1]))}</p></li>`).join("");
+  document.getElementById("lbx").setAttribute("aria-label",T(P.close));
+  drawDock();drawApp();DZ.reveal(document.querySelectorAll("#steps [data-rv]"))};
+
+/* pick an app: only that one is shown, and the address keeps it (toolkit.html#face-converter) */
+const pick=(i,opt={})=>{cur=(i+TOOLS.length)%TOOLS.length;history.replaceState(null,"","#"+TOOLS[cur].id);drawDock();drawApp();
+  const tab=dock.children[cur];tab.scrollIntoView({block:"nearest",inline:"nearest"});if(opt.focus)tab.focus();
+  if(opt.top){const y=document.getElementById("apps").getBoundingClientRect().top;if(y<0)document.getElementById("apps").scrollIntoView({block:"start"})}};
+dock.addEventListener("click",e=>{const b=e.target.closest(".dk");if(b&&+b.dataset.i!==cur)pick(+b.dataset.i)});
+dock.addEventListener("keydown",e=>{const k={ArrowRight:1,ArrowLeft:-1,Home:"h",End:"e"}[e.key];if(k==null)return;e.preventDefault();
+  pick(k==="h"?0:k==="e"?TOOLS.length-1:cur+k,{focus:true})});
+pane.addEventListener("click",e=>{const g=e.target.closest("[data-go]");if(g){pick(cur+ +g.dataset.go,{top:true});return}
+  const z=e.target.closest("[data-zoom]");if(z){const lb=document.getElementById("lb");document.getElementById("lbi").src=z.querySelector("img").src;document.getElementById("lbi").alt=z.querySelector("img").alt;lb.showModal()}});
+const lb=document.getElementById("lb");
+document.getElementById("lbx").onclick=()=>lb.close();
+lb.addEventListener("click",e=>{if(e.target===lb)lb.close()});
+addEventListener("hashchange",()=>{const i=TOOLS.findIndex(t=>"#"+t.id===location.hash);if(i>=0&&i!==cur)pick(i,{top:true})});
+
+DZ.onLang(draw);
+/* arriving from a link to one app: bring the switcher into view */
+if(TOOLS.some(t=>"#"+t.id===location.hash))(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>requestAnimationFrame(()=>document.getElementById("apps").scrollIntoView({behavior:"instant"})));
+}
+</script>
+</body>
+</html>

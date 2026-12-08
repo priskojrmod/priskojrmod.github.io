@@ -4,803 +4,247 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dzerofour Project</title>
-<meta name="description" content="Dzerofour Project by Prisko Jr Mod: the Overhaul patch for PES 2017, its launcher, in-house modding tools and game-engine research.">
+<meta name="description" content="Dzerofour Project by Prisko Jr Mod. Make your game dreams come true with Dzerofour Patch, Overhaul Edition 1.0.">
 <meta property="og:title" content="Dzerofour Project">
-<meta property="og:description" content="PES 2017, rebuilt from inside the game files. Patch, launcher, modding tools and research by Prisko Jr Mod.">
 <meta property="og:image" content="https://priskojrmod.github.io/assets/logo/d04-icon-512.png">
 <meta property="og:url" content="https://priskojrmod.github.io/">
-<meta name="theme-color" content="#11110d">
+<meta name="theme-color" content="#141414">
 <link rel="icon" href="assets/logo/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="assets/logo/d04-icon-32.png">
 <link rel="apple-touch-icon" href="assets/logo/d04-icon-256.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
 <style>
-/* Dzerofour Project · layout after the chosen reference, colours after the owner's swatch:
-   near-black olive grounds, cream type and buttons, lime accent, olive glass. */
-:root{color-scheme:light;--paper:#f4f1e7;--ink:#14140f;--mute:rgba(20,20,15,.58);--mute2:rgba(20,20,15,.34);--olive:#56610f;--lime:#d9f03b;--cream:#fbf7ea;--line:rgba(20,20,15,.1);
---glass:linear-gradient(rgba(255,255,255,.13),rgba(255,255,255,.04));--gline:rgba(255,255,255,.18);--gshadow:0 20px 50px -18px rgba(0,0,0,.6)}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 "Inter Tight","Neue Montreal",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:clip}
-a{color:inherit;text-decoration:none}
-img{max-width:100%;display:block}
-h1,h2,h3,h4{font-weight:500;margin:0;text-wrap:balance}
-p{margin:0}
-button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:8px}
-.wrap{max-width:1320px;margin:0 auto;padding:0 max(4vw,16px)}
-.eb{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:500;text-transform:uppercase;color:var(--olive)}
-.eb::before{content:"";width:5px;height:5px;background:currentColor;border-radius:1px}
-.dark .eb,.hero .eb,.cta .eb{color:var(--lime)}
-h2{font-size:clamp(30px,3.4vw,40px);line-height:1.2;letter-spacing:-.01em}
-h2 .m{color:var(--mute2)}
-.dark h2 .m{color:rgba(251,247,234,.4)}
-.sub{color:var(--mute);max-width:46ch}
-.dark .sub{color:rgba(251,247,234,.6)}
-.sec{padding:clamp(80px,10vw,140px) 0}
-.dark{color:var(--cream)}
-.glass{background:var(--glass);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border:.8px solid var(--gline);border-radius:18px;box-shadow:var(--gshadow)}
-.grain{position:absolute;inset:0;pointer-events:none;opacity:.16;mix-blend-mode:overlay;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;font-size:12px;font-weight:500;padding:2px 10px;white-space:nowrap}
-.p-lime{background:var(--lime);color:var(--ink)}
-.p-glass{background:rgba(255,255,255,.12);color:var(--cream)}
-.p-line{border:.8px solid rgba(217,240,59,.6);color:var(--lime);padding:1px 9px}
-.btn{display:inline-flex;align-items:center;gap:12px;border-radius:999px;padding:5px 5px 5px 22px;font-size:15px;font-weight:500;white-space:nowrap;border:0;transition:transform .2s}
-.btn:hover{transform:translateY(-1px)}
-.btn .go{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--lime);color:var(--ink)}
-.btn .go svg{width:15px;height:15px;stroke-width:2}
-.b-cream{background:var(--cream);color:var(--ink)}
-.b-glass{background:linear-gradient(rgba(70,70,58,.9),rgba(38,38,31,.9));color:var(--cream);border:.8px solid rgba(255,255,255,.22)}
-svg.i{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;flex:none}
-.mark{fill:currentColor;display:block}
+/* home · hero */
+.hero{position:relative;overflow:hidden;min-height:calc(100vh - 72px);min-height:calc(100svh - 72px);display:flex;align-items:center;padding:clamp(48px,7vw,96px) 0}
+.hero .g1{width:46vw;height:46vw;right:2vw;top:50%;transform:translateY(-50%);background:radial-gradient(circle,rgba(255,255,255,.09),transparent 65%)}
+.hero .g2{width:40vw;height:30vw;left:-12vw;top:-10vw;background:radial-gradient(circle,rgba(120,112,100,.16),transparent 70%)}
+.hin{position:relative;width:100%;max-width:1440px;margin:0 auto;padding:0 clamp(16px,4vw,64px);display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;gap:clamp(40px,6vw,96px)}
+.hero h1{margin:26px 0 0;font-size:clamp(46px,6.6vw,104px);line-height:.98;font-weight:500;letter-spacing:-.035em;max-width:11ch;text-wrap:balance}
 
-/* nav */
-.nav{position:fixed;top:24px;left:50%;transform:translateX(-50%);z-index:50;display:flex;align-items:center;gap:6px;padding:4px 4px 4px 18px;border-radius:999px;color:var(--cream);background:linear-gradient(rgba(44,44,36,.84),rgba(24,24,19,.84));-webkit-backdrop-filter:blur(20px) saturate(1.3);backdrop-filter:blur(20px) saturate(1.3);border:.8px solid rgba(255,255,255,.2);transition:transform .35s,opacity .35s;width:max-content;max-width:calc(100% - 24px)}
-.nav.hide{transform:translate(-50%,-140%);opacity:0}
-.logo{display:flex;align-items:center;gap:10px;font-weight:500;font-size:17px;margin-right:22px;white-space:nowrap}
-.logo .mark{width:38px;height:17px}
-.links{display:flex;gap:4px}
-.links a{padding:8px 11px;border-radius:999px;font-size:15px;opacity:.88;white-space:nowrap}
-.links a:hover{background:rgba(255,255,255,.1);opacity:1}
-.lang{border:.8px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);color:var(--cream);border-radius:999px;height:40px;min-width:46px;padding:0 12px;font-size:13px;font-weight:500;margin-left:8px}
-.lang:hover{background:rgba(255,255,255,.14)}
-.nav .cta-n{background:var(--lime);color:var(--ink);padding:10px 20px;border-radius:999px;font-size:15px;font-weight:500;margin-left:6px;white-space:nowrap}
-.menu-b{display:none;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.12);place-items:center}
-.drop{display:none}
-.nav-r{display:flex;align-items:center;gap:6px}
-
-/* hero */
-.hero{position:relative;color:var(--cream);overflow:hidden;padding:180px 0 0;background:#11110d}
-.blob{position:absolute;border-radius:50%;filter:blur(80px);pointer-events:none}
-.hero .b1{width:70vw;height:55vw;left:15vw;top:-32vw;background:#3a3d1c;opacity:.75}
-.hero .b2{width:55vw;height:55vw;right:-20vw;top:8vw;background:#0b0b08;opacity:.9}
-.hero .b3{width:45vw;height:35vw;left:-12vw;top:25vw;background:#2a2c17;opacity:.6}
-.hero .b4{width:60vw;height:50vw;left:20vw;bottom:-28vw;background:#26281a;opacity:.7}
-@media (prefers-reduced-motion:no-preference){.hero .b1{animation:drift 18s ease-in-out infinite alternate}.hero .b3{animation:drift 24s ease-in-out infinite alternate-reverse}}
-@keyframes drift{to{transform:translate(6vw,4vw) scale(1.08)}}
-.hc{position:relative;text-align:center;display:flex;flex-direction:column;align-items:center}
-.badge{display:inline-flex;align-items:center;gap:10px;padding:4px 14px 4px 4px;border-radius:999px;background:linear-gradient(rgba(80,80,64,.55),rgba(40,40,32,.55));border:.8px solid rgba(255,255,255,.22);font-size:14px}
-.hero h1{font-size:clamp(44px,6.1vw,78px);line-height:1.05;letter-spacing:-.03em;margin-top:32px}
-.hero h1 i{font-style:normal;color:var(--lime)}
-.hero .lead{max-width:30em;margin-top:26px;font-size:clamp(16px,1.4vw,19px);color:rgba(251,247,234,.72)}
-.qbar{position:relative;margin-top:44px;width:min(640px,100%);display:flex;align-items:center;gap:12px;padding:6px 6px 6px 22px;border-radius:999px;background:linear-gradient(90deg,rgba(255,255,255,.09),rgba(255,255,255,.03));border:.8px solid rgba(255,255,255,.24);box-shadow:var(--gshadow)}
-.qbar>svg{color:var(--lime)}
-.qbar input{flex:1;background:none;border:0;color:var(--cream);font:inherit;font-size:17px;height:48px;outline:none}
-.qbar input::placeholder{color:rgba(251,247,234,.5)}
-.res{position:absolute;left:0;right:0;top:calc(100% + 8px);text-align:left;padding:6px;display:none;z-index:5;background:rgba(28,28,22,.95)}
-.res.on{display:block}
-.res a{display:flex;justify-content:space-between;gap:12px;padding:10px 14px;border-radius:12px;font-size:15px}
-.res a:hover,.res a:focus{background:rgba(255,255,255,.08)}
-.res small{opacity:.6;white-space:nowrap}
-.res .no{padding:10px 14px;opacity:.7;font-size:14px}
-.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:26px;font-size:14px}
-.chips .st{display:flex;align-items:center;gap:8px;padding:0 8px;opacity:.85}
-.chips .st::before,.chips button::before{content:"";width:6px;height:6px;border-radius:50%;background:rgba(251,247,234,.6)}
-.chips button{display:flex;align-items:center;gap:8px;padding:7px 13px;border-radius:999px;background:rgba(255,255,255,.05);border:.8px solid rgba(255,255,255,.15);color:rgba(251,247,234,.82);font-size:14px}
-.chips button:hover,.chips button.on{background:rgba(255,255,255,.13);color:var(--cream)}
-.chips button.on::before{background:var(--lime)}
-.watch{margin-top:18px;font-size:14px;opacity:.72;display:inline-flex;gap:6px;align-items:center}
-.float{position:absolute;width:248px;padding:14px 16px 15px;text-align:left;font-size:14px;color:rgba(251,247,234,.78)}
-.float b{display:flex;align-items:center;gap:8px;color:var(--cream);font-weight:500;font-size:14px;margin-bottom:4px}
-.float b span{margin-left:auto;font-variant-numeric:tabular-nums}
-.float .dot{width:8px;height:8px;border-radius:50%;background:var(--lime)}
-.f1{left:1%;top:-48px}.f2{right:1%;top:-60px}.f3{left:2%;top:300px}.f4{right:2%;top:330px}
-@media (prefers-reduced-motion:no-preference){.float{animation:bob 7s ease-in-out infinite}.f2{animation-delay:-2s}.f3{animation-delay:-4s}.f4{animation-delay:-5.5s}}
-@keyframes bob{50%{transform:translateY(-8px)}}
-
-/* launcher window */
-.win{position:relative;margin:70px auto 0;max-width:1200px;border-radius:24px 24px 0 0;background:linear-gradient(rgba(255,255,255,.12),rgba(255,255,255,.04));border:.8px solid rgba(255,255,255,.22);border-bottom:0;-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);overflow:hidden}
-.wbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 22px;border-bottom:.8px solid rgba(255,255,255,.12);font-size:14px}
-.dots{display:flex;gap:7px}.dots i{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.28)}
-.wbar .t{display:flex;align-items:center;gap:8px;opacity:.9}
-.wbar .t .mark{width:26px;height:12px}
-.wbar .live{display:flex;align-items:center;gap:7px;opacity:.85}.wbar .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--lime)}
-.wbody{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr)}
-.wl{padding:26px 24px;border-right:.8px solid rgba(255,255,255,.12);display:flex;flex-direction:column;gap:16px;text-align:left}
-.wl h4,.wr h4{font-size:19px}
-.field{display:flex;align-items:center;gap:10px;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.06);border:.8px solid rgba(255,255,255,.16);font-size:14px;color:rgba(251,247,234,.72)}
-.zone{border:1px dashed rgba(255,255,255,.26);border-radius:14px;padding:18px;text-align:center;font-size:14px}
-.zone b{display:block;font-weight:500;margin:8px 0 2px}
-.zone small{opacity:.62}
-.zone .ic{width:34px;height:34px;margin:0 auto;border-radius:50%;display:grid;place-items:center;background:rgba(217,240,59,.14);color:var(--lime)}
-.steps{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:14px;color:rgba(251,247,234,.72)}
-.steps li{display:flex;align-items:center;gap:12px}
-.steps span{width:22px;height:22px;border-radius:50%;border:.8px solid rgba(255,255,255,.35);display:grid;place-items:center;font-size:12px}
-.wl .btn{justify-content:space-between;margin-top:auto}
-.wr{padding:22px 24px 30px;text-align:left}
-.wr .hd{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;margin-bottom:16px}
-.wr .hd p{font-size:13px;opacity:.62}
-.ring-s{display:flex;align-items:center;gap:8px;padding:6px 12px 6px 6px;border-radius:999px;background:rgba(255,255,255,.07);border:.8px solid var(--gline);font-size:13px;white-space:nowrap}
-.mods{border-radius:14px;background:rgba(0,0,0,.25);border:.8px solid rgba(255,255,255,.1);overflow:hidden}
-.mods ul{list-style:none;margin:0;padding:0}
-.mods li{display:grid;grid-template-columns:22px minmax(0,1fr) auto 40px;gap:12px;align-items:center;padding:12px 16px;border-bottom:.8px solid rgba(255,255,255,.07);font-size:14px}
-.mods li:last-child{border:0}
-.mods .n{opacity:.5;font-variant-numeric:tabular-nums}
-.mods small{opacity:.58;white-space:nowrap}
-.tg{width:36px;height:20px;border-radius:20px;background:rgba(255,255,255,.18);position:relative;border:0;padding:0}
-.tg::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--cream);transition:left .2s}
-.tg[aria-pressed=true]{background:var(--lime)}.tg[aria-pressed=true]::after{left:18px;background:var(--ink)}
-.wr .note{font-size:12.5px;opacity:.58;margin-top:12px}
-
-/* how */
-.head-c{text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px}
-.tl{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:70px}
-.tl::before{content:"";position:absolute;left:12px;right:12px;top:7px;height:1px;background:linear-gradient(90deg,var(--ink),rgba(20,20,15,.12))}
-.stp .pin{width:16px;height:16px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 5px rgba(217,240,59,.55);position:relative}
-.stp .no{display:block;margin-top:26px;font-size:12px;color:var(--olive)}
-.stp h3{font-size:22px;margin-top:12px}
-.stp p{color:var(--mute);margin-top:8px;font-size:15px;max-width:32ch}
-.mock{margin-top:26px;border-radius:22px;padding:34px 22px 22px;min-height:340px;display:flex;align-items:flex-end;position:relative;overflow:hidden}
-.stp:nth-child(2) .mock{margin-top:60px}
-.mk1{background:linear-gradient(160deg,#ecead9,#d3d0b8)}
-.mk2{background:radial-gradient(circle at 70% 10%,#4c4f2b,#16160f 68%)}
-.mk3{background:linear-gradient(160deg,#eef6bd,#cfe55a)}
-.mc{width:100%;border-radius:16px;padding:16px;background:rgba(255,255,255,.55);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:.8px solid rgba(255,255,255,.7);font-size:13.5px}
-.mk2 .mc{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.18);color:var(--cream)}
-.mc .hd{display:flex;justify-content:space-between;align-items:center;font-size:15px;font-weight:500;padding-bottom:10px;border-bottom:.8px solid rgba(20,20,15,.1)}
-.mk2 .mc .hd{border-color:rgba(255,255,255,.14)}
-.mc .hd small{font-weight:400;opacity:.55;font-size:12.5px}
-.mc ul{list-style:none;margin:0;padding:0}
-.mc li{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:.8px solid rgba(20,20,15,.08)}
-.mc li:last-child{border:0}
-.mc li .f{width:24px;height:24px;border-radius:7px;background:#fff;display:grid;place-items:center}
-.mc li .f svg{width:13px;height:13px}
-.mc li .ok{margin-left:auto;color:var(--olive)}
-.mc .big{font-size:46px;letter-spacing:-.03em;margin:10px 0 8px;line-height:1}
-.mc .bar{height:3px;border-radius:3px;background:var(--lime)}
-.mc .tags{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:12px}
-.mc .tags span{background:rgba(255,255,255,.1);border-radius:6px;text-align:center;padding:4px 2px;font-size:11.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mc .ft{margin-top:12px;opacity:.7;font-size:12.5px}
-.mk3 .tagv{position:absolute;top:20px;right:20px;background:var(--ink);color:var(--cream);border-radius:14px;padding:10px 14px;font-size:12px;line-height:1.2}
-.mk3 .tagv b{display:block;font-size:26px;font-weight:500;letter-spacing:-.02em;color:var(--lime)}
-.mc .dl{width:7px;height:7px;border-radius:50%;background:var(--ink);flex:none}
-.mc .dl.t{background:rgba(20,20,15,.35)}
-
-/* patch dashboard */
-.risk{background:linear-gradient(#11110d,#191a12 55%,#22241a)}
-.row-h{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap}
-.row-h .sub{font-size:15px}
-.dash{margin-top:44px;padding:16px;border-radius:24px}
-.dh{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:2px 4px 16px}
-.dh .t{display:flex;align-items:center;gap:12px;font-weight:500}
-.dh .t .ic{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center}
-.dh .t .ic .mark{width:20px;height:9px}
-.tabs{display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(0,0,0,.28);flex-wrap:wrap}
-.tabs button{border:0;background:none;padding:7px 14px;border-radius:999px;font-size:13px;color:rgba(251,247,234,.75);min-height:34px}
-.tabs button[aria-selected=true]{background:rgba(255,255,255,.12);color:var(--cream)}
-.dg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2.15fr);gap:14px}
-.pane{border-radius:18px;background:rgba(255,255,255,.04);border:.8px solid rgba(255,255,255,.1);padding:18px}
-.ring-big{display:grid;place-items:center;margin:16px auto 20px;width:min(230px,100%);aspect-ratio:1;position:relative}
-.ring-big svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
-.ring-big b{font-size:62px;font-weight:500;letter-spacing:-.03em;line-height:1}
-.ring-big b small{font-size:16px;opacity:.55;letter-spacing:0;font-weight:400}
-.ring-big span{display:block;text-align:center;font-size:13px;opacity:.62;margin-top:6px}
-.qs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-.qs div{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.05);font-size:13px}
-.qs div span{display:flex;align-items:center;gap:7px;opacity:.8}
-.qs div span::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--c,var(--cream))}
-.qs b{font-weight:500;font-size:16px}
-.mg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.mcard{display:flex;align-items:center;gap:12px;padding:14px;border-radius:16px;background:rgba(255,255,255,.05);border:.8px solid rgba(255,255,255,.1)}
-.mcard .r{width:44px;height:44px;flex:none;position:relative;display:grid;place-items:center}
-.mcard .r svg{position:absolute;inset:0;transform:rotate(-90deg)}
-.mcard .r i{font-style:normal;font-size:12px;color:var(--lime)}
-.mcard b{display:block;font-weight:500;font-size:15px}
-.mcard small{font-size:12.5px;opacity:.58}
-.mcard small.w{color:var(--lime);opacity:1}
-.focus{margin-top:12px}
-.focus .hd{display:flex;justify-content:space-between;gap:10px;font-size:15px;font-weight:500;padding-bottom:6px}
-.focus .hd small{font-weight:400;opacity:.55;font-size:12.5px}
-.focus ul{list-style:none;margin:0;padding:0}
-.focus li{display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:14px;align-items:center;padding:11px 0;border-top:.8px solid rgba(255,255,255,.07);font-size:14.5px}
-.focus li small{opacity:.55;font-size:12.5px;white-space:nowrap}
-.focus .pill{justify-self:start}
-.p-test{background:var(--cream);color:var(--ink)}
-
-/* statement */
-.say{height:220vh;position:relative}
-.say .st{position:sticky;top:0;height:100vh;display:grid;place-items:center;text-align:center}
-.say p.big{font-size:clamp(28px,3.6vw,46px);line-height:1.2;letter-spacing:-.02em;max-width:22em;margin-top:22px;font-weight:500}
-.say p.big span{color:rgba(20,20,15,.15);transition:color .25s}
-.say p.big span.on{color:var(--ink)}
-.tagf{position:absolute;display:flex;align-items:center;gap:10px;padding:10px 16px;border-radius:14px;background:#fff;font-size:13.5px;box-shadow:0 12px 30px -16px rgba(0,0,0,.25);opacity:0;transition:opacity .5s,transform .5s;transform:translateY(10px)}
-.tagf.on{opacity:1;transform:none}
-.tagf .spin{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--olive);border-right-color:transparent}
-.tagf b{font-weight:500}
-.tagf span{color:var(--mute)}
-.tg1{left:12%;top:26%}.tg2{right:13%;bottom:28%}
-
-/* tools */
-.tdots{display:flex;gap:10px;margin-top:6px}
-.tdots i{width:16px;height:16px;border-radius:50%}
-.tbox{margin-top:56px;border-radius:24px;background:#151510;color:var(--cream);padding:14px}
-.tbh{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:6px 8px 16px;font-size:14px}
-.tbh .t{display:flex;align-items:center;gap:10px;font-weight:500;font-size:16px}
-.tbh .t .mark{width:30px;height:13px}
-.tbh .c{opacity:.6}
-.tbh .r{justify-self:end}
-.tgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.tc{border-radius:18px;background:#1e1e18;padding:10px 10px 16px;display:flex;flex-direction:column}
-.tv{border-radius:14px;aspect-ratio:3/4;padding:14px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
-.tv .shot{border-radius:10px;overflow:hidden;box-shadow:0 14px 30px -12px rgba(0,0,0,.6);border:.8px solid rgba(255,255,255,.22)}
-.tv .shot img{aspect-ratio:16/10;object-fit:cover;width:100%}
-.tv .sc{position:absolute;top:12px;right:12px;font-size:12px;font-weight:500;padding:4px 10px;border-radius:999px;background:var(--cream);color:var(--ink)}
-.tv h4{font-size:clamp(20px,1.7vw,24px);line-height:1.12;letter-spacing:-.01em}
-.v1{background:radial-gradient(circle at 30% 10%,#4e522c,#1a1b12 70%)}
-.v2{background:linear-gradient(170deg,#2c2c25,#171712)}
-.v3{background:linear-gradient(170deg,#f3f0e3,#d8d4bf);color:var(--ink)}
-.v4{background:linear-gradient(170deg,#eef7b9,#cbe33f);color:var(--ink)}
-.v5{background:radial-gradient(circle at 70% 0%,#5d6044,#25261d 70%)}
-.tc .tf{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px 6px 4px}
-.tc .tf b{font-weight:500}
-.tc p{font-size:13px;opacity:.6;padding:0 6px}
-.tc .tf .pill{background:rgba(255,255,255,.08)}
-.tc .tf .rl{background:var(--lime);color:var(--ink)}
-.tc a.buy{margin:12px 6px 0;font-size:13.5px;color:var(--lime)}
-.tc a.buy.q{color:rgba(251,247,234,.58)}
-
-/* crystal */
-.s3{background:linear-gradient(#24261a,#18190f 55%,#0f0f0b)}
-.cg{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,400px);gap:40px;align-items:center;margin-top:30px}
-.stage{position:relative;height:min(560px,70vw);min-height:380px;touch-action:pan-y;cursor:grab}
-.stage canvas{position:absolute;inset:0;width:100%;height:100%}
-.lbl{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:6px;padding:4px 10px 4px 4px;border-radius:999px;background:rgba(30,30,24,.78);border:.8px solid rgba(255,255,255,.22);font-size:12.5px;color:var(--cream);white-space:nowrap;transition:opacity .2s}
-.lbl i{font-style:normal;width:22px;height:22px;border-radius:50%;background:rgba(255,255,255,.14);display:grid;place-items:center;font-size:11px}
-.compact .lbl{padding:4px}.compact .lbl span{display:none}
-.lbl.sel i{background:var(--lime);color:var(--ink)}
-.drag{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);font-size:13px;opacity:.68;display:flex;gap:6px;align-items:center;white-space:nowrap}
-.panel{padding:22px;border-radius:24px;background:linear-gradient(rgba(255,255,255,.12),rgba(255,255,255,.04))}
-.panel .top{display:flex;justify-content:space-between;align-items:center;font-size:13px;opacity:.9}
-.panel .val{font-size:clamp(44px,5vw,60px);letter-spacing:-.03em;line-height:1;margin-top:22px}
-.panel .val small{font-size:16px;opacity:.6;letter-spacing:0}
-.panel h3{font-size:24px;margin-top:8px}
-.panel .bar{height:3px;border-radius:3px;background:rgba(255,255,255,.14);margin:18px 0}
-.panel .bar i{display:block;height:100%;border-radius:3px;background:var(--lime);transition:width .4s}
-.panel .lab{font-size:12.5px;opacity:.62;margin-bottom:6px}
-.panel .txt{font-size:15px;line-height:1.45}
-.panel .fx{margin-top:0;padding:12px 14px;border-radius:12px;background:rgba(255,255,255,.07);font-size:14px;display:flex;gap:10px;align-items:baseline}
-.panel .fx::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--lime);flex:none;transform:translateY(-2px)}
-.blist{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-top:18px}
-.blist button{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 12px;border-radius:10px;border:0;background:rgba(255,255,255,.07);font-size:13px;color:var(--cream);text-align:left;min-height:38px}
-.blist button span{display:flex;align-items:center;gap:7px}
-.blist button span::before{content:"";width:6px;height:6px;border-radius:50%;background:rgba(251,247,234,.55)}
-.blist button[aria-pressed=true]{background:var(--cream);color:var(--ink)}
-.blist button[aria-pressed=true] span::before{background:var(--olive)}
-
-/* contrast */
-.cx{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.25fr);gap:48px;align-items:stretch}
-.cx-l{display:flex;flex-direction:column;justify-content:space-between;gap:40px}
-.cx-l .sub{margin-top:18px;font-size:15px}
-.items{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink);width:min(100%,440px)}
-.items button{width:100%;display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 0;text-align:left;border:0;background:none;padding:14px 0;border-bottom:.8px solid var(--line);color:var(--mute2);font-size:18px}
-.items button span{font-size:12px;color:var(--olive);padding-top:5px}
-.items button small{grid-column:2;font-size:14px;color:var(--mute);display:none}
-.items button[aria-selected=true]{color:var(--ink)}
-.items button[aria-selected=true] small{display:block}
-.cx-r{background:#fffdf6;border-radius:24px;padding:clamp(18px,2.5vw,28px)}
-.vs{display:grid;grid-template-columns:minmax(0,1fr) 44px minmax(0,1fr);align-items:center}
-.vs .lab{font-size:12px;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
-.vcard{border-radius:16px;aspect-ratio:1/1.02;padding:16px;display:flex;flex-direction:column;justify-content:space-between}
-.vc-a{background:#efece0;border:.8px solid var(--line)}
-.vc-b{background:radial-gradient(circle at 70% 0%,#4c4f2b,#16160f 70%);color:var(--cream)}
-.vcard .k{font-size:13px;opacity:.7}
-.vcard .v{font-size:clamp(30px,3.4vw,44px);letter-spacing:-.03em;line-height:1.05}
-.vc-b .v{color:var(--lime)}
-.vcard .v small{display:block;font-size:15px;letter-spacing:0;opacity:.75;margin-top:6px;line-height:1.35;color:var(--cream)}
-.vc-a .v small{color:var(--ink)}
-.vcard ul{list-style:none;margin:0;padding:0;font-size:13.5px;display:grid;gap:6px}
-.vcard li{display:flex;gap:8px;opacity:.85}
-.neq{width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--lime);display:grid;place-items:center;margin:0 auto;font-size:18px;box-shadow:0 0 0 6px #fffdf6}
-.vs .cap{font-size:12.5px;color:var(--mute);margin-top:8px}
-.warn{margin-top:20px;border-radius:14px;background:var(--ink);color:var(--cream);padding:14px 16px;display:flex;gap:14px;align-items:center}
-.warn .ic{width:34px;height:34px;border-radius:9px;background:rgba(255,255,255,.07);display:grid;place-items:center;color:var(--lime);flex:none}
-.warn b{display:block;color:var(--lime);font-weight:500}
-.warn span{font-size:13.5px;opacity:.75}
-
-/* journey */
-.hist{margin-top:44px;border-radius:24px;position:relative;overflow:hidden;color:var(--cream);background:#16160f;height:480px}
-.hist .b1{width:60%;height:120%;left:-10%;top:-30%;background:#2e301b;opacity:.9}
-.hist .b2{width:50%;height:80%;left:35%;top:0;background:#4b4e2e;opacity:.55}
-.hist .b3{width:45%;height:70%;right:-10%;bottom:-30%;background:#a9c034;opacity:.35}
-.hist .hh{position:absolute;left:26px;top:24px;z-index:2}
-.hist .hh b{font-weight:500;font-size:17px;display:block}
-.hist .hh small{opacity:.68;font-size:13px}
-.hist svg{position:absolute;inset:0;width:100%;height:100%;z-index:1}
-.ms{position:absolute;z-index:2;transform:translate(-50%,0);width:196px;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.09);border:.8px solid rgba(255,255,255,.24);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);font-size:13px}
-.ms small{opacity:.68;display:flex;justify-content:space-between}
-.ms b{display:block;font-weight:500;font-size:15px;margin-top:2px}
-.ms.next{border-style:dashed;background:rgba(255,255,255,.04)}
-.ms.next small{color:var(--lime);opacity:1}
-
-/* faq */
-.fq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:40px}
-.fq h2{margin-top:18px}
-details{border-bottom:.8px solid var(--line)}
-summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px 0;font-size:17px;cursor:pointer}
-summary::-webkit-details-marker{display:none}
-summary svg{transition:transform .25s}
-details[open] summary svg{transform:rotate(180deg)}
-details p{color:var(--mute);font-size:15px;padding:0 40px 22px 0;margin-top:-6px}
-
-/* cta */
-.cta{position:relative;overflow:hidden;background:#0f0f0b;color:var(--cream);padding:clamp(120px,16vw,220px) 0;text-align:center}
-.cta .b1{width:50vw;height:40vw;left:-15vw;top:-20vw;background:#33361c;opacity:.85}
-.cta .b2{width:40vw;height:35vw;right:-5vw;top:5vw;background:#45481f;opacity:.6}
-.cta .b3{width:50vw;height:30vw;left:20vw;bottom:-25vw;background:#060604}
-.cta .in{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px}
-.cta h2{font-size:clamp(36px,4.6vw,58px);line-height:1.08;letter-spacing:-.02em}
-.cta p{opacity:.72;max-width:40ch}
-
-/* footer */
-.foot{background:#0c0c09;color:var(--cream);padding:90px 0 30px}
-.fg{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(4,minmax(0,1fr))}
-.fg .ab p{opacity:.72;margin:16px 0 22px;max-width:28ch;font-size:15px}
-.fcol{padding:0 22px;border-left:.8px solid rgba(255,255,255,.08)}
-.fcol h4{font-size:12px;color:var(--lime);font-weight:500;margin-bottom:16px}
-.fcol ul{list-style:none;margin:0;padding:0;display:grid;gap:10px;font-size:15px}
-.fcol a{opacity:.85}.fcol a:hover{opacity:1;color:var(--lime)}
-.word{position:relative;margin-top:60px;border-top:.8px solid rgba(255,255,255,.08);text-align:center;overflow:hidden;padding-top:40px}
-.word b{font-size:clamp(70px,15vw,220px);font-weight:500;letter-spacing:-.05em;line-height:.9;display:inline-block;background:linear-gradient(90deg,#f4efdc 0 22%,#25251e 26%);-webkit-background-clip:text;background-clip:text;color:transparent}
-.word::before{content:"";position:absolute;left:25%;top:0;width:24%;height:100%;background:radial-gradient(ellipse at 50% 0,rgba(225,245,140,.2),transparent 65%);pointer-events:none}
-.fbar{margin-top:20px;border-radius:16px;padding:14px 20px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;font-size:12.5px;color:rgba(251,247,234,.68);background-color:#15150f;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:6px 6px;border:.8px solid rgba(255,255,255,.07)}
-.soc{display:flex;gap:8px}
-.soc a{width:30px;height:30px;border-radius:8px;background:rgba(255,255,255,.07);display:grid;place-items:center}
-.soc a:hover{color:var(--lime)}
-.soc svg{width:15px;height:15px}
-.disc{font-size:12.5px;color:rgba(251,247,234,.42);margin-top:18px;max-width:110ch}
-
-@media (max-width:1320px){.float{display:none}}
-@media (max-width:1180px){.tgrid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}.tc{flex:0 0 260px;scroll-snap-align:start}.mg{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:1040px){
-.links,.nav .cta-n{display:none}.menu-b{display:grid}.nav{width:calc(100% - 24px);justify-content:space-between}
-.drop{position:absolute;top:calc(100% + 8px);left:0;right:0;border-radius:22px;padding:10px;background:linear-gradient(rgba(40,40,32,.97),rgba(22,22,17,.97));border:.8px solid rgba(255,255,255,.14)}
-.nav.open .drop{display:grid}
-.drop a{padding:12px 14px;border-radius:12px;font-size:16px}
-.drop a:last-child{background:var(--lime);color:var(--ink);text-align:center;margin-top:6px;border-radius:999px;font-weight:500}
+/* home · epic card */
+.stage{display:grid;place-items:center;perspective:1400px}
+.ecard{--rx:0deg;--ry:0deg;--sx:50%;--sy:50%;position:relative;width:min(400px,100%);aspect-ratio:5/7;border-radius:30px;padding:1.5px;
+  background:linear-gradient(140deg,#fff0bf 0%,#c99f3a 22%,#3d2f10 48%,#b88f2e 74%,#f7e3a0 100%);
+  transform:rotateX(var(--rx)) rotateY(var(--ry));transition:transform .6s cubic-bezier(.2,.7,.2,1);
+  box-shadow:0 60px 120px -50px rgba(0,0,0,1),0 0 90px -25px rgba(212,171,69,.35)}
+.ecard.live{transition:transform .08s linear}
+.ecard{display:block;cursor:pointer}
+.ecard:focus-visible{outline-offset:6px;border-radius:30px}
+.ec{position:relative;height:100%;border-radius:28.5px;overflow:hidden;display:flex;flex-direction:column;padding:24px 26px 26px;
+  background:radial-gradient(120% 75% at 50% 0%,#3d331d 0%,#1d1911 48%,#0c0b09 100%)}
+.ec::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;
+  background:linear-gradient(115deg,transparent 35%,rgba(255,230,160,.2) 48%,transparent 62%);background-size:260% 260%;background-position:var(--sx) var(--sy)}
+.ec-top{position:relative;display:flex;justify-content:space-between;align-items:center;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--tx2)}
+.tag{padding:5px 12px 5px 14px;border-radius:999px;border:1px solid rgba(232,196,100,.55);color:#f0d27a;background:rgba(212,171,69,.08)}
+.emb{position:relative;flex:1;display:grid;place-items:center}
+.emb .ring{position:absolute;width:78%;aspect-ratio:1;border-radius:50%;border:1px solid rgba(232,196,100,.16)}
+.emb .ring.r2{width:58%;border-color:rgba(232,196,100,.26);background:radial-gradient(circle,rgba(232,196,100,.1),transparent 70%)}
+.emb .ring.r3{width:98%;border-style:dashed;border-color:rgba(232,196,100,.1)}
+.emb svg{position:relative;width:62%;height:auto;aspect-ratio:2475/1075;filter:drop-shadow(0 12px 24px rgba(0,0,0,.7))}
+.ec-bot{position:relative;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;padding-top:18px;border-top:1px solid rgba(232,196,100,.2)}
+.ec-bot b{display:block;font-size:clamp(22px,2vw,27px);font-weight:600;letter-spacing:-.015em;line-height:1.1}
+.ec-bot small{display:block;margin-top:6px;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:rgba(240,210,122,.8)}
+.ver{font-size:clamp(52px,5vw,68px);font-weight:600;letter-spacing:-.04em;line-height:.85}
+@media (max-width:900px){
+.hero{min-height:0}
+.hin{grid-template-columns:minmax(0,1fr);text-align:center;justify-items:center}
+.hero h1{margin-inline:auto}
+.ecard{width:min(340px,100%)}
 }
-@media (max-width:980px){
-.dg,.cg,.cx,.fq{grid-template-columns:minmax(0,1fr)}
-.wbody{grid-template-columns:minmax(0,1fr)}.wl{border-right:0;border-bottom:.8px solid rgba(255,255,255,.12)}
-.fg{grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 0}.fg .ab{grid-column:1/-1}
-.fcol:nth-child(2n){border-left:0;padding-left:0}
-}
+
+/* home · toolkit */
+.flt{display:flex;gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
+.flt button{height:40px;padding:0 18px;border-radius:999px;font-size:13.5px;font-weight:500;letter-spacing:.02em;color:var(--tx2);display:inline-flex;align-items:center;gap:8px;transition:background .2s,color .2s}
+.flt button:hover{color:var(--tx)}
+.flt button[aria-selected=true]{background:linear-gradient(180deg,#c4ffdf,#45c28a);color:var(--on-mint);box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+.flt small{font-size:11.5px;opacity:.7}
+.tgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:48px}
+.tc{position:relative;border-radius:24px;padding:1px;background:linear-gradient(150deg,rgba(255,255,255,.34),rgba(255,255,255,.06) 40%,rgba(255,255,255,.04) 60%,rgba(255,255,255,.22));transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s}
+.tc:hover,.tc.rv.in:hover{transform:translateY(-6px);box-shadow:0 40px 80px -40px rgba(0,0,0,1);transition-delay:0s!important}
+.tci{height:100%;border-radius:23px;overflow:hidden;display:flex;flex-direction:column;background:radial-gradient(120% 70% at 50% 0%,#262625 0%,#161616 55%,#0f0f0f 100%)}
+.tshot{position:relative;margin:10px 10px 0;border-radius:16px;overflow:hidden;background:#000;aspect-ratio:16/10}
+.tshot{display:block}
+.tshot .tart{position:absolute;inset:0}
+.tshot .tapp{transition:transform .6s cubic-bezier(.2,.7,.2,1),filter .4s}
+.tc:hover .tshot .tapp{transform:scale(1.07) translateY(-3px)}
+.tc.soon .tshot .tapp{filter:brightness(.72) saturate(.6)}
+.tc.soon:hover .tshot .tapp{filter:none}
+.tb h3 a:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.tmore{display:flex;justify-content:center;margin-top:40px}
+.tshot .chip{position:absolute;left:12px;top:12px}
+.chip{display:inline-flex;align-items:center;gap:7px;height:28px;padding:0 12px;border-radius:999px;font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.chip.rel{background:linear-gradient(180deg,#f4f3ef,#b9b8b3);color:#121212}
+.chip.soon{background:rgba(14,14,14,.72);border:1px solid rgba(255,255,255,.28);color:var(--tx);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.chip.soon::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;opacity:.75}
+@media (prefers-reduced-motion:no-preference){.chip.soon::before{animation:pulse 1.8s ease-in-out infinite}}
+@keyframes pulse{50%{opacity:.2}}
+.tb{flex:1;display:flex;flex-direction:column;padding:20px 22px 22px}
+.tr{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--tx2)}
+.tb h3{margin:10px 0 0;font-size:clamp(22px,1.8vw,26px);font-weight:600;letter-spacing:-.015em;line-height:1.15}
+.tb .tl{margin:6px 0 0;font-size:16px;color:var(--tx)}
+.tb .td{margin:8px 0 0;font-size:14.5px;color:var(--tx2);line-height:1.5}
+.tf{margin-top:auto;padding-top:20px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.price{font-size:26px;font-weight:600;letter-spacing:-.02em;line-height:1}
+.price small{display:block;margin-top:6px;font-size:11.5px;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--tx2)}
+.tf .cta{height:46px;padding:0 26px;font-size:13px}
+.ask{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--tx2);transition:color .2s,gap .2s}
+.ask:hover{color:var(--tx);gap:12px}
+.tc.feat{grid-column:span 2}
+.tc.feat .tci{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+.tc.feat .tshot{margin:10px;aspect-ratio:auto;min-height:100%}
+.tc.feat .tb{padding:30px 30px 30px 18px}
+.tc.feat h3{font-size:clamp(28px,2.6vw,38px)}
+.tc.feat .tl{font-size:18px}
+.empty{grid-column:1/-1;padding:40px;text-align:center;color:var(--tx2)}
+@media (max-width:1100px){.tgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:760px){
-.hero{padding-top:130px}
-.tl{grid-template-columns:minmax(0,1fr);gap:50px}.tl::before{display:none}.stp:nth-child(2) .mock{margin-top:26px}
-.tbh{grid-template-columns:1fr auto}.tbh .c{display:none}
-.hist{height:auto;padding:90px 20px 24px}.hist svg{display:none}
-.hist .ms{position:relative;left:auto!important;top:auto!important;transform:none;width:100%;margin-top:10px}
-.vs{grid-template-columns:minmax(0,1fr)}.neq{margin:10px auto}.vcard{aspect-ratio:auto;min-height:190px}
-.tg1{left:4%;top:16%}.tg2{right:4%;bottom:16%}
-.say{height:180vh}
+.tgrid{grid-template-columns:minmax(0,1fr);gap:16px}
+.tc.feat{grid-column:auto}
+.tc.feat .tci{grid-template-columns:minmax(0,1fr)}
+.tc.feat .tshot{margin:10px 10px 0;aspect-ratio:16/10;min-height:0}
+.tc.feat .tb{padding:20px 22px 22px}
+.flt{width:100%;justify-content:space-between}.flt button{padding:0 12px}
 }
-@media (max-width:560px){
-.wr .hd{flex-direction:column}
-.mods li{grid-template-columns:18px minmax(0,1fr) 40px}.mods small{display:none}
-.mg{grid-template-columns:minmax(0,1fr)}
-.focus li{grid-template-columns:minmax(0,1fr) auto}.focus li .pill{grid-column:1/-1}
-.blist{grid-template-columns:minmax(0,1fr)}
-.fg{grid-template-columns:minmax(0,1fr)}.fcol{border-left:0;padding:0}
-.chips .st{width:100%;justify-content:center}
-.logo{margin-right:8px}
-}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
-<symbol id="d04" viewBox="0 0 2475 1075"><path fill-rule="evenodd" d="M0 0H727.5A537.5 537.5 0 0 1 727.5 1075H241A80 80 0 0 1 161 995V178C161 55.24 50 0 0 0ZM457 296V779H727.5A241.5 241.5 0 0 0 727.5 296Z"/><path d="M1088.5 40.22A537.5 537.5 0 1 1 1088.5 1034.78A614.5 614.5 0 0 0 1292.56 779A241.5 241.5 0 0 0 1534 537.5A241.5 241.5 0 0 0 1292.56 296A614.5 614.5 0 0 0 1088.5 40.22Z"/><path d="M2031 148A148 148 0 0 1 2327 148V927A148 148 0 0 1 2031 927Z"/><path d="M1906.09 571H2327A148 148 0 0 1 2327 867H1811.19A614.5 614.5 0 0 0 1906.09 571Z"/></symbol>
+<defs><linearGradient id="goldm" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3c4"/><stop offset=".45" stop-color="#e6c25e"/><stop offset="1" stop-color="#9a7320"/></linearGradient></defs>
 <symbol id="arr" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
-<symbol id="spark" viewBox="0 0 24 24"><path d="M12 3c.6 4.6 2.4 6.4 7 7-4.6.6-6.4 2.4-7 7-.6-4.6-2.4-6.4-7-7 4.6-.6 6.4-2.4 7-7z"/></symbol>
-<symbol id="down" viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
-<symbol id="chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
-<symbol id="file" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/></symbol>
-<symbol id="chk" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
-<symbol id="up" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14"/></symbol>
-<symbol id="user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
-<symbol id="warn" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></symbol>
-<symbol id="rot" viewBox="0 0 24 24"><path d="M20 12a8 8 0 1 1-2.3-5.6M20 4v5h-5"/></symbol>
-<symbol id="menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+<symbol id="wa" viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/><path d="M9.5 9.5c.3 1.6 1.4 3 3 3.9l1-.9 1.6.8c-.2 1-1 1.6-2 1.5-2.6-.4-4.6-2.4-5-5-.1-1 .5-1.8 1.5-2l.8 1.6z"/></symbol>
 <symbol id="fb" viewBox="0 0 24 24"><path d="M14 8h3V4h-3a4 4 0 0 0-4 4v3H7v4h3v6h4v-6h3l1-4h-4V8z"/></symbol>
 <symbol id="gh" viewBox="0 0 24 24"><path d="M9 19c-4 1.4-4-2-6-2.5M15 21v-3.5a3 3 0 0 0-.9-2.4c3-.3 6-1.4 6-6.5a5 5 0 0 0-1.4-3.5 4.6 4.6 0 0 0-.1-3.5s-1.1-.3-3.6 1.4a12.4 12.4 0 0 0-6.5 0C6 1.3 4.9 1.6 4.9 1.6a4.6 4.6 0 0 0-.1 3.5A5 5 0 0 0 3.4 8.6c0 5 3 6.2 6 6.5a3 3 0 0 0-.9 2.4V21"/></symbol>
-<symbol id="wa" viewBox="0 0 24 24"><path d="M4 20l1.3-3.9A8 8 0 1 1 8 19z"/></symbol>
+<symbol id="d04" viewBox="0 0 2475 1075"><path fill-rule="evenodd" d="M0 0H727.5A537.5 537.5 0 0 1 727.5 1075H241A80 80 0 0 1 161 995V178C161 55.24 50 0 0 0ZM457 296V779H727.5A241.5 241.5 0 0 0 727.5 296Z"/><path d="M1088.5 40.22A537.5 537.5 0 1 1 1088.5 1034.78A614.5 614.5 0 0 0 1292.56 779A241.5 241.5 0 0 0 1534 537.5A241.5 241.5 0 0 0 1292.56 296A614.5 614.5 0 0 0 1088.5 40.22Z"/><path d="M2031 148A148 148 0 0 1 2327 148V927A148 148 0 0 1 2031 927Z"/><path d="M1906.09 571H2327A148 148 0 0 1 2327 867H1811.19A614.5 614.5 0 0 0 1906.09 571Z"/></symbol>
 </svg>
 
-<header class="nav" id="nav">
-  <a class="logo" href="#top" aria-label="Dzerofour Project"><svg class="mark"><use href="#d04"/></svg>Dzerofour</a>
-  <nav class="links" aria-label="Main menu"><a href="#how" data-id="Cara kerja">How it works</a><a href="#patch">Patch</a><a href="#tools">Tools</a><a href="#project" data-id="Proyek">Project</a><a href="#faq">FAQ</a></nav>
-  <div class="nav-r">
-    <button class="lang" id="lang" type="button" aria-label="Ganti ke Bahasa Indonesia">ID</button>
-    <a class="cta-n" href="#member" data-id="Jadi member">Become a member</a>
-    <button class="menu-b" id="menuB" aria-label="Open menu" aria-expanded="false"><svg class="i"><use href="#menu"/></svg></button>
+<header class="hdr" id="hdr">
+  <div class="bar">
+    <a class="logo" href="./" aria-label="Dzerofour Project"><span class="badge"><svg class="mark"><use href="#d04"/></svg></span><span class="word">Dzerofour</span></a>
+    <nav class="nav" aria-label="Main menu">
+      <a href="./#top" data-k="home">Home</a>
+      <a href="patchoverhaul.html" data-k="patch">Patch</a>
+      <a href="toolkit.html" data-k="toolkit">Toolkit</a>
+      <a href="./#updates" data-k="updates">Updates</a>
+      <a href="database.html" data-k="dbid">Database ID</a>
+    </nav>
+    <div class="hr">
+      <button class="lang" id="lang" type="button" aria-label="Ganti ke Bahasa Indonesia">ID</button>
+      <a class="cta gold" href="member.html" data-k="cta">Become a member</a>
+      <button class="menu" id="menuB" type="button" aria-label="Open menu" aria-expanded="false"><i></i></button>
+    </div>
   </div>
-  <div class="drop" id="drop"><a href="#how" data-id="Cara kerja">How it works</a><a href="#patch">Patch</a><a href="#tools">Tools</a><a href="#project" data-id="Proyek">Project</a><a href="#faq">FAQ</a><a href="#member" data-id="Jadi member">Become a member</a></div>
+  <div class="drop" id="drop">
+    <a href="./#top" data-k="home">Home</a>
+    <a href="patchoverhaul.html" data-k="patch">Patch</a>
+    <a href="toolkit.html" data-k="toolkit">Toolkit</a>
+    <a href="./#updates" data-k="updates">Updates</a>
+    <a href="database.html" data-k="dbid">Database ID</a>
+    <a class="cta gold" href="member.html" data-k="cta">Become a member</a>
+  </div>
 </header>
 
+<main>
 <section class="hero" id="top">
-  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="blob b4"></div><div class="grain"></div>
-  <div class="wrap hc">
-    <div class="glass float f1"><b><i class="dot"></i>Database 2026/27<span data-id="25.219">25,219</span></b><span data-id="Pemain, tanpa satu pun pemain dummy.">Players, and not a single dummy among them.</span></div>
-    <div class="glass float f2"><b><i class="dot" style="background:var(--cream)"></i>Launcher<span>1.0.6 Beta</span></b><span data-id="Pasang database langsung dari aplikasi.">Installs the database right from the app.</span></div>
-    <div class="glass float f3"><b data-id="≠ Kapasitas">≠ Capacity</b><span data-id="Bawaan 20.800 pemain. Dzerofour 40.000.">Stock: 20,800 players. Dzerofour: 40,000.</span></div>
-    <div class="glass float f4"><b><i class="dot"></i>Face Converter<span>v1.5.1</span></b><span data-id="Sudah rilis. Face FC 27 ke PES 2017.">Out now. FC 27 faces to PES 2017.</span></div>
-
-    <a class="badge" href="#launcher"><span class="pill p-lime" data-id="Baru">New</span>Dzerofour Launcher 1.0.6 Beta <span aria-hidden="true">→</span></a>
-    <h1 data-id="PES 2017, dibangun ulang<i>.</i><br>Dari dalam file game<i>.</i>">PES 2017, rebuilt<i>.</i><br>From inside the game files<i>.</i></h1>
-    <p class="lead" data-id="Dzerofour Project adalah rumah karya Prisko Jr Mod: patch Overhaul, launcher, tools modding, dan riset mesin game.">Dzerofour Project is the home of Prisko Jr Mod's work: the Overhaul patch, its launcher, modding tools and game-engine research.</p>
-    <div class="qbar">
-      <svg class="i"><use href="#spark"/></svg>
-      <input id="q" type="search" placeholder="Search tools, features or competitions" data-id-ph="Cari tool, fitur, atau kompetisi" autocomplete="off" aria-label="Search Dzerofour Project">
-      <button class="btn b-cream" id="qgo" type="button"><span data-id="Cari">Search</span> <span class="go"><svg class="i"><use href="#arr"/></svg></span></button>
-      <div class="res glass" id="res"></div>
+  <div class="glow g1"></div><div class="glow g2"></div><div class="grain"></div>
+  <div class="hin">
+    <div>
+      <span class="eyebrow">Dzerofour Project</span>
+      <h1 data-kh="h1">Make Your Game <span class="mint-t">Dreams</span> Come True!</h1>
     </div>
-    <div class="chips" id="chips"></div>
-    <a class="watch" href="#launcher"><span data-id="Lihat launcher-nya">See the launcher</span> <svg class="i" style="width:15px"><use href="#down"/></svg></a>
-  </div>
-
-  <div class="wrap" style="position:relative">
-    <div class="win" id="launcher">
-      <div class="wbar"><div class="dots"><i></i><i></i><i></i></div><div class="t"><svg class="mark"><use href="#d04"/></svg>Dzerofour Launcher · 1.0.6 Beta</div><div class="live" data-id="Ilustrasi">Illustration</div></div>
-      <div class="wbody">
-        <div class="wl">
-          <h4 data-id="Siapkan patch">Set up the patch</h4>
-          <div class="field"><svg class="i"><use href="#user"/></svg><span data-id="Masuk dengan akun Exclusive Member">Sign in with your Exclusive Member account</span></div>
-          <div class="zone"><div class="ic"><svg class="i"><use href="#up"/></svg></div><b data-id="Pasang database">Install database</b><small data-id="±1,7 GB · bisa dilanjutkan bila terputus">±1.7 GB · resumes if interrupted</small></div>
-          <ol class="steps"><li><span>1</span><em style="font-style:normal" data-id="Masuk, satu PC dalam satu waktu">Sign in, one PC at a time</em></li><li><span>2</span><em style="font-style:normal" data-id="Pasang atau perbarui database">Install or update the database</em></li><li><span>3</span><em style="font-style:normal" data-id="Atur mod, lalu main">Arrange your mods, then play</em></li></ol>
-          <a class="btn b-cream" href="#member"><span data-id="Main sekarang">Play now</span> <span class="go"><svg class="i"><use href="#arr"/></svg></span></a>
-        </div>
-        <div class="wr">
-          <div class="hd"><div><h4>Mod List</h4><p data-id="Mod paling bawah punya prioritas tertinggi">The bottom mod has the highest priority</p></div><div class="ring-s"><svg width="26" height="26" viewBox="0 0 26 26"><circle cx="13" cy="13" r="10" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="2.5"/><circle cx="13" cy="13" r="10" fill="none" stroke="#d9f03b" stroke-width="2.5" stroke-dasharray="63" stroke-dashoffset="12" transform="rotate(-90 13 13)"/></svg><span data-id="Update hanya file yang berubah">Only changed files are updated</span></div></div>
-          <div class="mods"><ul id="mods"></ul></div>
-          <p class="note" data-id="Contoh susunan. Mod yang tersedia mengikuti paket rilis.">Sample order. Available mods follow the release package.</p>
-        </div>
+    <div class="stage">
+      <div class="float">
+        <a class="ecard" id="ecard" href="patchoverhaul.html" aria-label="Dzerofour Patch, Overhaul Edition, version 1.0: see what's inside">
+          <div class="ec">
+            <div class="ec-top"><span class="tag">Epic</span><span>No. 01</span></div>
+            <div class="emb" aria-hidden="true"><i class="ring r3"></i><i class="ring"></i><i class="ring r2"></i><svg viewBox="0 0 2475 1075"><use href="#d04" fill="url(#goldm)"/></svg></div>
+            <div class="ec-bot"><div><b>Dzerofour Patch</b><small>Overhaul Edition</small></div><span class="ver gold-t">1.0</span></div>
+          </div>
+        </a>
       </div>
     </div>
   </div>
 </section>
 
-<section class="sec" id="how">
+<section class="sec" id="toolkit">
   <div class="wrap">
-    <div class="head-c">
-      <span class="eb" data-id="Cara kerjanya">How it works</span>
-      <h2 data-id="Dari file game<br><span class='m'>menjadi patch utuh.</span>">From game files<br><span class="m">to a complete patch.</span></h2>
-      <p class="sub" data-id="Batas bawaan PES 2017 ditembus satu per satu, lalu semuanya sampai ke pemain lewat satu launcher.">PES 2017's built-in limits are broken one by one, then everything reaches players through a single launcher.</p>
-    </div>
-    <div class="tl">
-      <div class="stp"><div class="pin"></div><span class="no">01</span><h3 data-id="Bongkar dan riset">Take it apart, research it</h3><p data-id="Membedah exe dan file game untuk mencari batas yang bisa ditembus.">Dissecting the exe and game files to find the limits that can be pushed.</p>
-        <div class="mock mk1"><div class="mc"><div class="hd"><span data-id="Bahan riset">Research material</span><small data-id="4 bagian">4 parts</small></div><ul>
-          <li><span class="f"><svg class="i"><use href="#file"/></svg></span>PES2017.exe<svg class="i ok"><use href="#chk"/></svg></li>
-          <li><span class="f"><svg class="i"><use href="#file"/></svg></span><span data-id="Database pemain &amp; tim">Player &amp; team database</span><svg class="i ok"><use href="#chk"/></svg></li>
-          <li><span class="f"><svg class="i"><use href="#file"/></svg></span><span data-id="Menu &amp; HUD">Menus &amp; HUD</span><svg class="i ok"><use href="#chk"/></svg></li>
-          <li><span class="f"><svg class="i"><use href="#file"/></svg></span><span data-id="Audio &amp; commentary">Audio &amp; commentary</span><svg class="i ok"><use href="#chk"/></svg></li></ul></div></div></div>
-      <div class="stp"><div class="pin"></div><span class="no">02</span><h3 data-id="Bangun dengan tools sendiri">Build it with in-house tools</h3><p data-id="Database, face, audio, CPK, dan menu dikerjakan dengan aplikasi buatan sendiri.">Database, faces, audio, CPKs and menus are made with our own apps.</p>
-        <div class="mock mk2"><div class="mc"><div class="hd">Patch 1.0<span class="pill p-lime">Beta</span></div><div class="big" data-id="17 modul">17 modules</div><div class="bar"></div>
-          <div class="tags" id="mk2tags"></div><div class="ft" data-id="9 selesai · 3 diuji · 5 dikerjakan">9 done · 3 testing · 5 in progress</div></div></div></div>
-      <div class="stp"><div class="pin"></div><span class="no">03</span><h3 data-id="Rilis lewat launcher">Ship it through the launcher</h3><p data-id="Member memasang dan memperbarui patch langsung dari Dzerofour Launcher.">Members install and update the patch straight from Dzerofour Launcher.</p>
-        <div class="mock mk3"><div class="tagv">Launcher<b>1.0.6</b></div><div class="mc"><div class="hd"><span data-id="Yang dilakukan launcher">What the launcher does</span><small data-id="4 dari 4">4 of 4</small></div><ul>
-          <li><i class="dl"></i><span data-id="Pasang database tanpa unduh manual">Installs the database, no manual downloads</span></li><li><i class="dl"></i><span data-id="Update hanya file yang berubah">Updates only the files that changed</span></li><li><i class="dl t"></i><span data-id="Memperbarui dirinya sendiri">Keeps itself up to date</span></li><li><i class="dl t"></i><span data-id="Cadangan save otomatis">Backs up your saves automatically</span></li></ul></div></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec risk dark" id="patch">
-  <div class="wrap">
-    <div class="row-h"><div><span class="eb">Dzerofour Patch 1.0</span><h2 style="margin-top:16px" data-id="Satu patch,<br><span class='m'>setiap sisi game.</span>">One patch,<br><span class="m">every side of the game.</span></h2></div><p class="sub" data-id="Overhaul Edition untuk musim 2026/27. Statusnya ditulis apa adanya: selesai, diuji, atau masih dikerjakan.">Overhaul Edition for the 2026/27 season. Every status is stated as it is: done, in testing, or still in progress.</p></div>
-    <div class="dash glass">
-      <div class="dh"><div class="t"><span class="ic"><svg class="mark"><use href="#d04"/></svg></span>Dzerofour Patch · Overhaul Edition <span class="pill p-glass">Beta</span></div>
-        <div class="tabs" role="tablist" id="dtabs"></div></div>
-      <div class="dg">
-        <div class="pane"><div style="font-weight:500" data-id="Progres modul">Module progress</div>
-          <div class="ring-big"><svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" fill="none" stroke="rgba(255,255,255,.09)" stroke-width="5"/><circle id="ringArc" cx="50" cy="50" r="44" fill="none" stroke="#d9f03b" stroke-width="5" stroke-linecap="round" stroke-dasharray="276.5" stroke-dashoffset="276.5" style="transition:stroke-dashoffset 1.2s"/></svg><div><b>9<small>/17</small></b><span data-id="modul selesai">modules done</span></div></div>
-          <div class="qs"><div style="--c:var(--lime)"><span data-id="Selesai">Done</span><b>9</b></div><div><span data-id="Diuji">Testing</span><b>3</b></div><div style="--c:rgba(251,247,234,.35)"><span data-id="Dikerjakan">In progress</span><b>5</b></div><div style="--c:transparent"><span data-id="Musim">Season</span><b>26/27</b></div></div></div>
-        <div>
-          <div class="mg" id="mg"></div>
-          <div class="pane focus"><div class="hd"><span data-id="Sedang dikerjakan">Being worked on</span><small data-id="Urut dari yang paling dekat selesai">Closest to done first</small></div><ul id="focus"></ul></div>
-        </div>
+    <div class="sh">
+      <div>
+        <span class="eyebrow" data-k="toolkit">Toolkit</span>
+        <h2 data-kh="tkH">The tools behind <span class="mint-t">every patch.</span></h2>
+        <p data-k="tkP">In-house apps, sold separately from membership with a personal licence.</p>
       </div>
+      <div class="flt" role="tablist" id="flt" aria-label="Filter apps"></div>
     </div>
+    <div class="tgrid" id="tgrid"></div>
+    <div class="tmore"><a class="cta ghost" href="toolkit.html"><span data-k="tkAll">Open the toolkit</span><svg class="ic"><use href="#arr"/></svg></a></div>
   </div>
 </section>
+</main>
 
-<section class="say" id="say">
-  <div class="st">
-    <div class="tagf tg1" id="tg1"><span class="spin"></span><b data-id="Riset">Research</b><span>PES2017.exe</span></div>
-    <div class="wrap" style="display:flex;flex-direction:column;align-items:center">
-      <span class="eb" data-id="Kenapa Dzerofour">Why Dzerofour</span>
-      <p class="big" id="bigTxt"></p>
-    </div>
-    <div class="tagf tg2" id="tg2"><svg class="i" style="color:var(--olive)"><use href="#chk"/></svg><b data-id="Semuanya dikerjakan">All of it, done</b></div>
-  </div>
-</section>
-
-<section class="sec" id="tools" style="padding-top:40px">
+<footer class="foot" id="community">
+  <div class="glow"></div>
   <div class="wrap">
-    <div class="head-c">
-      <span class="eb" data-id="Tools modding">Modding tools</span>
-      <h2 data-id="Alat yang dipakai<br>untuk membangun semuanya.">The tools used<br>to build all of it.</h2>
-      <p class="sub" data-id="Aplikasi buatan sendiri untuk PES 2017. Dijual terpisah dari Exclusive Member, dengan lisensi pribadi.">In-house apps for PES 2017. Sold separately from Exclusive Member, with a personal licence.</p>
-      <div class="tdots"><i style="background:#2c2c25"></i><i style="background:var(--lime)"></i><i style="background:#fff;box-shadow:0 0 0 1px var(--line)"></i><i style="background:#8f9a3a"></i></div>
-    </div>
-    <div class="tbox">
-      <div class="tbh"><div class="t"><svg class="mark"><use href="#d04"/></svg>Prisko Jr Mod Tools</div><div class="c" data-id="5 aplikasi · 1 sudah rilis">5 apps · 1 released</div><div class="r"><span class="pill p-glass" data-id="Lisensi pribadi">Personal licence</span></div></div>
-      <div class="tgrid" id="tgrid"></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec s3 dark" id="project">
-  <div class="wrap">
-    <div class="row-h"><div><span class="eb">Dzerofour Project</span><h2 style="margin-top:16px" data-id="Satu proyek,<br><span class='m'>enam cabang.</span>">One project,<br><span class="m">six branches.</span></h2></div><p class="sub" data-id="Patch hanya salah satunya. Putar kristalnya dan pilih cabang yang ingin kamu lihat.">The patch is only one of them. Spin the crystal and pick the branch you want to see.</p></div>
-    <div class="cg">
-      <div class="stage" id="stage"><canvas id="cv"></canvas><div id="lbls"></div><div class="drag"><svg class="i" style="width:14px"><use href="#rot"/></svg><span data-id="Geser untuk memutar">Drag to rotate</span></div></div>
-      <div class="panel glass">
-        <div class="top"><span id="pIdx"></span><span class="pill p-lime" id="pSt"></span></div>
-        <div class="val" id="pVal"></div>
-        <h3 id="pName"></h3>
-        <div class="bar"><i id="pBar"></i></div>
-        <div class="lab" data-id="Isinya">What's inside</div><p class="txt" id="pTxt"></p>
-        <div class="lab" style="margin-top:14px" data-id="Berikutnya">Next up</div><div class="fx" id="pNext"></div>
-        <div class="blist" id="blist"></div>
+    <div class="fcta"><div>
+      <div><h3 data-k="fH">Ready for the Overhaul Edition?</h3><p data-k="fP">One membership: the patch, the launcher and every update while you're active.</p></div>
+      <a class="cta gold" href="member.html" data-k="cta">Become a member</a>
+    </div></div>
+    <div class="fgrid">
+      <div class="fbrand">
+        <a class="logo" href="./" aria-label="Dzerofour Project"><span class="badge"><svg class="mark"><use href="#d04"/></svg></span><span class="word">Dzerofour</span></a>
+        <p data-k="fTag">Make your game dreams come true. A project by Prisko Jr Mod.</p>
       </div>
+      <div class="fcol"><h4 data-k="fc1">Project</h4><ul>
+        <li><a href="patchoverhaul.html">Dzerofour Patch</a></li>
+        <li><a href="toolkit.html" data-k="toolkit">Toolkit</a></li>
+        <li><a href="database.html" data-k="dbid">Database ID</a></li>
+      </ul></div>
+      <div class="fcol"><h4>Member</h4><ul>
+        <li><a class="g" href="member.html" data-k="fJoin">Join</a></li>
+        <li><a href="member.html#faq">FAQ</a></li>
+      </ul></div>
+      <div class="fcol"><h4 data-k="community">Community</h4><ul>
+        <li><a data-wa="wa" href="#"><svg><use href="#wa"/></svg>WhatsApp</a></li>
+        <li><a href="https://www.facebook.com/priskojrmod"><svg><use href="#fb"/></svg>Facebook</a></li>
+        <li><a href="https://github.com/priskojrmod"><svg><use href="#gh"/></svg>GitHub</a></li>
+      </ul></div>
     </div>
-  </div>
-</section>
-
-<section class="sec">
-  <div class="wrap cx">
-    <div class="cx-l">
-      <div><span class="eb" data-id="Bedanya">The difference</span><h2 style="margin-top:16px" data-id="Batas bawaan<br><span class='m'>yang ditembus.</span>">Built-in limits,<br><span class="m">broken.</span></h2><p class="sub" data-id="Bukan sekadar update skuad. Yang diubah adalah batas yang selama ini dianggap mustahil.">Not just a squad update. What changes are the limits that were long thought impossible.</p></div>
-      <ul class="items" role="tablist" id="items"></ul>
+    <div class="fword" aria-hidden="true">DZEROFOUR</div>
+    <div class="fbot">
+      <p data-k="fLegal">© 2026 Dzerofour Project by Prisko Jr Mod. Fan-made, not affiliated with or endorsed by Konami or Electronic Arts. eFootball is a trademark of Konami Digital Entertainment. FC 27 is a trademark of Electronic Arts.</p>
+      <a class="totop" href="#top" aria-label="Back to top"><svg><use href="#arr"/></svg></a>
     </div>
-    <div class="cx-r">
-      <div class="vs">
-        <div><div class="lab" data-id="PES 2017 bawaan">Stock PES 2017</div><div class="vcard vc-a" id="vA"></div><div class="cap" id="cA"></div></div>
-        <div class="neq">≠</div>
-        <div><div class="lab">Dzerofour</div><div class="vcard vc-b" id="vB"></div><div class="cap" id="cB"></div></div>
-      </div>
-      <div class="warn"><span class="ic"><svg class="i"><use href="#warn"/></svg></span><div><b id="wT"></b><span id="wS"></span></div></div>
-    </div>
-  </div>
-</section>
-
-<section class="sec" style="padding-top:20px">
-  <div class="wrap">
-    <div class="row-h"><div><span class="eb" data-id="Perjalanan">The journey</span><h2 style="margin-top:16px" data-id="Setiap update<br><span class='m'>membawa patch lebih dekat.</span>">Every update<br><span class="m">brings the patch closer.</span></h2></div><p class="sub" data-id="Catatan rilis terbaru. Rilis resmi menyusul setelah Beta selesai diuji.">The latest release notes. The official release follows once the Beta is fully tested.</p></div>
-    <div class="hist" id="hist"><div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grain"></div>
-      <div class="hh"><b data-id="Riwayat update">Update history</b><small data-id="November sampai Desember 2026">November to December 2026</small></div>
-      <svg id="hsvg" aria-hidden="true"></svg><div id="msWrap"></div></div>
-  </div>
-</section>
-
-<section class="sec" id="faq" style="padding-top:20px">
-  <div class="wrap fq">
-    <div><span class="eb">FAQ</span><h2 data-id="Pertanyaan<br>yang sering muncul">Frequently<br>asked questions</h2></div>
-    <div id="faqs"></div>
-  </div>
-</section>
-
-<section class="cta" id="member">
-  <div class="blob b1"></div><div class="blob b2"></div><div class="blob b3"></div><div class="grain"></div>
-  <div class="wrap in">
-    <span class="eb">Exclusive Member</span>
-    <h2 data-id="Mainkan PES 2017<br>seperti belum pernah.">Play PES 2017<br>like never before.</h2>
-    <p data-id="Rp 200.000 per 12 bulan. Patch, launcher, dan semua update selama masa aktif. Perpanjangan setengah harga.">US$20 for 12 months. The patch, the launcher and every update while you're active. Renewals at half price.</p>
-    <a class="btn b-glass" href="https://bit.ly/dzerofourmember"><span data-id="Daftar atau perpanjang">Join or renew</span> <span class="go"><svg class="i"><use href="#arr"/></svg></span></a>
-  </div>
-</section>
-
-<footer class="foot">
-  <div class="wrap">
-    <div class="fg">
-      <div class="ab"><a class="logo" href="#top" aria-label="Dzerofour Project"><svg class="mark"><use href="#d04"/></svg>Dzerofour</a><p data-id="Rumah karya modding PES 2017 oleh Prisko Jr Mod.">The home of Prisko Jr Mod's PES 2017 modding work.</p><a class="btn b-cream" id="waF" href="#"><span data-id="Chat admin">Chat with the admin</span> <span class="go"><svg class="i"><use href="#arr"/></svg></span></a></div>
-      <div class="fcol"><h4 data-id="[ PROYEK ]">[ PROJECT ]</h4><ul><li><a href="#patch">Dzerofour Patch</a></li><li><a href="#launcher">Launcher</a></li><li><a href="#project">Database ID</a></li><li><a href="#project" data-id="Riset">Research</a></li></ul></div>
-      <div class="fcol"><h4>[ TOOLS ]</h4><ul><li><a href="#tools">Face Converter</a></li><li><a href="#tools">Database Editor</a></li><li><a href="#tools">Audio Editor</a></li><li><a href="#tools">CPK Manager</a></li><li><a href="#tools">HUD Editor</a></li></ul></div>
-      <div class="fcol"><h4>[ MEMBER ]</h4><ul><li><a href="https://bit.ly/dzerofourmember" data-id="Daftar">Join</a></li><li><a href="https://bit.ly/dzerofourmember" data-id="Perpanjang">Renew</a></li><li><a href="#faq">FAQ</a></li></ul></div>
-      <div class="fcol"><h4 data-id="[ KONTAK ]">[ CONTACT ]</h4><ul><li><a id="waF2" href="#">WhatsApp</a></li><li><a href="https://www.facebook.com/priskojrmod">Facebook</a></li><li><a href="https://github.com/priskojrmod">GitHub</a></li></ul></div>
-    </div>
-    <div class="word" aria-hidden="true"><b>Dzerofour</b></div>
-    <div class="fbar"><span>[ DZEROFOUR PROJECT © 2026 ]</span><div class="soc"><a href="https://www.facebook.com/priskojrmod" aria-label="Facebook"><svg class="i"><use href="#fb"/></svg></a><a href="https://github.com/priskojrmod" aria-label="GitHub"><svg class="i"><use href="#gh"/></svg></a><a id="waF3" href="#" aria-label="WhatsApp"><svg class="i"><use href="#wa"/></svg></a></div><span data-id="[ PATCH · TOOLS · RISET ]">[ PATCH · TOOLS · RESEARCH ]</span></div>
-    <p class="disc" data-id="Dzerofour Project adalah karya penggemar dan tidak berafiliasi dengan atau didukung oleh Konami maupun Electronic Arts. PES dan eFootball adalah merek dagang Konami Digital Entertainment. FC 27 adalah merek dagang Electronic Arts.">Dzerofour Project is fan-made and is not affiliated with or endorsed by Konami or Electronic Arts. PES and eFootball are trademarks of Konami Digital Entertainment. FC 27 is a trademark of Electronic Arts.</p>
   </div>
 </footer>
 
+<script src="assets/js/site.js"></script>
+<script src="assets/js/tools.js"></script>
 <script>
 {
-const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-let lang="en";
-try{if(localStorage.getItem("dz-lang")==="id")lang="id"}catch(e){}
-const T=o=>o==null?"":typeof o==="string"?o:o[lang];
-const WA=t=>"https://wa.me/62895609621497?text="+encodeURIComponent(t);
+const {T,esc,WA}=DZ;
+DZ.text({
+en:{h1:'Make Your Game <span class="mint-t">Dreams</span> Come True!',tkH:'The tools behind <span class="mint-t">every patch.</span>',tkP:"In-house apps, sold separately from membership with a personal licence.",tkAll:"Open the toolkit"},
+id:{h1:'Wujudkan <span class="mint-t">Game Impianmu</span> Jadi Nyata!',tkH:'Alat di balik <span class="mint-t">setiap patch.</span>',tkP:"Aplikasi buatan sendiri, dijual terpisah dari keanggotaan dengan lisensi pribadi.",tkAll:"Buka toolkit"}});
 
-/* ---------- content ---------- */
-const BR=[
-{n:"Dzerofour Patch",st:"Beta",v:"17",u:{en:"modules",id:"modul"},bar:53,t:{en:"The 2026/27 PES 2017 patch: a 25,219-player database, 92 competitions (31 new), 36-club UCL and UEL, a 48-team World Cup and brand-new menus.",id:"Patch PES 2017 musim 2026/27: database 25.219 pemain, 92 kompetisi (31 baru), UCL dan UEL 36 klub, Piala Dunia 48 tim, dan menu baru."},nx:{en:"Facepack, kitpack and multi-season Master League testing.",id:"Facepack, kitpack, dan uji Master League lintas musim."},href:"#patch"},
-{n:"Dzerofour Launcher",st:"Beta",v:"1.0.6",u:{en:"version",id:"versi"},bar:80,t:{en:"Member sign-in, encrypted CPKs, database install and updates, Mod List, one-click add-ons, Stadium Manager, stadium effects and Master League saves. In English, Indonesian, Portuguese and Spanish.",id:"Login member, CPK terenkripsi, pasang dan update database, Mod List, add-on sekali klik, Stadium Manager, efek stadion, dan Save Master League. Tersedia dalam bahasa Inggris, Indonesia, Portugis, dan Spanyol."},nx:{en:"A One Kick-Off switch right inside the launcher.",id:"Sakelar One Kick-Off langsung dari launcher."},href:"#launcher"},
-{n:{en:"Modding tools",id:"Tools modding"},st:{en:"1 released",id:"1 rilis"},v:"5",u:{en:"apps",id:"aplikasi"},bar:20,t:{en:"Face Converter is out. Database Editor, Audio Editor, CPK Manager and HUD Editor are coming soon.",id:"Face Converter sudah rilis. Database Editor, Audio Editor, CPK Manager, dan HUD Editor segera hadir."},nx:{en:"Releasing PES Database Editor.",id:"Rilis PES Database Editor."},href:"#tools"},
-{n:"Exclusive Member",st:{en:"Open",id:"Buka"},v:{en:"$20",id:"200rb"},u:{en:"/ 12 months",id:"/ 12 bulan"},bar:100,t:{en:"One subscription for the patch, the launcher and every update while you're active. Renewals at half price.",id:"Satu langganan untuk patch, launcher, dan semua update selama masa aktif. Perpanjangan setengah harga."},nx:{en:"Existing members re-register by December 23, 2026.",id:"Member lama daftar ulang paling lambat 23 Desember 2026."},href:"#member"},
-{n:"Database ID",st:{en:"Free",id:"Gratis"},v:"773",u:{en:"teams",id:"tim"},bar:100,t:{en:"An ID catalog of the competitions, teams and players in Dzerofour Patch. Search a name or ID, then copy it.",id:"Katalog ID kompetisi, tim, dan pemain di Dzerofour Patch. Cari nama atau ID, lalu salin."},nx:{en:"Refreshed with every new database release.",id:"Ikut diperbarui setiap database baru dirilis."},href:"#project"},
-{n:{en:"Research",id:"Riset"},st:{en:"Ongoing",id:"Berjalan"},v:"3",u:{en:"projects",id:"riset"},bar:35,t:{en:"Game-engine experiments: one-player kick-offs, new celebration slots and a Friendly Match lobby over Radmin VPN.",id:"Eksperimen mesin game: kick-off satu pemain, slot selebrasi baru, dan lobby Friendly Match lewat Radmin VPN."},nx:{en:"Celebration slots 123 and up in the Dzerofour exe.",id:"Slot selebrasi 123 ke atas di exe Dzerofour."},href:"#project"}];
-const ST={done:{en:"Done",id:"Selesai"},testing:{en:"Testing",id:"Diuji"},progress:{en:"In progress",id:"Dikerjakan"}};
-const MODS=[
-{n:"Database 2026/27",s:"done",d:{en:"25,219 players",id:"25.219 pemain"}},{n:{en:"New competitions",id:"Kompetisi baru"},s:"done",d:{en:"92 competitions",id:"92 kompetisi"}},{n:"Miniface",s:"done",d:{en:"19,336 photos",id:"19.336 foto"}},{n:{en:"Logos & badges",id:"Logo & badge"},s:"done",d:{en:"773 team logos",id:"773 logo tim"}},
-{n:"Master League",s:"testing",d:{en:"Multi-season test",id:"Uji lintas musim"}},{n:{en:"Overhaul menus",id:"Menu Overhaul"},s:"testing",d:{en:"Testing in game",id:"Diuji di game"}},{n:"Facepack",s:"progress",d:{en:"In progress",id:"Dikerjakan"}},{n:"Kitpack 2026/27",s:"done",d:{en:"199 clubs, 31 national teams · by WP93",id:"199 klub, 31 timnas · oleh WP93"}}];
-const FOCUS=[["testing","Master League",{en:"Competitions",id:"Kompetisi"}],["testing",{en:"Overhaul menus (HUD)",id:"Menu Overhaul (HUD)"},{en:"Visuals",id:"Tampilan"}],["testing","Intro & boot",{en:"Visuals",id:"Tampilan"}],["progress","Facepack",{en:"Visuals",id:"Tampilan"}],["progress","Kitpack",{en:"Visuals",id:"Tampilan"}],["progress","Online: Friendly Match Lobby","Launcher"],["progress","One Kick-Off","Gameplay"],["progress",{en:"Celebrations",id:"Selebrasi"},"Gameplay"]];
-const TAGS2=[["Database","Database"],["Competitions","Kompetisi"],["Minifaces","Miniface"],["Logos","Logo"],["Language","Bahasa"],["Audio","Audio"],["Menus","Menu"],["Launcher","Launcher"]];
-const ML=[[{en:"Dzerofour Database 2026/27",id:"Dzerofour Database 2026/27"},"Database"],[{en:"Minifaces & logos",id:"Miniface & logo"},{en:"Graphics",id:"Grafis"}],[{en:"Indonesian language v1",id:"Bahasa Indonesia v1"},{en:"Language",id:"Bahasa"}],[{en:"Overhaul menus",id:"Menu Overhaul"},{en:"Visuals",id:"Tampilan"}],[{en:"Selected stadiums",id:"Stadion pilihan"},"Stadium Manager"]];
-const BIG={en:"What if the player limit could be broken? If new competitions could be added? If the menus could be replaced entirely? If all of it installed from a single launcher?",id:"Bagaimana kalau batas pemain bisa ditembus? Kalau kompetisi baru bisa ditambah? Kalau menu bisa diganti total? Kalau semuanya dipasang dari satu launcher?"};
-const TOOLS=[
-{n:"Face Converter",tag:{en:"New faces, the old skeleton.",id:"Wajah baru, kerangka lama."},img:"pes_face_00",v:"v1.5.1",rel:1,p:{en:"US$55",id:"Rp 850.000"},d:{en:"PES 2021, eFootball and FC 27 faces to PES 2017.",id:"Face PES 2021, eFootball, FC 27 ke PES 2017."},c:"v1"},
-{n:"Database Editor",tag:{en:"One app, the whole database.",id:"Satu aplikasi, seluruh database."},img:"pes_database_01",v:"v1.1.0",d:{en:"Players, teams, competitions, even text in 18 languages.",id:"Pemain, tim, kompetisi, sampai teks 18 bahasa."},c:"v2"},
-{n:"Audio Editor",tag:{en:"Stadium sound, your version.",id:"Suara stadion, versimu."},img:"pes_audio_00",v:"v0.1.0",d:{en:"Commentary, callnames, chants and walk-out music.",id:"Commentary, callname, chant, dan walk-out."},c:"v3"},
-{n:"CPK Manager",tag:{en:"Unpack and build CPKs.",id:"Bongkar dan bangun CPK."},img:"cpk_manager_00",v:"v2.0",d:{en:"Konami's official schema, no re-extracting.",id:"Skema resmi Konami, tanpa ekstrak ulang."},c:"v4"},
-{n:"HUD Editor",tag:{en:"Redesign the menus visually.",id:"Ganti menu secara visual."},img:"hud-editor",v:"v0.1.0",d:{en:"Menus, video backgrounds and HUD in one CPK.",id:"Menu, latar video, dan HUD jadi satu CPK."},c:"v5"}];
-const CX=[
-{n:{en:"Database capacity",id:"Kapasitas database"},d:{en:"The exe's player and team limits, widened.",id:"Batas pemain dan tim di exe dilebarkan."},a:[{en:"20,800",id:"20.800"},{en:"players, 648 teams",id:"pemain, 648 tim"}],ac:[{en:"Limit hard-coded in the exe",id:"Batas tertanam di exe"},{en:"Extra clubs don't fit",id:"Klub tambahan tidak muat"}],b:[{en:"40,000",id:"40.000"},{en:"players, 2,500 teams",id:"pemain, 2.500 tim"}],bc:[{en:"3,000 coaches",id:"3.000 pelatih"},{en:"16,000 matches a season",id:"16.000 laga per musim"}],ca:{en:"Stock PES2017.exe",id:"PES2017.exe bawaan"},cb:{en:"Dzerofour exe",id:"Exe Dzerofour"},w:[{en:"Stock limit broken",id:"Batas bawaan ditembus"},{en:"The 2026/27 database now holds 25,219 players, with no dummies.",id:"Database 2026/27 sekarang berisi 25.219 pemain tanpa dummy."}]},
-{n:{en:"Champions League format",id:"Format Liga Champions"},d:{en:"One 36-club table, not 8 groups.",id:"Satu tabel 36 klub, bukan 8 grup."},a:["32",{en:"clubs, 8 groups of 4",id:"klub, 8 grup isi 4"}],ac:[{en:"6 matches per club",id:"6 laga per klub"},{en:"96 first-stage matches",id:"96 laga tahap awal"}],b:["36",{en:"clubs, one table",id:"klub, satu tabel"}],bc:[{en:"8 matches, all different opponents",id:"8 laga, lawan berbeda"},{en:"144 first-stage matches",id:"144 laga tahap awal"}],ca:{en:"Old format",id:"Format lama"},cb:{en:"2024 format onwards",id:"Format 2024 ke atas"},w:[{en:"Database and exe patch together",id:"Butuh patch database dan exe"},{en:"Part of the competition rules lives inside the exe, so both are changed at once.",id:"Sebagian regulasi kompetisi tertanam di exe, jadi keduanya diubah sekaligus."}]},
-{n:{en:"Installing the patch",id:"Cara memasang patch"},d:{en:"From manual downloads to one button.",id:"Dari unduh manual ke satu tombol."},a:[{en:"Manual",id:"Manual"},{en:"download and copy files",id:"unduh dan salin file"}],ac:[{en:"Separate Drive links",id:"Link Drive terpisah"},{en:"Updates re-download everything",id:"Update unduh ulang semua"}],b:[{en:"1 button",id:"1 tombol"},{en:"in the launcher",id:"di launcher"}],bc:[{en:"Downloads resume",id:"Unduhan bisa dilanjutkan"},{en:"Only changed files",id:"Hanya file yang berubah"}],ca:{en:"The old way",id:"Cara lama"},cb:"Dzerofour Launcher 1.0.6",w:[{en:"Database ±1.7 GB",id:"Database ±1,7 GB"},{en:"Installed straight from the launcher, then kept up to date automatically.",id:"Terpasang langsung dari launcher, lalu diperbarui otomatis."}]}];
-const UP=[["2026-11-24",{en:"Minifaces & coaches",id:"Miniface & pelatih"},{en:"18,978 minifaces, 546 coaches",id:"18.978 miniface, 546 pelatih"}],["2026-11-25",{en:"Database ID catalog",id:"Katalog Database ID"},{en:"Search and copy IDs",id:"Cari dan salin ID"}],["2026-12-04","eFootball 6.2.0 Asia",{en:"327 new players",id:"327 pemain baru"}],["2026-12-05",{en:"CWC & ACL Two modes",id:"Mode CWC & ACL Two"},{en:"Their own tournament modes",id:"Mode turnamen sendiri"}],["2026-12-07","Launcher 1.0.2 Beta",{en:"Installs the database directly",id:"Pasang database langsung"}],["2026-12-08","Launcher 1.0.4 Beta",{en:"Portuguese & Spanish",id:"Bahasa Portugis & Spanyol"}],["2026-12-08","Launcher 1.0.5 Beta",{en:"Add-ons: Kitpack 2026/27",id:"Add-on: Kitpack 2026/27"}],["2026-12-08","Launcher 1.0.6 Beta",{en:"Add-on credits, new add-ons without updates",id:"Kredit add-on, add-on baru tanpa update"}]];
-const MON={en:["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"],id:["Jan","Feb","Mar","Apr","Mei","Jun","Jul","Agu","Sep","Okt","Nov","Des"]};
-const FAQ=[
-[{en:"What is Dzerofour Project?",id:"Apa itu Dzerofour Project?"},{en:"The umbrella for all of Prisko Jr Mod's PES 2017 modding work: Dzerofour Patch, Dzerofour Launcher, the modding tools, the Database ID catalog and game-engine research.",id:"Payung semua karya modding PES 2017 dari Prisko Jr Mod: Dzerofour Patch, Dzerofour Launcher, tools modding, katalog Database ID, dan riset mesin game."}],
-[{en:"How do I get Dzerofour Patch?",id:"Bagaimana cara mendapatkan Dzerofour Patch?"},{en:"Become an Exclusive Member through the sign-up form. Once your order is approved, the admin sends your launcher account. Sign in to Dzerofour Launcher and press Install Database.",id:"Jadi Exclusive Member lewat form pendaftaran. Setelah order disetujui, admin mengirim akun launcher. Login di Dzerofour Launcher, lalu tekan Pasang Database."}],
-[{en:"Are the tools included in Exclusive Member?",id:"Apakah tools termasuk Exclusive Member?"},{en:"No. The modding tools are sold separately with a personal licence: one account, one PC at a time.",id:"Tidak. Tools modding dijual terpisah dengan lisensi pribadi: satu akun, satu PC dalam satu waktu."}],
-[{en:"I'm an existing member. Do I need to re-register?",id:"Saya member lama. Perlu daftar ulang?"},{en:"Yes. Every member from the old system fills in the same form by December 23, 2026. It's free if your membership runs until May 7, 2027 or later.",id:"Ya. Semua member dari sistem lama mengisi form yang sama paling lambat 23 Desember 2026. Gratis bila masa aktif sampai 7 Mei 2027 atau lebih."}],
-[{en:"Can I play online?",id:"Bisa main online?"},{en:"A Friendly Match lobby over Radmin VPN is in progress. One launcher hosts the lobby and matches run directly between players.",id:"Lobby Friendly Match lewat Radmin VPN sedang dikerjakan. Satu launcher menjadi host, laga berjalan langsung antar pemain."}],
-[{en:"The launcher shows a DZ-xx code. What does it mean?",id:"Launcher menampilkan kode DZ-xx. Apa artinya?"},{en:"It's a problem code. Message the admin on WhatsApp with the code so you can be helped right away.",id:"Itu kode kendala. Chat admin lewat WhatsApp dan sebutkan kodenya supaya bisa langsung dibantu."}]];
-
-/* ---------- static text swap ---------- */
-const statics=[...document.querySelectorAll("[data-id]")];
-statics.forEach(el=>el.dataset.en=el.innerHTML);
-const applyStatic=()=>{
-  document.documentElement.lang=lang;
-  statics.forEach(el=>el.innerHTML=lang==="id"?el.dataset.id:el.dataset.en);
-  const q=$("q");q.placeholder=lang==="id"?q.dataset.idPh:"Search tools, features or competitions";
-  $("lang").textContent=lang==="id"?"EN":"ID";
-  $("lang").setAttribute("aria-label",lang==="id"?"Switch to English":"Ganti ke Bahasa Indonesia");
-  const hi=T({en:"Hi Prisko, I have a question.",id:"Halo Prisko, saya mau tanya."});
-  ["waF","waF2","waF3"].forEach(i=>$(i).href=WA(hi));};
-
-/* ---------- nav ---------- */
-const nav=$("nav");let lastY=0;
-addEventListener("scroll",()=>{const y=scrollY;nav.classList.toggle("hide",y>lastY&&y>400&&!nav.classList.contains("open"));lastY=y},{passive:true});
-$("menuB").onclick=()=>{const o=nav.classList.toggle("open");$("menuB").setAttribute("aria-expanded",o)};
-$("drop").addEventListener("click",()=>nav.classList.remove("open"));
-
-/* ---------- hero chips + search ---------- */
-let chipSel=0;
-const drawChips=()=>{$("chips").innerHTML=`<span class="st">${T({en:"6 active branches",id:"6 cabang aktif"})}</span>`+BR.map((b,i)=>`<button data-i="${i}" class="${i===chipSel?"on":""}">${esc(T(b.n).replace("Dzerofour ",""))}</button>`).join("")};
-$("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;chipSel=+b.dataset.i;drawChips();pickBranch(chipSel);$("project").scrollIntoView()});
-const q=$("q"),res=$("res");
-const index=()=>[...BR.map(b=>({n:T(b.n),k:T({en:"Branch",id:"Cabang"}),h:b.href,s:T(b.t)})),...TOOLS.map(t=>({n:"PES "+t.n,k:"Tool",h:"#tools",s:T(t.d)+" "+T(t.tag)})),...FOCUS.map(f=>({n:T(f[1]),k:T({en:"Patch module",id:"Modul patch"}),h:"#patch",s:T(f[2])})),...FAQ.map(f=>({n:T(f[0]),k:"FAQ",h:"#faq",s:T(f[1])}))];
-const search=()=>{const v=q.value.trim().toLowerCase();if(!v){res.classList.remove("on");return}
-  const hit=index().filter(x=>(x.n+" "+x.s).toLowerCase().includes(v)).slice(0,7);
-  res.innerHTML=hit.length?hit.map(x=>`<a href="${x.h}">${esc(x.n)}<small>${esc(x.k)}</small></a>`).join(""):`<div class="no">${T({en:"Nothing matches",id:"Belum ada yang cocok dengan"})} "${esc(v)}".</div>`;res.classList.add("on")};
-q.addEventListener("input",search);$("qgo").onclick=search;
-q.addEventListener("keydown",e=>{if(e.key==="Enter"){const a=res.querySelector("a");if(a)a.click()}if(e.key==="Escape")res.classList.remove("on")});
-res.addEventListener("click",()=>res.classList.remove("on"));
-document.addEventListener("click",e=>{if(!e.target.closest(".qbar"))res.classList.remove("on")});
-
-/* ---------- launcher mods ---------- */
-const modOn=[true,true,true,true,false];
-const drawMods=()=>{$("mods").innerHTML=ML.map((m,i)=>`<li><span class="n">${i+1}</span><span>${esc(T(m[0]))}</span><small>${esc(T(m[1]))}</small><button class="tg" data-i="${i}" aria-pressed="${modOn[i]}" aria-label="${esc(T(m[0]))}"></button></li>`).join("")};
-$("mods").addEventListener("click",e=>{const t=e.target.closest(".tg");if(!t)return;modOn[+t.dataset.i]=!modOn[+t.dataset.i];t.setAttribute("aria-pressed",modOn[+t.dataset.i])});
-
-/* ---------- dashboard ---------- */
-const SC={done:["#d9f03b",1],testing:["#fbf7ea",.66],progress:["rgba(251,247,234,.45)",.33]};
-const ring=s=>{const[c,f]=SC[s];const L=2*Math.PI*19;return `<svg viewBox="0 0 44 44" width="44" height="44"><circle cx="22" cy="22" r="19" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="3"/><circle cx="22" cy="22" r="19" fill="none" stroke="${c}" stroke-width="3" stroke-linecap="round" stroke-dasharray="${L}" stroke-dashoffset="${L*(1-f)}"/></svg>`};
-const PL={testing:"p-test",progress:"p-line"};
-let dFilter="all";
-const drawDash=()=>{const f=dFilter;
-  $("dtabs").innerHTML=[["all",{en:"All",id:"Semua"}],["done",ST.done],["testing",ST.testing],["progress",ST.progress]].map(([k,l])=>`<button role="tab" aria-selected="${k===f}" data-f="${k}">${esc(T(l))}</button>`).join("");
-  $("mg").innerHTML=MODS.filter(m=>f==="all"||m.s===f).map(m=>`<div class="mcard"><div class="r">${ring(m.s)}<i>${m.s==="done"?"✓":""}</i></div><div><b>${esc(T(m.n))}</b><small class="${m.s==="progress"?"w":""}">${esc(T(m.d))}</small></div></div>`).join("")||`<p style="opacity:.6;font-size:14px;padding:8px">${T({en:"No modules in this status.",id:"Tidak ada modul di status ini."})}</p>`;
-  const list=FOCUS.filter(x=>f==="all"||x[0]===f).slice(0,f==="all"?5:8);
-  $("focus").innerHTML=list.map(x=>`<li><span class="pill ${PL[x[0]]}">${esc(T(ST[x[0]]))}</span><span>${esc(T(x[1]))}</span><small>${esc(T(x[2]))}</small></li>`).join("")||`<li style="grid-template-columns:1fr"><span style="opacity:.6">${T({en:"Every module in this status is shown above.",id:"Semua modul di status ini sudah tampil di atas."})}</span></li>`;};
-$("dtabs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;dFilter=b.dataset.f;drawDash()});
-const ringObs=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting){$("ringArc").style.strokeDashoffset=276.5*(1-9/17);ringObs.disconnect()}})},{threshold:.3});
-ringObs.observe($("ringArc"));
-
-/* ---------- statement ---------- */
-let words=[];
-const drawBig=()=>{$("bigTxt").innerHTML=T(BIG).split(" ").map(w=>`<span>${esc(w)} </span>`).join("");words=[...$("bigTxt").children];sayFn()};
-const sayFn=()=>{const r=$("say").getBoundingClientRect(),tot=r.height-innerHeight;const p=Math.min(1,Math.max(0,-r.top/tot*1.25));
-  const n=Math.round(p*words.length);words.forEach((w,i)=>w.classList.toggle("on",i<n));$("tg1").classList.toggle("on",p>.15);$("tg2").classList.toggle("on",p>.92)};
-addEventListener("scroll",sayFn,{passive:true});
-
-/* ---------- tools ---------- */
-const drawTools=()=>{$("tgrid").innerHTML=TOOLS.map(t=>`<article class="tc"><div class="tv ${t.c}"><span class="sc">${esc(t.v)}</span><div class="shot" style="margin-top:34px"><img src="assets/img/tools/${t.img}.jpg" alt="PES ${esc(t.n)}" loading="lazy"></div><h4>${esc(T(t.tag))}</h4></div><div class="tf"><b>${esc(t.n)}</b><span class="pill ${t.rel?"rl":""}">${T(t.rel?{en:"Released",id:"Rilis"}:{en:"Coming soon",id:"Segera hadir"})}</span></div><p>${esc(T(t.d))}</p>${t.rel?`<a class="buy" href="${WA(T({en:"Hi Prisko, I would like to buy PES ",id:"Halo Prisko, saya mau beli PES "})+t.n)}">${esc(T(t.p))} · ${T({en:"Buy on WhatsApp",id:"Beli via WhatsApp"})}</a>`:`<a class="buy q" href="${WA(T({en:"Hi Prisko, I have a question about PES ",id:"Halo Prisko, saya mau tanya tentang PES "})+t.n)}">${T({en:"Ask about the release",id:"Tanya jadwal rilis"})}</a>`}</article>`).join("")};
-
-/* ---------- crystal ---------- */
-let sel=0,lbls=[];
-const pickBranch=i=>{sel=i;const b=BR[i];
-  $("pIdx").textContent=T({en:`Branch ${i+1} of ${BR.length}`,id:`Cabang ${i+1} dari ${BR.length}`});$("pSt").textContent=T(b.st);
-  $("pVal").innerHTML=`${esc(T(b.v))} <small>${esc(T(b.u))}</small>`;$("pName").textContent=T(b.n);$("pBar").style.width=b.bar+"%";$("pTxt").textContent=T(b.t);$("pNext").textContent=T(b.nx);
-  $("blist").querySelectorAll("button").forEach((x,j)=>x.setAttribute("aria-pressed",j===i));lbls.forEach((x,j)=>x.classList.toggle("sel",j===i))};
-const drawBranches=()=>{
-  $("blist").innerHTML=BR.map((b,i)=>`<button data-i="${i}" aria-pressed="false"><span>${esc(T(b.n).replace("Dzerofour ",""))}</span>${esc(T(b.v))}</button>`).join("");
-  $("lbls").innerHTML=BR.map((b,i)=>`<button class="lbl" data-i="${i}" style="border:0"><i>${i+1}</i><span>${esc(T(b.n).replace("Dzerofour ",""))}</span></button>`).join("");
-  lbls=[...document.querySelectorAll(".lbl")];pickBranch(sel)};
-$("blist").addEventListener("click",e=>{const b=e.target.closest("button");if(b)pickBranch(+b.dataset.i)});
-$("lbls").addEventListener("click",e=>{const b=e.target.closest(".lbl");if(b)pickBranch(+b.dataset.i)});
-const cv=$("cv"),stage=$("stage"),ctx=cv.getContext("2d");
-const V=[[0,1.35,0],[0,-1.55,0]];for(let k=0;k<6;k++){const a=k*Math.PI/3;V.push([Math.cos(a),0,Math.sin(a)])}
-const F=[];for(let k=0;k<6;k++){const a=2+k,b=2+(k+1)%6;F.push([0,a,b],[1,b,a])}
-let ry=.4,rx=-.28,vy=.004,drag=null,W=0,H=0;
-const size=()=>{const r=stage.getBoundingClientRect(),d=devicePixelRatio||1;W=r.width;H=r.height;cv.width=W*d;cv.height=H*d;ctx.setTransform(d,0,0,d,0,0);stage.classList.toggle("compact",W<520)};
-const stObs=new ResizeObserver(size);stObs.observe(stage);
-const rot=p=>{let[x,y,z]=p;const cy=Math.cos(ry),sy=Math.sin(ry);[x,z]=[x*cy-z*sy,x*sy+z*cy];const cx=Math.cos(rx),sx=Math.sin(rx);[y,z]=[y*cx-z*sx,y*sx+z*cx];return[x,y,z]};
-const frame=()=>{if(!drag)ry+=vy;ctx.clearRect(0,0,W,H);const s=Math.min(W,H)*.3,cx=W/2,cy=H*.46;
-  const P=V.map(rot),pr=p=>[cx+p[0]*s,cy-p[1]*s];
-  const g=ctx.createRadialGradient(cx,H*.9,4,cx,H*.9,s*1.3);g.addColorStop(0,"rgba(0,0,0,.5)");g.addColorStop(1,"rgba(0,0,0,0)");
-  ctx.save();ctx.translate(cx,H*.9);ctx.scale(1,.18);ctx.beginPath();ctx.arc(0,0,s*1.3,0,7);ctx.fillStyle=g;ctx.fill();
-  ctx.strokeStyle="rgba(217,240,59,.16)";[1.1,1.5].forEach(k=>{ctx.beginPath();ctx.arc(0,0,s*k,0,7);ctx.lineWidth=5;ctx.stroke()});ctx.restore();
-  const fs=F.map(f=>{const a=P[f[0]],b=P[f[1]],c=P[f[2]];const u=[b[0]-a[0],b[1]-a[1],b[2]-a[2]],v=[c[0]-a[0],c[1]-a[1],c[2]-a[2]];
-    const n=[u[1]*v[2]-u[2]*v[1],u[2]*v[0]-u[0]*v[2],u[0]*v[1]-u[1]*v[0]];const l=Math.hypot(...n);return{f,z:(a[2]+b[2]+c[2])/3,nz:-n[2]/l,ny:n[1]/l}}).sort((p,q)=>p.z-q.z);
-  fs.forEach(o=>{const[a,b,c]=o.f.map(k=>pr(P[k]));ctx.beginPath();ctx.moveTo(...a);ctx.lineTo(...b);ctx.lineTo(...c);ctx.closePath();
-    const lt=Math.max(0,o.ny*.5+o.nz*.6);ctx.fillStyle=`rgba(${225+lt*25|0},${235+lt*15|0},${170+lt*60|0},${.06+lt*.2})`;ctx.fill();
-    ctx.strokeStyle=`rgba(251,247,234,${o.nz>0?.75:.22})`;ctx.lineWidth=1;ctx.stroke()});
-  for(let k=0;k<lbls.length;k++){const a=V[2+k],b=V[2+(k+1)%6],c=rot([(a[0]+b[0])/2*1.12,.32,(a[2]+b[2])/2*1.12]);const[x,y]=pr(c);const L=lbls[k];
-    L.style.left=x+"px";L.style.top=y+"px";L.style.opacity=c[2]<0?1:.2;L.style.zIndex=c[2]<0?2:1}
-  requestAnimationFrame(frame)};
-if(matchMedia("(prefers-reduced-motion:reduce)").matches)vy=0;
-requestAnimationFrame(frame);
-stage.addEventListener("pointerdown",e=>{if(e.target.closest(".lbl"))return;drag={x:e.clientX,y:e.clientY,ry,rx};stage.setPointerCapture(e.pointerId);stage.style.cursor="grabbing"});
-stage.addEventListener("pointermove",e=>{if(!drag)return;ry=drag.ry-(e.clientX-drag.x)*.01;rx=Math.max(-.9,Math.min(.5,drag.rx-(e.clientY-drag.y)*.006))});
-stage.addEventListener("pointerup",()=>{drag=null;stage.style.cursor=""});
-
-/* ---------- contrast ---------- */
-let cxSel=0;
-const card=(v,l)=>`<div class="k">${esc(l[0])}</div><div class="v">${esc(T(v[0]))}<small>${esc(T(v[1]))}</small></div><ul>${l.slice(1).map(x=>`<li>· ${esc(T(x))}</li>`).join("")}</ul>`;
-const drawCx=()=>{const c=CX[cxSel];
-  $("items").innerHTML=CX.map((x,i)=>`<li><button role="tab" aria-selected="${i===cxSel}" data-i="${i}"><span>0${i+1}</span>${esc(T(x.n))}<small>${esc(T(x.d))}</small></button></li>`).join("");
-  $("vA").innerHTML=card(c.a,[T({en:"Old limit",id:"Batas lama"}),...c.ac]);$("vB").innerHTML=card(c.b,[T({en:"Now",id:"Sekarang"}),...c.bc]);
-  $("cA").textContent=T(c.ca);$("cB").textContent=T(c.cb);$("wT").textContent=T(c.w[0]);$("wS").textContent=T(c.w[1])};
-$("items").addEventListener("click",e=>{const b=e.target.closest("button");if(b){cxSel=+b.dataset.i;drawCx()}});
-
-/* ---------- journey line ---------- */
-const hist=$("hist"),hs=$("hsvg"),mw=$("msWrap");
-const dLabel=d=>{const[y,m,dd]=d.split("-");return lang==="id"?`${+dd} ${MON.id[+m-1]} ${y}`:`${MON.en[+m-1]} ${+dd}, ${y}`};
-const drawHist=()=>{const W=hist.clientWidth,H=hist.clientHeight;
-  const cardH=(u,st)=>`<small><span>${esc(dLabel(u[0]))}</span></small><b>${esc(T(u[1]))}</b><small><span>${esc(T(u[2]))}</span></small>`;
-  if(W<700){mw.innerHTML=UP.map(u=>`<div class="ms">${cardH(u)}</div>`).join("")+`<div class="ms next"><small><span>${T({en:"Next",id:"Berikutnya"})}</span></small><b>${T({en:"Official release",id:"Rilis resmi"})}</b></div>`;return}
-  const n=UP.length,pts=UP.map((u,i)=>[W*(.1+i*.17),H*(.72-i*.11)]),end=[W*.98,H*.12];
-  hs.setAttribute("viewBox",`0 0 ${W} ${H}`);
-  hs.innerHTML=[.25,.45,.65].map(k=>`<line x1="0" x2="${W}" y1="${H*k}" y2="${H*k}" stroke="rgba(255,255,255,.07)"/>`).join("")+`<path d="M0 ${H*.86} L${pts.map(p=>p.join(" ")).join(" L")}" fill="none" stroke="rgba(251,247,234,.85)" stroke-width="1.5"/><path d="M${pts[n-1].join(" ")} L${end.join(" ")}" fill="none" stroke="#d9f03b" stroke-width="1.5" stroke-dasharray="4 6"/>`+pts.map(p=>`<line x1="${p[0]}" x2="${p[0]}" y1="${p[1]}" y2="${p[1]+18}" stroke="rgba(255,255,255,.3)"/><circle cx="${p[0]}" cy="${p[1]}" r="4" fill="#fbf7ea"/>`).join("")+`<circle cx="${end[0]}" cy="${end[1]}" r="6" fill="none" stroke="#d9f03b" stroke-dasharray="2 3"/><text x="${end[0]-16}" y="${end[1]-12}" text-anchor="end" fill="rgba(251,247,234,.75)" font-size="13">${T({en:"Next: official release",id:"Berikutnya: rilis resmi"})}</text>`;
-  mw.innerHTML=UP.map((u,i)=>`<div class="ms" style="left:${pts[i][0]}px;top:${pts[i][1]+18}px">${cardH(u)}</div>`).join("")};
-const hObs=new ResizeObserver(drawHist);hObs.observe(hist);
-
-/* ---------- faq ---------- */
-const drawFaq=()=>{const open=[...document.querySelectorAll("#faqs details")].map(d=>d.open);
-  $("faqs").innerHTML=FAQ.map((f,i)=>`<details${(open.length?open[i]:i===0)?" open":""}><summary>${esc(T(f[0]))}<svg class="i"><use href="#chev"/></svg></summary><p>${esc(T(f[1]))}</p></details>`).join("")};
-
-/* ---------- render + language ---------- */
-const renderAll=()=>{applyStatic();drawChips();drawMods();
-  $("mk2tags").innerHTML=TAGS2.map(t=>`<span>${lang==="id"?t[1]:t[0]}</span>`).join("");
-  drawDash();drawBig();drawTools();drawBranches();drawCx();drawHist();drawFaq();if(q.value)search()};
-$("lang").onclick=()=>{lang=lang==="en"?"id":"en";try{localStorage.setItem("dz-lang",lang)}catch(e){}renderAll()};
-renderAll();
+/* toolkit: the apps live in assets/js/tools.js (shared with toolkit.html) */
+const {TOOLS,TX,art}=DZT;
+let tf="all";
+const drawTools=()=>{
+  const nRel=TOOLS.filter(t=>t.rel).length;
+  document.getElementById("flt").innerHTML=[["all",TOOLS.length],["rel",nRel],["soon",TOOLS.length-nRel]].map(([k,n])=>`<button type="button" role="tab" data-f="${k}" aria-selected="${k===tf}">${T(TX[k])} <small>${n}</small></button>`).join("");
+  const list=TOOLS.filter(t=>tf==="all"||(tf==="rel"?t.rel:!t.rel));
+  document.getElementById("tgrid").innerHTML=list.map(t=>`<article class="tc ${t.rel?"feat":"soon"}"><div class="tci">
+    <a class="tshot" href="toolkit.html#${t.id}" tabindex="-1" aria-hidden="true">${art(t)}<span class="chip ${t.rel?"rel":"soon"}">${T(t.rel?TX.rel:TX.soon)}</span></a>
+    <div class="tb"><div class="tr"><span>Toolkit</span><span>${esc(t.v)}</span></div><h3><a href="toolkit.html#${t.id}">${esc(t.n)}</a></h3><p class="tl">${esc(T(t.tag))}</p><p class="td">${esc(T(t.d))}</p>
+    <div class="tf">${t.rel?`<div class="price">${esc(T(t.p))}<small>${T(TX.lic)}</small></div><a class="cta mint" href="${WA(T(TX.buyMsg)+t.n)}">${T(TX.buy)}</a>`
+      :`<a class="ask" href="${WA(T(TX.askMsg)+t.n)}">${T(TX.ask)}<svg class="ic"><use href="#arr"/></svg></a>`}</div></div></div></article>`).join("")||`<p class="empty">${T(TX.none)}</p>`;
+  DZ.reveal(document.querySelectorAll(".tc"))};
+document.getElementById("flt").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;tf=b.dataset.f;drawTools();document.querySelectorAll(".tc").forEach(el=>el.classList.add("in"))});
+DZ.onLang(drawTools);
+DZ.tilt(document.getElementById("ecard"));
 }
 </script>
 </body>

@@ -5,51 +5,53 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Page not found · Dzerofour Project</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#11110d">
+<meta name="theme-color" content="#141414">
 <link rel="icon" href="/assets/logo/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/assets/logo/d04-icon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&display=swap" rel="stylesheet">
 <script>
 /* Old pages of the previous site move to the matching part of the new homepage. */
 (function(){
   var p=location.pathname.replace(/\/+$/,"").toLowerCase();
-  var map={"/membership.html":"#member","/membership":"#member","/progress.html":"#patch","/progress":"#patch",
-    "/tools.html":"#tools","/tools":"#tools","/tool.html":"#tools","/tool":"#tools",
-    "/database.html":"#project","/database":"#project","/competitions.html":"#project","/competitions":"#project",
-    "/showcase.html":"#project","/showcase":"#project","/index.html":""};
+  var map={"/membership.html":"member.html","/membership":"member.html","/member":"member.html","/progress.html":"patchoverhaul.html","/progress":"patchoverhaul.html","/patch":"patchoverhaul.html","/patch.html":"patchoverhaul.html",
+    "/tools.html":"toolkit.html","/tools":"toolkit.html","/tool.html":"toolkit.html","/tool":"toolkit.html","/toolkit":"toolkit.html",
+    "/database":"database.html","/competitions.html":"database.html","/competitions":"database.html",
+    "/showcase.html":"","/showcase":"","/index.html":""};
   if(Object.prototype.hasOwnProperty.call(map,p)) location.replace("/"+map[p]);
 })();
 </script>
 <style>
+/* dark neutral with the Dzerofour mint accent, like the rest of the site */
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:grid;place-items:center;background:#11110d;color:#fbf7ea;font:16px/1.5 "Inter Tight",system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;text-align:center;padding:24px}
-.blob{position:fixed;border-radius:50%;filter:blur(80px);pointer-events:none}
-.b1{width:70vw;height:55vw;left:15vw;top:-32vw;background:#3a3d1c;opacity:.75}
-.b2{width:45vw;height:35vw;left:-12vw;bottom:-10vw;background:#2a2c17;opacity:.6}
-main{position:relative;display:flex;flex-direction:column;align-items:center;gap:22px}
-svg.mark{width:90px;height:40px;fill:#fbf7ea}
-h1{font-weight:500;font-size:clamp(40px,6vw,72px);line-height:1.05;letter-spacing:-.03em;margin:0}
-h1 i{font-style:normal;color:#d9f03b}
-p{margin:0;color:rgba(251,247,234,.7);max-width:34ch}
-a.btn{display:inline-flex;align-items:center;gap:12px;border-radius:999px;padding:5px 5px 5px 22px;font-size:15px;font-weight:500;background:#fbf7ea;color:#14140f;text-decoration:none}
-a.btn span{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:#d9f03b}
-a.btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0e0e0e;color:#f2f1ee;font:16px/1.5 Outfit,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow:hidden;text-align:center;padding:24px}
+.blob{position:fixed;border-radius:50%;filter:blur(90px);pointer-events:none}
+.b1{width:60vw;height:44vw;left:20vw;top:-30vw;background:radial-gradient(circle,rgba(157,255,200,.16),transparent 65%)}
+.b2{width:40vw;height:30vw;left:-12vw;bottom:-10vw;background:radial-gradient(circle,rgba(120,112,100,.18),transparent 70%)}
+main{position:relative;display:flex;flex-direction:column;align-items:center;gap:24px}
+.badge{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;background:linear-gradient(145deg,#d9ffeb 0%,#9dffc8 45%,#4fc48d 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 10px 30px -10px rgba(46,230,176,.5)}
+svg.mark{width:42px;height:19px;fill:#04120c}
+h1{font-weight:500;font-size:clamp(40px,6vw,72px);line-height:1.02;letter-spacing:-.035em;margin:0}
+h1 i{font-style:normal;color:#9dffc8}
+p{margin:0;color:rgba(242,241,238,.7);max-width:36ch}
+a.btn{display:inline-flex;align-items:center;gap:10px;height:50px;padding:0 30px;border-radius:999px;font-size:14px;font-weight:600;text-transform:uppercase;letter-spacing:.03em;text-decoration:none;color:#04120c;
+  background:linear-gradient(180deg,#c4ffdf 0%,#86f2bb 50%,#45c28a 100%);border:2px solid rgba(220,255,236,.6);box-shadow:inset 0 1px 0 rgba(240,255,248,.8),0 10px 30px -12px rgba(46,230,176,.5)}
+a.btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 </style>
 </head>
 <body>
 <div class="blob b1"></div><div class="blob b2"></div>
 <main>
-  <svg class="mark" viewBox="0 0 2475 1075" aria-label="Dzerofour"><path fill-rule="evenodd" d="M0 0H727.5A537.5 537.5 0 0 1 727.5 1075H241A80 80 0 0 1 161 995V178C161 55.24 50 0 0 0ZM457 296V779H727.5A241.5 241.5 0 0 0 727.5 296Z"/><path d="M1088.5 40.22A537.5 537.5 0 1 1 1088.5 1034.78A614.5 614.5 0 0 0 1292.56 779A241.5 241.5 0 0 0 1534 537.5A241.5 241.5 0 0 0 1292.56 296A614.5 614.5 0 0 0 1088.5 40.22Z"/><path d="M2031 148A148 148 0 0 1 2327 148V927A148 148 0 0 1 2031 927Z"/><path d="M1906.09 571H2327A148 148 0 0 1 2327 867H1811.19A614.5 614.5 0 0 0 1906.09 571Z"/></svg>
+  <span class="badge"><svg class="mark" viewBox="0 0 2475 1075" aria-label="Dzerofour"><path fill-rule="evenodd" d="M0 0H727.5A537.5 537.5 0 0 1 727.5 1075H241A80 80 0 0 1 161 995V178C161 55.24 50 0 0 0ZM457 296V779H727.5A241.5 241.5 0 0 0 727.5 296Z"/><path d="M1088.5 40.22A537.5 537.5 0 1 1 1088.5 1034.78A614.5 614.5 0 0 0 1292.56 779A241.5 241.5 0 0 0 1534 537.5A241.5 241.5 0 0 0 1292.56 296A614.5 614.5 0 0 0 1088.5 40.22Z"/><path d="M2031 148A148 148 0 0 1 2327 148V927A148 148 0 0 1 2031 927Z"/><path d="M1906.09 571H2327A148 148 0 0 1 2327 867H1811.19A614.5 614.5 0 0 0 1906.09 571Z"/></svg></span>
   <h1 id="h">Page not found<i>.</i></h1>
-  <p id="s">This page has moved or no longer exists. Everything now lives on the Dzerofour Project homepage.</p>
-  <a class="btn" href="/"><b id="b" style="font-weight:500">Back to home</b><span><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></a>
+  <p id="s">This page has moved or no longer exists. Head back to the Dzerofour Project homepage.</p>
+  <a class="btn" href="/"><b id="b" style="font-weight:600">Back to home</b><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
 </main>
 <script>
 try{if(localStorage.getItem("dz-lang")==="id"){document.documentElement.lang="id";
   document.getElementById("h").innerHTML="Halaman tidak ditemukan<i>.</i>";
-  document.getElementById("s").textContent="Halaman ini sudah pindah atau tidak ada lagi. Semuanya kini ada di beranda Dzerofour Project.";
+  document.getElementById("s").textContent="Halaman ini sudah pindah atau tidak ada lagi. Kembali ke beranda Dzerofour Project.";
   document.getElementById("b").textContent="Kembali ke beranda";}}catch(e){}
 </script>
 </body>
