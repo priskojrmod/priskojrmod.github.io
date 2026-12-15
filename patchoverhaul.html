@@ -234,7 +234,7 @@
         <a class="cta gold" href="member.html" data-k="pGet">Get the Overhaul</a>
         <a class="cta ghost" href="#overhaul"><span data-k="pSee">See the full list</span><svg class="ic" style="transform:rotate(90deg)"><use href="#arr"/></svg></a>
       </div>
-      <p class="beta"><b>Beta</b><span data-k="pBeta">Playable now. The full release follows once testing is done, and members get both.</span></p>
+      <p class="beta"><b data-k="pOut">Out now</b><span data-k="pBeta">Public release, 15 December 2026. Updates keep arriving through the launcher while your membership is active.</span></p>
     </div>
     <div class="stage">
       <div class="fc a"><b class="gold-t" data-k="c1">25,219</b><span data-k="c1l">Players</span></div>
@@ -329,13 +329,13 @@
 const {T,esc}=DZ;
 DZ.text({
 en:{pH1:'Every side of the game, <span class="gold-t">overhauled.</span>',pP:"The 2026/27 season with a bigger database, new competitions, engine limits pushed past the stock game and brand-new menus. All of it installed from one launcher.",
-  pGet:"Get the Overhaul",pSee:"See the full list",pBeta:"Playable now. The full release follows once testing is done, and members get both.",
+  pGet:"Get the Overhaul",pSee:"See the full list",pOut:"Out now",pBeta:"Public release, 15 December 2026. Updates keep arriving through the launcher while your membership is active.",
   c1:"25,219",c1l:"Players",c2l:"Competitions",c3l:"Club Champions League",c4l:"Team World Cup",
   oEye:"The Overhaul list",oH:'Six chapters. <span class="gold-t">One patch.</span>',oP:"Everything in Overhaul Edition 1.0, chapter by chapter. Each item shows where it stands: done, in testing or still in progress.",
   rEye:"Before you install",rH:'What your PC <span class="met">needs.</span>',rP:"If the stock game already runs well on your PC, the Overhaul usually does too. Most of the patch is data: players, teams, competitions and menus.",
   rN:"Always start the game from <b>Dzerofour Launcher</b>. The patch files can't be read when the game is opened directly.",dH:"Download size"},
 id:{pH1:'Setiap sisi game, <span class="gold-t">dirombak total.</span>',pP:"Musim 2026/27 dengan database lebih besar, kompetisi baru, batas mesin yang melewati game bawaan, dan menu yang serba baru. Semuanya dipasang dari satu launcher.",
-  pGet:"Dapatkan Overhaul",pSee:"Lihat daftar lengkap",pBeta:"Sudah bisa dimainkan. Versi penuh menyusul setelah pengujian selesai, dan member mendapat keduanya.",
+  pGet:"Dapatkan Overhaul",pSee:"Lihat daftar lengkap",pOut:"Sudah rilis",pBeta:"Rilis publik 15 Desember 2026. Update terus datang lewat launcher selama keanggotaanmu aktif.",
   c1:"25.219",c1l:"Pemain",c2l:"Kompetisi",c3l:"Klub Liga Champions",c4l:"Tim Piala Dunia",
   oEye:"Daftar Overhaul",oH:'Enam bab. <span class="gold-t">Satu patch.</span>',oP:"Semua isi Overhaul Edition 1.0, bab demi bab. Setiap item menunjukkan statusnya: selesai, diuji, atau masih dikerjakan.",
   rEye:"Sebelum memasang",rH:'Yang dibutuhkan <span class="met">PC-mu.</span>',rP:"Kalau game bawaan sudah lancar di PC-mu, Overhaul umumnya ikut lancar. Sebagian besar isi patch adalah data: pemain, tim, kompetisi, dan menu.",
@@ -343,16 +343,16 @@ id:{pH1:'Setiap sisi game, <span class="gold-t">dirombak total.</span>',pP:"Musi
 
 /* content: edit here. s = done | test | prog. k = big number (optional), by = credit, tags = chip list */
 const ST={done:{en:"Done",id:"Selesai"},test:{en:"Testing",id:"Diuji"},prog:{en:"In progress",id:"Dikerjakan"}};
-const COUNT=[[25219,{en:"Players",id:"Pemain"}],[773,{en:"Teams",id:"Tim"}],[92,{en:"Competitions",id:"Kompetisi"}],[19336,{en:"Minifaces",id:"Miniface"}],[40000,{en:"Player capacity",id:"Kapasitas pemain"}]];
+const COUNT=[[25219,{en:"Players",id:"Pemain"}],[774,{en:"Teams",id:"Tim"}],[92,{en:"Competitions",id:"Kompetisi"}],[19336,{en:"Minifaces",id:"Miniface"}],[40000,{en:"Player capacity",id:"Kapasitas pemain"}]];
 const CH=[
 {id:"database",ic:"i-db",n:"Database 2026/27",d:{en:"Every player, team and coach for the new season.",id:"Semua pemain, tim, dan pelatih untuk musim baru."},items:[
   {s:"done",k:{en:"25,219",id:"25.219"},t:{en:"Players",id:"Pemain"},d:{en:"A full database without a single dummy player.",id:"Database penuh tanpa satu pun pemain dummy."}},
-  {s:"done",k:"773",t:{en:"Teams with logos",id:"Tim dengan logo"},d:{en:"Every team carries its own logo and badge.",id:"Setiap tim punya logo dan badge sendiri."}},
+  {s:"done",k:"774",t:{en:"Clubs & national teams",id:"Klub & timnas"},d:{en:"Every team carries its own logo and badge.",id:"Setiap tim punya logo dan badge sendiri."}},
   {s:"done",k:{en:"19,336",id:"19.336"},t:{en:"Minifaces",id:"Miniface"},d:{en:"Player photos across menus and squad screens.",id:"Foto pemain di menu dan layar skuad."}},
   {s:"test",k:{en:"5,789",id:"5.789"},t:{en:"Real faces",id:"Real face"},d:{en:"Players who get a real face with the facepack add-ons: Konami's own faces, Facepack 2026/27 and the new Facepack Update 01. Every face that FC 27 and eFootball could give us has been converted.",id:"Pemain yang punya real face bersama add-on facepack: face bawaan Konami, Facepack 2026/27, dan Facepack Update 01 yang baru. Semua face yang bisa diambil dari FC 27 dan eFootball sudah dikonversi."}},
   {s:"done",k:"546",t:{en:"Coaches",id:"Pelatih"},d:{en:"Real coaches on the bench, with their own minifaces.",id:"Pelatih asli di bangku cadangan, lengkap dengan miniface."}},
   {s:"done",k:"327",t:{en:"New players in the latest update",id:"Pemain baru di update terbaru"},d:{en:"Squads keep following the season through launcher updates.",id:"Skuad terus mengikuti musim lewat update launcher."}},
-  {s:"done",t:{en:"Indonesian language",id:"Bahasa Indonesia"},d:{en:"The in-game text in Indonesian, version 1.",id:"Teks dalam game berbahasa Indonesia, versi 1."}}]},
+  {s:"done",k:"5",t:{en:"In-game languages",id:"Bahasa dalam game"},d:{en:"The in-game text in English, Indonesian, Bahasa Gaul, Spanish and Portuguese.",id:"Teks dalam game berbahasa Inggris, Indonesia, Bahasa Gaul, Spanyol, dan Portugis."},tags:["English","Indonesia","Bahasa Gaul","Español","Português"]}]},
 {id:"competitions",ic:"i-cup",n:{en:"Competitions",id:"Kompetisi"},d:{en:"More leagues and tournaments, in today's formats.",id:"Lebih banyak liga dan turnamen, dengan format terkini."},items:[
   {s:"done",k:"92",t:{en:"Competitions, 31 of them new",id:"Kompetisi, 31 di antaranya baru"},d:{en:"Leagues, cups and international tournaments for 2026/27.",id:"Liga, piala, dan turnamen internasional untuk 2026/27."}},
   {s:"done",k:"36",t:{en:"Club Champions League & Europa League",id:"Klub Liga Champions & Liga Europa"},d:{en:"One league table and eight different opponents per club, replacing eight groups of four.",id:"Satu tabel liga dan delapan lawan berbeda per klub, menggantikan delapan grup isi empat."}},
@@ -365,8 +365,8 @@ const CH=[
   {s:"done",t:{en:"Bigger database capacity",id:"Kapasitas database lebih besar"},d:{en:"Room for up to 3,000 coaches and 16,000 matches a season.",id:"Muat sampai 3.000 pelatih dan 16.000 laga per musim."}},
   {s:"done",t:{en:"Competition rules in the exe",id:"Regulasi kompetisi di exe"},d:{en:"Part of the rules lives in the exe, so the new formats patch the database and the exe together.",id:"Sebagian regulasi tertanam di exe, jadi format baru mengubah database dan exe sekaligus."}}]},
 {id:"visuals",ic:"i-eye",n:{en:"Menus & visuals",id:"Menu & tampilan"},d:{en:"A new look from the first screen to the final whistle.",id:"Tampilan baru dari layar pertama sampai peluit akhir."},items:[
-  {s:"test",t:{en:"Overhaul menus",id:"Menu Overhaul"},d:{en:"Modern menus and HUD theme, being tested in game.",id:"Menu dan tema HUD modern, sedang diuji di game."}},
-  {s:"test",t:{en:"Intro & title screen",id:"Intro & layar judul"},d:{en:"Licence intro, title screen, menu font and competition videos.",id:"Intro lisensi, layar judul, font menu, dan video kompetisi."}},
+  {s:"done",t:{en:"HUD written from zero",id:"HUD dibuat dari nol"},d:{en:"Not edited from Konami's files: every line-up, scoreboard and menu screen is built from scratch for the Overhaul Edition, with menus themed for every competition.",id:"Bukan editan file Konami: setiap line-up, scoreboard, dan layar menu dibuat dari nol untuk Overhaul Edition, dengan menu bertema untuk setiap kompetisi."}},
+  {s:"done",t:{en:"Intro & title screen",id:"Intro & layar judul"},d:{en:"Licence intro, title screen, menu font and competition videos.",id:"Intro lisensi, layar judul, font menu, dan video kompetisi."}},
   {s:"done",t:{en:"Miniface scoreboard",id:"Scoreboard miniface"},d:{en:"Player minifaces on the formation screen HUD.",id:"Miniface pemain di HUD layar formasi."}},
   {s:"done",big:1,t:{en:"Premier League & LaLiga presentation",id:"Presentasi Premier League & LaLiga"},d:{en:"Broadcast-style graphics for both leagues: scoreboards, a 4-column Premier League line-up, a Premier League goal celebration with the scorer's photo, and the LaLiga replay wipe and substitution panel.",id:"Grafis gaya siaran TV untuk kedua liga: scoreboard, line-up Premier League 4 kolom, selebrasi gol Premier League dengan foto pencetak gol, serta wipe replay dan panel pergantian pemain LaLiga."},
     tags:["Scoreboard",{en:"Line-up",id:"Line-up"},{en:"Goal celebration",id:"Selebrasi gol"},{en:"Replay wipe",id:"Wipe replay"},{en:"Substitutions",id:"Pergantian pemain"}]},
@@ -392,7 +392,7 @@ const CH=[
   {s:"done",k:"4",big:1,t:{en:"Languages",id:"Bahasa"},d:{en:"English, Indonesian, Portuguese and Spanish.",id:"Inggris, Indonesia, Portugis, dan Spanyol."}}]},
 {id:"lab",ic:"i-lab",n:{en:"In the lab",id:"Di lab"},d:{en:"Engine research still being built. These arrive as updates.",id:"Riset mesin yang masih dibangun. Hadir lewat update."},items:[
   {s:"prog",t:"Friendly Match Lobby",d:{en:"Play friends online over Radmin VPN. One launcher hosts, and matches run directly between players.",id:"Main bareng teman lewat Radmin VPN. Satu launcher jadi host, laga berjalan langsung antar pemain."}},
-  {s:"prog",t:"One Kick-Off",d:{en:"Kick-offs taken by a single player, with a switch in the launcher.",id:"Kick-off oleh satu pemain, dengan sakelar di launcher."}},
+  {s:"done",t:"One Kick-Off",d:{en:"Kick-offs taken by a single player, switched on from the launcher.",id:"Kick-off oleh satu pemain, dinyalakan dari launcher."}},
   {s:"prog",big:1,t:{en:"New celebrations",id:"Selebrasi baru"},d:{en:"New celebration slots, from 123 upwards, in the Dzerofour exe.",id:"Slot selebrasi baru, mulai 123 ke atas, di exe Dzerofour."}}]}];
 const CMP=[[{en:"Players",id:"Pemain"},20800,40000],[{en:"Teams",id:"Tim"},648,2500],[{en:"First-stage Champions League matches",id:"Laga tahap awal Liga Champions"},96,144]];
 const REQ=[["i-win",{en:"Windows 10 or 11",id:"Windows 10 atau 11"},{en:"64-bit",id:"64-bit"}],["i-hd",{en:"About 4 GB free",id:"Sekitar 4 GB kosong"},{en:"On the game drive, or 28 GB with every add-on",id:"Di drive game, atau 28 GB dengan semua add-on"}],
