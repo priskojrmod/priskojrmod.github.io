@@ -139,6 +139,13 @@
 .rnote{display:flex;align-items:center;gap:10px;margin-top:20px;font-size:14.5px;color:var(--tx2)}
 .rnote b{color:var(--tx);font-weight:500}
 .rnote svg{color:var(--mint)}
+.dlh{margin:44px 0 0;font-size:12.5px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--tx2)}
+.dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:16px;border-radius:24px;overflow:hidden;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08)}
+.dl>div{padding:clamp(22px,2.6vw,32px);background:#111}
+.dl b{display:block;font-size:clamp(32px,3.4vw,48px);font-weight:600;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums}
+.dl h3{margin:14px 0 0;font-size:19px;font-weight:500}
+.dl p{margin:6px 0 0;font-size:14.5px;color:var(--tx2)}
+.dl>div:last-child b{color:#f0d27a}
 
 @media (max-width:1100px){
 .idx{grid-template-columns:repeat(3,minmax(0,1fr))}
@@ -166,6 +173,7 @@
 .bars div{grid-template-columns:minmax(0,1fr) 92px;gap:10px}.bars b{font-size:13.5px}
 .acts{flex-direction:column}.acts .cta{width:100%}
 }
+@media (max-width:760px){.dl{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:560px){.req{grid-template-columns:minmax(0,1fr)}}
 </style>
 </head>
@@ -273,6 +281,8 @@
       <p data-k="rP">If the stock game already runs well on your PC, the Overhaul usually does too. Most of the patch is data: players, teams, competitions and menus.</p>
     </div>
     <div class="req" id="req"></div>
+    <h3 class="dlh" data-k="dH">Download size</h3>
+    <div class="dl" id="dl"></div>
     <p class="rnote"><svg class="ic"><use href="#arr"/></svg><span data-kh="rN">Always start the game from <b>Dzerofour Launcher</b>. The patch files can't be read when the game is opened directly.</span></p>
   </div>
 </section>
@@ -323,13 +333,13 @@ en:{pH1:'Every side of the game, <span class="gold-t">overhauled.</span>',pP:"Th
   c1:"25,219",c1l:"Players",c2l:"Competitions",c3l:"Club Champions League",c4l:"Team World Cup",
   oEye:"The Overhaul list",oH:'Six chapters. <span class="gold-t">One patch.</span>',oP:"Everything in Overhaul Edition 1.0, chapter by chapter. Each item shows where it stands: done, in testing or still in progress.",
   rEye:"Before you install",rH:'What your PC <span class="met">needs.</span>',rP:"If the stock game already runs well on your PC, the Overhaul usually does too. Most of the patch is data: players, teams, competitions and menus.",
-  rN:"Always start the game from <b>Dzerofour Launcher</b>. The patch files can't be read when the game is opened directly."},
+  rN:"Always start the game from <b>Dzerofour Launcher</b>. The patch files can't be read when the game is opened directly.",dH:"Download size"},
 id:{pH1:'Setiap sisi game, <span class="gold-t">dirombak total.</span>',pP:"Musim 2026/27 dengan database lebih besar, kompetisi baru, batas mesin yang melewati game bawaan, dan menu yang serba baru. Semuanya dipasang dari satu launcher.",
   pGet:"Dapatkan Overhaul",pSee:"Lihat daftar lengkap",pBeta:"Sudah bisa dimainkan. Versi penuh menyusul setelah pengujian selesai, dan member mendapat keduanya.",
   c1:"25.219",c1l:"Pemain",c2l:"Kompetisi",c3l:"Klub Liga Champions",c4l:"Tim Piala Dunia",
   oEye:"Daftar Overhaul",oH:'Enam bab. <span class="gold-t">Satu patch.</span>',oP:"Semua isi Overhaul Edition 1.0, bab demi bab. Setiap item menunjukkan statusnya: selesai, diuji, atau masih dikerjakan.",
   rEye:"Sebelum memasang",rH:'Yang dibutuhkan <span class="met">PC-mu.</span>',rP:"Kalau game bawaan sudah lancar di PC-mu, Overhaul umumnya ikut lancar. Sebagian besar isi patch adalah data: pemain, tim, kompetisi, dan menu.",
-  rN:"Selalu jalankan game lewat <b>Dzerofour Launcher</b>. File patch tidak bisa dibaca bila game dibuka langsung."}});
+  rN:"Selalu jalankan game lewat <b>Dzerofour Launcher</b>. File patch tidak bisa dibaca bila game dibuka langsung.",dH:"Ukuran unduhan"}});
 
 /* content: edit here. s = done | test | prog. k = big number (optional), by = credit, tags = chip list */
 const ST={done:{en:"Done",id:"Selesai"},test:{en:"Testing",id:"Diuji"},prog:{en:"In progress",id:"Dikerjakan"}};
@@ -367,13 +377,15 @@ const CH=[
   {s:"done",k:{en:"2,702",id:"2.702"},t:"Facepack Update 01",d:{en:"2,702 more real faces for players who had none, converted from FC 27 and eFootball, as a separate one-click add-on (about 10.4 GB, downloads in parts).",id:"2.702 real face tambahan untuk pemain yang belum punya face, dikonversi dari FC 27 dan eFootball, sebagai add-on sekali klik tersendiri (sekitar 10,4 GB, diunduh per bagian)."},by:{en:"by Prisko Jr Mod",id:"oleh Prisko Jr Mod"}},
   {s:"done",k:"47",big:1,t:{en:"A commentary masterpiece",id:"Commentary masterpiece"},d:{en:"Something PES 2017 never had: eFootball commentary that knows the occasion, with lines for every home stadium and 47 derbies. It comes with a stadium announcer in 7 languages, chants and crowd sound, walk-out music and match sound effects, all in one one-click add-on.",id:"Sesuatu yang belum pernah ada di PES 2017: komentar eFootball yang paham suasana laga, dengan kalimat khusus untuk setiap stadion kandang dan 47 laga derby. Lengkap dengan pengumuman stadion dalam 7 bahasa, chant dan suara penonton, musik walk-out, serta efek suara laga, dalam satu add-on sekali klik."},
     tags:[{en:"Home stadiums",id:"Stadion kandang"},{en:"47 derbies",id:"47 derby"},{en:"Stadium announcer · 7 languages",id:"Pengumuman stadion · 7 bahasa"},"Chants","Walk-out music"]}]},
-{id:"launcher",ic:"i-rkt",n:"Dzerofour Launcher",d:{en:"Version 1.1.4. One place to install, update and play.",id:"Versi 1.1.4. Satu tempat untuk pasang, update, dan main."},items:[
-  {s:"done",k:{en:"1 button",id:"1 tombol"},t:{en:"Install the database",id:"Pasang database"},d:{en:"About 1.7 GB, straight into the game folder. Downloads resume if the connection drops.",id:"Sekitar 1,7 GB, langsung ke folder game. Unduhan bisa dilanjutkan bila koneksi terputus."}},
+{id:"launcher",ic:"i-rkt",n:"Dzerofour Launcher",d:{en:"Version 1.1.5. One place to install, update and play.",id:"Versi 1.1.5. Satu tempat untuk pasang, update, dan main."},items:[
+  {s:"done",k:{en:"1 button",id:"1 tombol"},t:{en:"Install the database",id:"Pasang database"},d:{en:"About 2.5 GB, straight into the game folder. Downloads resume if the connection drops.",id:"Sekitar 2,5 GB, langsung ke folder game. Unduhan bisa dilanjutkan bila koneksi terputus."}},
   {s:"done",t:{en:"Update notifications",id:"Pemberitahuan update"},d:{en:"The launcher checks for new versions of itself, the database and add-ons, and you install them with one click. Only the files that changed are downloaded, and big add-ons download in parts.",id:"Launcher memeriksa versi baru launcher, database, dan add-on, lalu kamu memasangnya dengan satu klik. Hanya file yang berubah yang diunduh, dan add-on besar diunduh per bagian."}},
   {s:"done",t:{en:"New look",id:"Tampilan baru"},d:{en:"Sign in and play from one window, resize it freely, and pick the UI size you like. Downloads use several connections at once.",id:"Masuk dan main dari satu jendela, ubah ukuran jendela sesukamu, dan pilih ukuran UI. Unduhan memakai beberapa sambungan sekaligus."}},
   {s:"done",t:"Mod List",d:{en:"Arrange your mods. The one at the bottom has the highest priority.",id:"Atur mod-mu. Mod paling bawah punya prioritas tertinggi."}},
   {s:"done",t:{en:"One-click add-ons",id:"Add-on sekali klik"},d:{en:"Credits for every add-on, and new add-ons arrive without a launcher update.",id:"Kredit untuk setiap add-on, dan add-on baru hadir tanpa update launcher."}},
   {s:"done",t:"Stadium Manager",d:{en:"Pick stadiums and stadium effects from the launcher.",id:"Pilih stadion dan efek stadion dari launcher."}},
+  {s:"done",t:{en:"Camera presets",id:"Preset kamera"},d:{en:"Set the Broadcast and Player cameras in the launcher, or pick the Dzerofour preset. In a match, change them from Pause.",id:"Atur kamera Siaran Langsung dan Pemain di launcher, atau pilih preset Dzerofour. Saat laga, ubah dari menu Pause."}},
+  {s:"done",t:{en:"Share",id:"Share"},d:{en:"Share a camera preset, a stadium or an effect preset as one .d04 file. Your friend double-clicks it to install.",id:"Bagikan preset kamera, stadion, atau setelan efek dalam satu file .d04. Temanmu cukup klik dua kali untuk memasangnya."}},
   {s:"done",t:{en:"Master League saves",id:"Save Master League"},d:{en:"A save folder of its own, backed up automatically. Database updates back up every save first.",id:"Folder save sendiri, dicadangkan otomatis. Update database mencadangkan semua save lebih dulu."}},
   {s:"done",k:"4",big:1,t:{en:"Languages",id:"Bahasa"},d:{en:"English, Indonesian, Portuguese and Spanish.",id:"Inggris, Indonesia, Portugis, dan Spanyol."}}]},
 {id:"lab",ic:"i-lab",n:{en:"In the lab",id:"Di lab"},d:{en:"Engine research still being built. These arrive as updates.",id:"Riset mesin yang masih dibangun. Hadir lewat update."},items:[
@@ -381,8 +393,12 @@ const CH=[
   {s:"prog",t:"One Kick-Off",d:{en:"Kick-offs taken by a single player, with a switch in the launcher.",id:"Kick-off oleh satu pemain, dengan sakelar di launcher."}},
   {s:"prog",big:1,t:{en:"New celebrations",id:"Selebrasi baru"},d:{en:"New celebration slots, from 123 upwards, in the Dzerofour exe.",id:"Slot selebrasi baru, mulai 123 ke atas, di exe Dzerofour."}}]}];
 const CMP=[[{en:"Players",id:"Pemain"},20800,40000],[{en:"Teams",id:"Tim"},648,2500],[{en:"First-stage Champions League matches",id:"Laga tahap awal Liga Champions"},96,144]];
-const REQ=[["i-win",{en:"Windows 10 or 11",id:"Windows 10 atau 11"},{en:"64-bit",id:"64-bit"}],["i-hd",{en:"About 2 GB free",id:"Sekitar 2 GB kosong"},{en:"On the drive where the game is installed",id:"Di drive tempat game terpasang"}],
+const REQ=[["i-win",{en:"Windows 10 or 11",id:"Windows 10 atau 11"},{en:"64-bit",id:"64-bit"}],["i-hd",{en:"About 3 GB free",id:"Sekitar 3 GB kosong"},{en:"On the game drive, or 27 GB with every add-on",id:"Di drive game, atau 27 GB dengan semua add-on"}],
   ["i-net",".NET 8 Desktop Runtime",{en:"x64, needed by the launcher",id:"x64, dibutuhkan launcher"}],["i-wifi",{en:"Internet connection",id:"Koneksi internet"},{en:"To sign in, install and update",id:"Untuk login, pasang, dan update"}]];
+/* download size: Launcher 1.1.5 + Database 1.0.6 manifest r20261215-1327 (1 GB = 1024 MB, same as the launcher) */
+const SIZE=[[{en:"2.49 GB",id:"2,49 GB"},{en:"Required",id:"Wajib"},{en:"Launcher and database. Enough to play the full Overhaul.",id:"Launcher dan database. Sudah cukup untuk main Overhaul lengkap."}],
+  [{en:"23.82 GB",id:"23,82 GB"},{en:"Optional add-ons",id:"Add-on opsional"},{en:"Facepack 2026/27 11.04 GB, Facepack Update 01 10.35 GB, Sound 1.66 GB, Kitpack 566 MB, Stadium Effect 114 MB, Tattoo 109 MB. Pick only what you want.",id:"Facepack 2026/27 11,04 GB, Facepack Update 01 10,35 GB, Sound 1,66 GB, Kitpack 566 MB, Stadium Effect 114 MB, Tattoo 109 MB. Pilih yang kamu mau saja."}],
+  [{en:"26.31 GB",id:"26,31 GB"},{en:"Required + optional",id:"Wajib + opsional"},{en:"Everything, with every add-on installed. The PES 2017 game itself is not included.",id:"Semuanya, dengan semua add-on terpasang. Belum termasuk game PES 2017-nya."}]];
 
 const fmt=n=>n.toLocaleString(DZ.lang==="id"?"id-ID":"en-US");
 const chip=s=>`<span class="st ${s}">${esc(T(ST[s]))}</span>`;
@@ -412,7 +428,8 @@ const draw=()=>{
         <h3>${esc(T(x.t))}</h3><p>${esc(T(x.d))}</p>${x.tags?`<div class="tags">${x.tags.map(g=>`<span>${esc(T(g))}</span>`).join("")}</div>`:""}${x.by?`<span class="by">${esc(T(x.by))}</span>`:""}</article>`).join("")}</div></section>`}).join("");
 
   document.getElementById("req").innerHTML=REQ.map(r=>`<div data-rv><svg class="ic"><use href="#${r[0]}"/></svg><h3>${esc(T(r[1]))}</h3><p>${esc(T(r[2]))}</p></div>`).join("");
-  DZ.reveal(document.querySelectorAll("#idx [data-rv],#chaps [data-rv],#req [data-rv]"))
+  document.getElementById("dl").innerHTML=SIZE.map(r=>`<div data-rv><b>${esc(T(r[0]))}</b><h3>${esc(T(r[1]))}</h3><p>${esc(T(r[2]))}</p></div>`).join("");
+  DZ.reveal(document.querySelectorAll("#idx [data-rv],#chaps [data-rv],#req [data-rv],#dl [data-rv]"))
   if(!jumped){jumped=true;const h=location.hash&&document.getElementById(location.hash.slice(1));if(h)(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>requestAnimationFrame(()=>h.scrollIntoView({behavior:"instant"})))}};
 DZ.onLang(draw);
 DZ.tilt(document.getElementById("ecard"));
