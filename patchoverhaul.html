@@ -60,6 +60,21 @@
 .fc.a{left:0;top:18%}.fc.b{right:0;top:30%}.fc.c{left:0;bottom:28%}.fc.d{right:0;bottom:40%}
 @media (prefers-reduced-motion:no-preference){.fc{animation:float 7s ease-in-out infinite}.fc.b{animation-delay:-2s}.fc.c{animation-delay:-4s}.fc.d{animation-delay:-5.5s}}
 
+/* patch · what's inside: the packs, right under the card */
+.packs{position:relative;padding:clamp(44px,5vw,72px) 0 clamp(48px,6vw,84px)}
+.packs h2{margin:12px 0 0;font-size:clamp(34px,4.4vw,64px);font-weight:500;letter-spacing:-.03em;line-height:1.02;text-wrap:balance}
+.pks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:clamp(26px,3vw,40px)}
+.pk{position:relative;display:flex;flex-direction:column;border-radius:24px;padding:clamp(18px,2vw,28px);overflow:hidden;border:1px solid rgba(232,196,100,.26);
+  background:radial-gradient(120% 90% at 100% 0%,#3a301a 0%,#1b1811 46%,#100f0d 100%);transition:border-color .25s}
+.pk:hover{border-color:rgba(232,196,100,.6)}
+.pk.w{grid-column:span 2}
+.pk .ico{display:grid;place-items:center;width:48px;height:48px;border-radius:15px;color:#f0d27a;background:rgba(212,171,69,.1);border:1px solid rgba(232,196,100,.32)}
+.pk .ico svg{width:26px;height:26px;stroke-width:1.6}
+.pk b{display:block;margin-top:clamp(26px,3vw,44px);font-size:clamp(44px,5vw,76px);font-weight:600;letter-spacing:-.015em;line-height:.95;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pk.w b{font-size:clamp(64px,8.4vw,128px)}
+.pk h3{margin:12px 0 0;font-size:clamp(18px,1.7vw,24px);font-weight:500;letter-spacing:-.015em;line-height:1.15}
+.pk p{margin:8px 0 0;max-width:46ch;font-size:14.5px;line-height:1.5;color:var(--tx2)}
+
 /* patch · counters */
 .cnt{position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .cnt>div{padding:clamp(22px,2.6vw,36px) clamp(12px,2vw,28px);border-left:1px solid var(--line)}
@@ -154,6 +169,7 @@
 .cnt>div:nth-child(n+4){border-top:1px solid var(--line)}
 }
 @media (max-width:900px){
+.pks{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .phin{grid-template-columns:minmax(0,1fr)}
 .stage{padding:10px 0 20px}
 .stage>.float{width:min(320px,86%)}
@@ -190,6 +206,12 @@
 <symbol id="i-eye" viewBox="0 0 24 24"><rect x="3" y="4.5" width="18" height="12.5" rx="2.5"/><path d="M8.5 20.5h7M12 17v3.5M7 9h5M7 12.5h9"/></symbol>
 <symbol id="i-rkt" viewBox="0 0 24 24"><path d="M12 3.5v11M7.5 10l4.5 4.5 4.5-4.5"/><path d="M4.5 15.5v2.5a2.5 2.5 0 0 0 2.5 2.5h10a2.5 2.5 0 0 0 2.5-2.5v-2.5"/></symbol>
 <symbol id="i-lab" viewBox="0 0 24 24"><path d="M9.5 3.5h5M10.5 3.5v6L5 19a1.3 1.3 0 0 0 1.2 1.9h11.6A1.3 1.3 0 0 0 19 19l-5.5-9.5v-6"/><path d="M7.5 15h9"/></symbol>
+<symbol id="i-ball" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8l3.8 2.8-1.45 4.4h-4.7L8.2 10.8zM12 8V3M15.8 10.8l4.7-1.6M14.35 15.2l2.9 4.1M9.65 15.2l-2.9 4.1M8.2 10.8L3.5 9.2"/></symbol>
+<symbol id="i-glove" viewBox="0 0 24 24"><path d="M7 16.5V7a1.5 1.5 0 0 1 3 0v4M10 11V4.8a1.5 1.5 0 0 1 3 0V11M13 11V5.5a1.5 1.5 0 0 1 3 0V11.5M16 11.5V8a1.5 1.5 0 0 1 3 0v6.5c0 1-.3 1.700-.8 2.500M7 13.500l-1.500-2a1.450 1.450 0 0 0-2.400 1.600L7 18"/><path d="M7 18h11v3H7z"/></symbol>
+<symbol id="i-boot" viewBox="0 0 24 24"><path d="M3.500 5.500c1.600 1 3.600 1 5-.2l3.700 4.900c1 1.300 2.500 1.900 4.100 2.200l1.700.3c1.800.4 3 1.700 3 3.300v.5h-17z"/><path d="M5.500 16.500v2.500M9 16.500v2.500M15 16.500v2.500M18.500 16.500v2.500M10.200 9.700l1.900-1.300M12.300 11.800l1.500-1.700"/></symbol>
+<symbol id="i-sb" viewBox="0 0 24 24"><rect x="2.500" y="6" width="19" height="8" rx="2"/><path d="M9 6v8M15 6v8M12 9.200v.01M12 11.200v.01M5 10h1.800M17.200 10H19M9.500 14v3.500h5V14"/></symbol>
+<symbol id="i-kit" viewBox="0 0 24 24"><path d="M8.500 3.500L3 6l1.500 5L7 10.300V20.500h10V10.300l2.500.7L21 6l-5.500-2.500a3.500 3.500 0 0 1-7 0z"/></symbol>
+<symbol id="i-face" viewBox="0 0 24 24"><path d="M6 10.500V9a6 6 0 0 1 12 0v1.500M6 10.500c-1.600-.2-1.600 3 .3 3.200C7 17.500 9.300 20.500 12 20.500s5-3 5.700-6.800c1.900-.2 1.900-3.400.3-3.200M6 10.500c2.500-.3 4.300-1.300 5.300-3 1.500 1.800 3.700 2.800 6.700 3"/><path d="M9.700 13v.01M14.300 13v.01M10.200 16.700c1.100.8 2.500.8 3.600 0"/></symbol>
 <symbol id="i-win" viewBox="0 0 24 24"><path d="M3.5 5.5l7.5-1v7h-7.5zM13 4.2l7.5-1v8.3H13zM3.5 13.5H11v7l-7.5-1zM13 13.5h7.5v8.3l-7.5-1z"/></symbol>
 <symbol id="i-hd" viewBox="0 0 24 24"><rect x="3.5" y="13" width="17" height="6.5" rx="2"/><path d="M6 13l2.2-7.5h7.6L18 13M16.5 16.3h.01"/></symbol>
 <symbol id="i-net" viewBox="0 0 24 24"><rect x="5" y="3.5" width="14" height="17" rx="2.5"/><path d="M9 7.5h6M9 11h6M9 14.5h3"/></symbol>
@@ -251,6 +273,14 @@
         </article>
       </div>
     </div>
+  </div>
+</section>
+
+<section class="packs" id="inside">
+  <div class="wrap">
+    <span class="eyebrow g" data-k="kEye">What's inside</span>
+    <h2 data-kh="kH">Everything on the pitch, <span class="gold-t">brand new.</span></h2>
+    <div class="pks" id="pks"></div>
   </div>
 </section>
 
@@ -331,12 +361,14 @@ DZ.text({
 en:{pH1:'Every side of the game, <span class="gold-t">overhauled.</span>',pP:"The 2026/27 season with a bigger database, new competitions, engine limits pushed past the stock game and brand-new menus. All of it installed from one launcher.",
   pGet:"Get the Overhaul",pSee:"See the full list",pOut:"Out now",pBeta:"Public release, 15 December 2026. Updates keep arriving through the launcher while your membership is active.",
   c1:"25,219",c1l:"Players",c2l:"Competitions",c3l:"Club Champions League",c4l:"Team World Cup",
+  kEye:"What's inside",kH:'Everything on the pitch, <span class="gold-t">brand new.</span>',
   oEye:"The Overhaul list",oH:'Six chapters. <span class="gold-t">One patch.</span>',oP:"Everything in Overhaul Edition 1.0, chapter by chapter. Each item shows where it stands: done, in testing or still in progress.",
   rEye:"Before you install",rH:'What your PC <span class="met">needs.</span>',rP:"If the stock game already runs well on your PC, the Overhaul usually does too. Most of the patch is data: players, teams, competitions and menus.",
   rN:"Always start the game from <b>Dzerofour Launcher</b>. The patch files can't be read when the game is opened directly.",dH:"Download size"},
 id:{pH1:'Setiap sisi game, <span class="gold-t">dirombak total.</span>',pP:"Musim 2026/27 dengan database lebih besar, kompetisi baru, batas mesin yang melewati game bawaan, dan menu yang serba baru. Semuanya dipasang dari satu launcher.",
   pGet:"Dapatkan Overhaul",pSee:"Lihat daftar lengkap",pOut:"Sudah rilis",pBeta:"Rilis publik 15 Desember 2026. Update terus datang lewat launcher selama keanggotaanmu aktif.",
   c1:"25.219",c1l:"Pemain",c2l:"Kompetisi",c3l:"Klub Liga Champions",c4l:"Tim Piala Dunia",
+  kEye:"Yang kamu dapat",kH:'Semua di lapangan, <span class="gold-t">serba baru.</span>',
   oEye:"Daftar Overhaul",oH:'Enam bab. <span class="gold-t">Satu patch.</span>',oP:"Semua isi Overhaul Edition 1.0, bab demi bab. Setiap item menunjukkan statusnya: selesai, diuji, atau masih dikerjakan.",
   rEye:"Sebelum memasang",rH:'Yang dibutuhkan <span class="met">PC-mu.</span>',rP:"Kalau game bawaan sudah lancar di PC-mu, Overhaul umumnya ikut lancar. Sebagian besar isi patch adalah data: pemain, tim, kompetisi, dan menu.",
   rN:"Selalu jalankan game lewat <b>Dzerofour Launcher</b>. File patch tidak bisa dibaca bila game dibuka langsung.",dH:"Ukuran unduhan"}});
@@ -344,6 +376,14 @@ id:{pH1:'Setiap sisi game, <span class="gold-t">dirombak total.</span>',pP:"Musi
 /* content: edit here. s = done | test | prog. k = big number (optional), by = credit, tags = chip list */
 const ST={done:{en:"Done",id:"Selesai"},test:{en:"Testing",id:"Diuji"},prog:{en:"In progress",id:"Dikerjakan"}};
 const COUNT=[[25219,{en:"Players",id:"Pemain"}],[774,{en:"Teams",id:"Tim"}],[92,{en:"Competitions",id:"Kompetisi"}],[19336,{en:"Minifaces",id:"Miniface"}],[40000,{en:"Player capacity",id:"Kapasitas pemain"}]];
+/* packs under the card: icon, number, name, text, w = wide tile. Keep the numbers equal to the items in CH */
+const PACK=[
+  ["i-ball","340+",{en:"Balls",id:"Bola"},{en:"The match ball changes with the competition.",id:"Bola laga berganti mengikuti kompetisinya."}],
+  ["i-glove","146",{en:"Goalkeeper gloves",id:"Sarung tangan kiper"},{en:"adidas, Nike, PUMA, Reusch, Uhlsport and more.",id:"adidas, Nike, PUMA, Reusch, Uhlsport, dan lainnya."}],
+  ["i-boot","354",{en:"Boots",id:"Sepatu"},{en:"Thousands of players wear their real boots.",id:"Ribuan pemain memakai sepatu aslinya."}],
+  ["i-sb","28",{en:"Animated scoreboards",id:"Scoreboard beranimasi"},{en:"Each one styled after its competition's TV broadcast.",id:"Masing-masing bergaya siaran TV kompetisinya."}],
+  ["i-kit",{en:"3,000+",id:"3.000+"},{en:"Kits for 691 teams",id:"Kit untuk 691 tim"},{en:"2026/27 clubs and national teams, plus classic and custom-made kits. One-click add-on.",id:"Klub dan timnas 2026/27, plus kit klasik dan buatan khusus. Add-on sekali klik."},1],
+  ["i-face",{en:"5,391",id:"5.391"},{en:"Real faces",id:"Real face"},{en:"From today's stars to the legends, in two one-click add-ons.",id:"Dari bintang masa kini sampai para legenda, dalam dua add-on sekali klik."},1]];
 const CH=[
 {id:"database",ic:"i-db",n:"Database 2026/27",d:{en:"Every player, team and coach for the new season.",id:"Semua pemain, tim, dan pelatih untuk musim baru."},items:[
   {s:"done",k:{en:"25,219",id:"25.219"},t:{en:"Players",id:"Pemain"},d:{en:"A full database without a single dummy player.",id:"Database penuh tanpa satu pun pemain dummy."}},
@@ -385,7 +425,7 @@ const CH=[
   {s:"done",k:{en:"2,702",id:"2.702"},t:"Facepack Update 01",d:{en:"2,702 more real faces for players who had none, converted from FC 27 and eFootball, as a separate one-click add-on (about 10.4 GB, downloads in parts).",id:"2.702 real face tambahan untuk pemain yang belum punya face, dikonversi dari FC 27 dan eFootball, sebagai add-on sekali klik tersendiri (sekitar 10,4 GB, diunduh per bagian)."},by:{en:"by Prisko Jr Mod",id:"oleh Prisko Jr Mod"}},
   {s:"done",k:"47",big:1,t:{en:"A commentary masterpiece",id:"Commentary masterpiece"},d:{en:"Something PES 2017 never had: eFootball commentary that knows the occasion, with lines for every home stadium and 47 derbies. It comes with a stadium announcer in 7 languages, chants and crowd sound, walk-out music and match sound effects, all in one one-click add-on.",id:"Sesuatu yang belum pernah ada di PES 2017: komentar eFootball yang paham suasana laga, dengan kalimat khusus untuk setiap stadion kandang dan 47 laga derby. Lengkap dengan pengumuman stadion dalam 7 bahasa, chant dan suara penonton, musik walk-out, serta efek suara laga, dalam satu add-on sekali klik."},
     tags:[{en:"Home stadiums",id:"Stadion kandang"},{en:"47 derbies",id:"47 derby"},{en:"Stadium announcer · 7 languages",id:"Pengumuman stadion · 7 bahasa"},"Chants","Walk-out music"]}]},
-{id:"launcher",ic:"i-rkt",n:"Dzerofour Launcher",d:{en:"Version 1.2.1. One place to install, update and play.",id:"Versi 1.2.1. Satu tempat untuk pasang, update, dan main."},items:[
+{id:"launcher",ic:"i-rkt",n:"Dzerofour Launcher",d:{en:"Version 1.2.3. One place to install, update and play.",id:"Versi 1.2.3. Satu tempat untuk pasang, update, dan main."},items:[
   {s:"done",k:{en:"1 button",id:"1 tombol"},t:{en:"Install the database",id:"Pasang database"},d:{en:"About 4.4 GB, straight into the game folder. Downloads resume if the connection drops.",id:"Sekitar 4,4 GB, langsung ke folder game. Unduhan bisa dilanjutkan bila koneksi terputus."}},
   {s:"done",t:{en:"Update notifications",id:"Pemberitahuan update"},d:{en:"The launcher checks for new versions of itself, the database and add-ons, and you install them with one click. Only the files that changed are downloaded, and big add-ons download in parts.",id:"Launcher memeriksa versi baru launcher, database, dan add-on, lalu kamu memasangnya dengan satu klik. Hanya file yang berubah yang diunduh, dan add-on besar diunduh per bagian."}},
   {s:"done",t:{en:"New look",id:"Tampilan baru"},d:{en:"Sign in and play from one window, resize it freely, and pick the UI size you like. Downloads use several connections at once.",id:"Masuk dan main dari satu jendela, ubah ukuran jendela sesukamu, dan pilih ukuran UI. Unduhan memakai beberapa sambungan sekaligus."}},
@@ -403,7 +443,7 @@ const CH=[
 const CMP=[[{en:"Players",id:"Pemain"},20800,40000],[{en:"Teams",id:"Tim"},648,2500],[{en:"First-stage Champions League matches",id:"Laga tahap awal Liga Champions"},96,144]];
 const REQ=[["i-win",{en:"Windows 10 or 11",id:"Windows 10 atau 11"},{en:"64-bit",id:"64-bit"}],["i-hd",{en:"About 5 GB free",id:"Sekitar 5 GB kosong"},{en:"On the game drive, or 30 GB with every add-on",id:"Di drive game, atau 30 GB dengan semua add-on"}],
   ["i-net",".NET 8 Desktop Runtime",{en:"x64, needed by the launcher",id:"x64, dibutuhkan launcher"}],["i-wifi",{en:"Internet connection",id:"Koneksi internet"},{en:"To sign in, install and update",id:"Untuk login, pasang, dan update"}]];
-/* download size: Launcher 1.2.1 + Database 1.0.12 manifest r20261225-1951 (1 GB = 1024 MB, same as the launcher) */
+/* download size: Launcher 1.2.2 + Database 1.0.12 manifest r20261225-2158 (1 GB = 1024 MB, same as the launcher) */
 const SIZE=[[{en:"4.48 GB",id:"4,48 GB"},{en:"Required",id:"Wajib"},{en:"Launcher and database. Enough to play the full Overhaul.",id:"Launcher dan database. Sudah cukup untuk main Overhaul lengkap."}],
   [{en:"24.96 GB",id:"24,96 GB"},{en:"Optional add-ons",id:"Add-on opsional"},{en:"Facepack 2026/27 11.04 GB, Facepack Update 01 10.35 GB, Sound 1.66 GB, Kitpack 2.1.1 1.69 GB, Stadium Effect 114 MB, Tattoo 109 MB, Face LOD 2 MB. Pick only what you want.",id:"Facepack 2026/27 11,04 GB, Facepack Update 01 10,35 GB, Sound 1,66 GB, Kitpack 2.1.1 1,69 GB, Stadium Effect 114 MB, Tattoo 109 MB, Face LOD 2 MB. Pilih yang kamu mau saja."}],
   [{en:"29.44 GB",id:"29,44 GB"},{en:"Required + optional",id:"Wajib + opsional"},{en:"Everything, with every add-on installed. The PES 2017 game itself is not included.",id:"Semuanya, dengan semua add-on terpasang. Belum termasuk game PES 2017-nya."}]];
@@ -418,6 +458,7 @@ const cObs="IntersectionObserver" in window&&matchMedia("(prefers-reduced-motion
 let counted=false,jumped=false;
 
 const draw=()=>{
+  document.getElementById("pks").innerHTML=PACK.map(p=>`<article class="pk${p[4]?" w":""}" data-rv><span class="ico"><svg class="ic"><use href="#${p[0]}"/></svg></span><b class="gold-t">${esc(T(p[1]))}</b><h3>${esc(T(p[2]))}</h3><p>${esc(T(p[3]))}</p></article>`).join("");
   const cnt=document.getElementById("cnt");
   cnt.innerHTML=COUNT.map(c=>`<div><b class="met" data-n="${c[0]}">${counted||!cObs?fmt(c[0]):"0"}</b><span>${esc(T(c[1]))}</span></div>`).join("");
   if(!counted&&cObs){cnt.querySelectorAll("[data-n]").forEach(b=>cObs.observe(b));counted=true}
@@ -437,7 +478,7 @@ const draw=()=>{
 
   document.getElementById("req").innerHTML=REQ.map(r=>`<div data-rv><svg class="ic"><use href="#${r[0]}"/></svg><h3>${esc(T(r[1]))}</h3><p>${esc(T(r[2]))}</p></div>`).join("");
   document.getElementById("dl").innerHTML=SIZE.map(r=>`<div data-rv><b>${esc(T(r[0]))}</b><h3>${esc(T(r[1]))}</h3><p>${esc(T(r[2]))}</p></div>`).join("");
-  DZ.reveal(document.querySelectorAll("#idx [data-rv],#chaps [data-rv],#req [data-rv],#dl [data-rv]"))
+  DZ.reveal(document.querySelectorAll("#pks [data-rv],#idx [data-rv],#chaps [data-rv],#req [data-rv],#dl [data-rv]"))
   if(!jumped){jumped=true;const h=location.hash&&document.getElementById(location.hash.slice(1));if(h)(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>requestAnimationFrame(()=>h.scrollIntoView({behavior:"instant"})))}};
 DZ.onLang(draw);
 DZ.tilt(document.getElementById("ecard"));

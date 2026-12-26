@@ -6,7 +6,7 @@ Website of **Dzerofour Project** by Prisko Jr Mod. Static pages, no build step.
 |---|---|
 | `index.html` | Home: hero with the Dzerofour Patch card, then the Toolkit cards. |
 | `member.html` | Become a member: member pass, prices, what's inside, how to join, existing members, FAQ. |
-| `patchoverhaul.html` | Dzerofour Patch: hero card, counters, the Overhaul list in six chapters (status per item, stock vs Dzerofour bars), PC requirements. Content lives in the `CH`, `CMP`, `COUNT` and `REQ` arrays in the page script. |
+| `patchoverhaul.html` | Dzerofour Patch: hero card, the packs under it (balls, gloves, boots, scoreboards, kits, faces), counters, the Overhaul list in six chapters (status per item, stock vs Dzerofour bars), PC requirements. Content lives in the `PACK`, `CH`, `CMP`, `COUNT` and `REQ` arrays in the page script. |
 | `toolkit.html` | Toolkit: app switcher, only the chosen app is shown (link to one with `toolkit.html#face-converter`), with its logo, price or status, screenshot (click to enlarge), features and specs, then how buying works. |
 | `database.html` | Database ID: team and player IDs of Dzerofour Patch. Search by name (accents ignored) or ID; or pick a region and a league (logo buttons), then a team card opens its squad in a side sheet. Tap an ID to copy it; "Copy team IDs" per league and "Copy all IDs" per squad. Links: `database.html#liga=premier-league`, `database.html#team=101`. |
 | `404.html` | Not-found page. Sends old links (`membership.html`, `tools.html`, `competitions.html`, ...) to the matching page. |
