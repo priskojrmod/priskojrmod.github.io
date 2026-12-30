@@ -4,9 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Dzerofour Patch · Overhaul Edition 1.0</title>
-<meta name="description" content="Dzerofour Patch, Overhaul Edition 1.0 for the 2026/27 season: 25,219 players, 92 competitions, raised engine limits, new menus and one launcher.">
+<meta name="description" content="Dzerofour Patch, Overhaul Edition 1.0 for the 2026/27 season: new menus, 5,962 real faces, 27,138 players and 92 competitions. Walk through one match night.">
 <meta property="og:title" content="Dzerofour Patch · Overhaul Edition 1.0">
-<meta property="og:image" content="https://priskojrmod.github.io/assets/logo/d04-icon-512.png">
+<meta property="og:image" content="https://priskojrmod.github.io/assets/img/patch/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta property="og:url" content="https://priskojrmod.github.io/patchoverhaul.html">
 <meta name="theme-color" content="#141414">
 <link rel="icon" href="assets/logo/favicon.ico" sizes="any">
@@ -82,18 +84,6 @@
 .cnt b{display:block;font-size:clamp(32px,3.6vw,54px);font-weight:600;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums}
 .cnt span{display:block;margin-top:10px;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--tx2)}
 
-/* patch · chapter index */
-.idx{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:48px}
-.ix{position:relative;display:flex;flex-direction:column;gap:14px;padding:18px 18px 20px;border-radius:20px;background:linear-gradient(160deg,#1c1c1b,#121212);border:1px solid rgba(255,255,255,.09);transition:border-color .25s,transform .25s}
-.ix:hover,.ix.rv.in:hover{border-color:rgba(232,196,100,.45);transform:translateY(-3px)}
-.ix .no{font-size:13px;font-weight:600;letter-spacing:.14em;color:#f0d27a}
-.ix h3{margin:0;font-size:18px;font-weight:500;letter-spacing:-.01em;line-height:1.2}
-.ix .pgb{height:3px;border-radius:3px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:auto}
-.ix .pgb i{display:block;height:100%;width:var(--w);border-radius:3px;background:linear-gradient(90deg,#a9822a,#f3d77e)}
-.ix small{font-size:12.5px;color:var(--tx2)}
-.legend{display:flex;flex-wrap:wrap;gap:10px 22px;margin-top:22px;font-size:14px;color:var(--tx2)}
-.legend span{display:flex;align-items:center;gap:10px}
-
 /* status chips */
 .st{display:inline-flex;align-items:center;gap:7px;height:24px;padding:0 10px;border-radius:999px;font-size:10.5px;font-weight:600;letter-spacing:.15em;text-transform:uppercase;white-space:nowrap}
 .st::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
@@ -103,16 +93,6 @@
 @media (prefers-reduced-motion:no-preference){.st.prog::before{animation:pulse 1.8s ease-in-out infinite}}
 @keyframes pulse{50%{opacity:.2}}
 
-/* patch · chapters */
-.chap{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.6fr);gap:clamp(28px,5vw,80px);padding:clamp(56px,6vw,88px) 0;border-top:1px solid var(--line)}
-.chap:first-child{border-top:0;padding-top:clamp(40px,4vw,56px)}
-.ch-h{position:sticky;top:110px;align-self:start}
-.ch-h .no{display:block;font-size:clamp(64px,7vw,112px);font-weight:600;letter-spacing:-.05em;line-height:.85}
-.ch-h .ico{display:inline-grid;place-items:center;width:46px;height:46px;margin-top:26px;border-radius:14px;background:rgba(212,171,69,.08);border:1px solid rgba(232,196,100,.3);color:#f0d27a}
-.ch-h .ico svg{width:22px;height:22px}
-.ch-h h2{margin:18px 0 0;font-size:clamp(30px,3.2vw,46px);font-weight:500;letter-spacing:-.03em;line-height:1.02}
-.ch-h p{margin:14px 0 0;color:var(--tx2);font-size:15.5px;max-width:34ch}
-.ch-h small{display:block;margin-top:18px;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--tx3)}
 .items{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;align-content:start}
 .it{position:relative;display:flex;flex-direction:column;padding:22px 22px 24px;border-radius:20px;background:radial-gradient(120% 90% at 0% 0%,#1d1d1c 0%,#141414 60%,#111 100%);border:1px solid rgba(255,255,255,.08);transition:border-color .25s}
 .it:hover{border-color:rgba(255,255,255,.2)}
@@ -162,32 +142,163 @@
 .dl p{margin:6px 0 0;font-size:14.5px;color:var(--tx2)}
 .dl>div:last-child b{color:#f0d27a}
 
+.ph0{display:grid;place-content:center;justify-items:center;gap:10px;width:100%;aspect-ratio:16/9;padding:20px;text-align:center;background:radial-gradient(80% 90% at 50% 0%,#241f13,#121110 70%)}
+.ph0 b{font-size:clamp(44px,6vw,84px);font-weight:600;letter-spacing:-.04em;line-height:1}
+.ph0 small{font-size:14.5px;color:var(--tx2);max-width:40ch}
+.who .ph0{position:static;inset:auto;aspect-ratio:3/4;padding:14px 14px 60px;background:radial-gradient(90% 70% at 50% 0%,#241f13,#121110 75%)}.who .ph0 b{font-size:56px}
+/* patch · match clock: where the reader is in the story */
+.clk{position:fixed;z-index:40;left:50%;bottom:20px;transform:translate(-50%,140%);display:flex;align-items:center;gap:14px;padding:8px 8px 8px 10px;border-radius:999px;background:rgba(18,17,15,.86);border:1px solid rgba(232,196,100,.34);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);box-shadow:0 24px 60px -20px rgba(0,0,0,1);transition:transform .45s cubic-bezier(.2,.7,.2,1),visibility .45s;visibility:hidden}
+.clk.on{transform:translate(-50%,0);visibility:visible}
+.clk .m{min-width:62px;padding:7px 12px;border-radius:999px;text-align:center;font-size:15px;font-weight:600;font-variant-numeric:tabular-nums;color:#1c1506;background:linear-gradient(180deg,#f3d77e,#d4ab45 60%,#a9822a)}
+.clk .n{min-width:128px;font-size:14.5px;white-space:nowrap}
+.clk .n i{display:block;height:2px;margin-top:5px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden}
+.clk .n i::after{content:"";display:block;height:100%;width:var(--p,0%);background:linear-gradient(90deg,#a9822a,#f3d77e)}
+.clk .cta{height:38px;padding:0 20px;font-size:12.5px}
+
+/* patch · acts of the match */
+.act{position:relative;padding:clamp(72px,9vw,132px) 0;border-top:1px solid var(--line)}
+.ph+.act{border-top:0}
+.ah{display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,.8fr);align-items:end;gap:20px clamp(20px,3vw,48px)}
+.min{font-size:clamp(64px,8vw,128px);font-weight:600;letter-spacing:-.05em;line-height:.8;font-variant-numeric:tabular-nums;padding-right:.06em}
+.ah h2,.sp h2,.of h2{margin:0;font-size:clamp(34px,4.4vw,64px);font-weight:500;letter-spacing:-.03em;line-height:1.02;text-wrap:balance}
+.ah .eyebrow,.sp .eyebrow{display:block;margin-bottom:12px;font-size:clamp(13px,1.1vw,15px)}
+.ah p,.sp p{margin:0;color:var(--tx2);font-size:16.5px;max-width:46ch}
+.shot{position:relative;margin:0;border-radius:24px;overflow:hidden;background:#141414;border:1px solid rgba(255,255,255,.1);box-shadow:0 50px 100px -50px rgba(0,0,0,1)}
+.shot img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.shot figcaption{padding:12px 18px;border-top:1px solid rgba(255,255,255,.1);font-size:14px;background:#141414}
+.media{margin-top:clamp(30px,4vw,56px)}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.sp{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:center;gap:clamp(28px,5vw,80px);margin-top:clamp(56px,7vw,96px)}
+.sp p{margin-top:18px}
+.sp h2{font-size:clamp(30px,3.4vw,50px)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tabs button{padding:11px 18px;border-radius:999px;font-size:14.5px;color:var(--tx2);background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);transition:color .2s,border-color .2s,background .2s}
+.tabs button:hover{color:var(--tx);border-color:rgba(255,255,255,.3)}
+.tabs button[aria-pressed=true]{color:#1c1506;font-weight:500;background:linear-gradient(180deg,#f3d77e,#d4ab45 60%,#a9822a);border-color:rgba(255,236,180,.55)}
+.hook{display:flex;align-items:center;gap:16px;width:fit-content;margin-top:clamp(40px,5vw,72px);font-size:clamp(20px,2vw,28px);font-weight:500;letter-spacing:-.015em;line-height:1.25;text-wrap:balance}
+.hook svg{width:46px;height:46px;padding:13px;border-radius:50%;color:#f0d27a;border:1px solid rgba(232,196,100,.4);background:rgba(212,171,69,.08);transform:rotate(90deg);transition:border-color .2s,background .2s}
+.hook:hover svg{border-color:#f0d27a;background:rgba(212,171,69,.18)}
+.fx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;margin-top:14px;border-radius:24px;overflow:hidden;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.08)}
+.fx.media{margin-top:clamp(28px,3.4vw,52px)}
+.fx>div{padding:clamp(20px,2.4vw,32px);background:#111}
+.fx b{display:block;font-size:clamp(36px,4vw,60px);font-weight:600;letter-spacing:-.035em;line-height:1;font-variant-numeric:tabular-nums}
+.fx h3{margin:12px 0 0;font-size:18px;font-weight:500}
+.fx p{margin:6px 0 0;font-size:14.5px;color:var(--tx2)}
+
+#fm{margin-top:clamp(30px,4vw,56px)}
+.lgh{margin:34px 0 12px;font-size:16px;font-weight:500;color:var(--tx2)}
+/* patch · who is this? */
+.sp.solo{grid-template-columns:minmax(0,1fr)}
+.sp.solo h2,.sp.solo p{max-width:760px}
+.lab{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.who{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+.who button{position:relative;display:block;border-radius:20px;overflow:hidden;text-align:left;border:1px solid rgba(255,255,255,.12);background:#141414;transition:border-color .25s,transform .25s}
+.who button:hover{border-color:rgba(232,196,100,.6);transform:translateY(-4px)}
+.who img{display:block;width:100%;height:auto;aspect-ratio:3/4;object-fit:cover}
+.who span{position:absolute;inset:auto 0 0;padding:44px 14px 14px;font-size:14.5px;line-height:1.25;background:linear-gradient(180deg,transparent,rgba(8,8,8,.92) 62%)}
+.who span b{display:block;font-size:clamp(17px,1.4vw,21px);font-weight:600;letter-spacing:-.015em}
+.who span small{display:block;margin-top:3px;font-size:13px;color:var(--tx2)}
+.who .q{color:#f0d27a;font-weight:500}
+.who button[aria-expanded=true]{border-color:rgba(232,196,100,.6)}
+.tally{margin:18px 0 0;font-size:16px;color:var(--tx2)}
+.tally b{color:#f0d27a;font-weight:600}
+
+/* patch · is your club in it? */
+.club{background:radial-gradient(70% 90% at 50% 0%,#201c12 0%,transparent 70%)}
+.find{max-width:860px;margin:clamp(30px,4vw,52px) auto 0}
+.club .top{text-align:center}
+.club .top h2{margin:14px auto 0;font-size:clamp(40px,6vw,88px);font-weight:500;letter-spacing:-.035em;line-height:1}
+.club .top p{margin:16px auto 0;font-size:16.5px;color:var(--tx2);max-width:46ch}
+.find input{width:100%;height:68px;padding:0 28px;border-radius:999px;font:500 clamp(17px,1.6vw,21px)/1 Outfit,system-ui,sans-serif;color:var(--tx);background:#151411;border:1px solid rgba(232,196,100,.45);outline:0;box-shadow:0 30px 60px -36px rgba(212,171,69,.6)}
+.find input::placeholder{color:var(--tx3)}
+.find input:focus{border-color:#f3d77e;box-shadow:0 0 0 4px rgba(232,196,100,.16)}
+.try{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:16px}
+.try button{padding:9px 16px;border-radius:999px;font-size:14px;color:var(--tx2);border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04)}
+.try button:hover{color:var(--tx);border-color:rgba(255,255,255,.34)}
+.hits{display:grid;gap:10px;margin-top:20px}
+.hit{border-radius:20px;border:1px solid rgba(255,255,255,.1);background:radial-gradient(120% 120% at 0% 0%,#1d1d1c,#121212);overflow:hidden}
+.hit>button{display:grid;grid-template-columns:52px minmax(0,1fr) auto;align-items:center;gap:16px;width:100%;padding:14px 18px;text-align:left}
+.hit img,.hit .ini{width:52px;height:52px;object-fit:contain}
+.hit .ini{display:grid;place-items:center;border-radius:14px;font-weight:600;background:rgba(255,255,255,.07)}
+.hit b{display:block;font-size:18px;font-weight:500;line-height:1.2}
+.hit small{color:var(--tx2);font-size:14px}
+.hit em{font-style:normal;font-size:14.5px;font-weight:500;color:#f0d27a;white-space:nowrap}
+.hit .sq{padding:4px 18px 18px}
+.none{padding:18px;text-align:center;color:var(--tx2)}
+.none a{color:#f0d27a;text-decoration:underline;text-underline-offset:3px}
+.club .cnt{margin-top:clamp(48px,6vw,88px);grid-template-columns:repeat(4,minmax(0,1fr))}
+
+/* patch · what comes next, and the offer */
+.nx{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:14px}
+.nx .it{justify-content:center}
+.of{position:relative;overflow:hidden;padding:clamp(72px,9vw,132px) 0;border-top:1px solid var(--line)}
+.of>.glow{width:70vw;height:44vw;left:50%;top:-14vw;transform:translateX(-50%);background:radial-gradient(circle,rgba(212,171,69,.18),transparent 66%)}
+.ofb{position:relative;border-radius:32px;padding:1px;background:linear-gradient(130deg,#f7e3a0,rgba(212,171,69,.16) 34%,rgba(212,171,69,.1) 66%,#e6c25e)}
+.ofb>div{border-radius:31px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,5vw,80px);padding:clamp(28px,5vw,72px);background:radial-gradient(100% 120% at 0% 0%,#2d2617 0%,#171511 52%,#100f0e 100%)}
+.of h2{margin-top:14px;font-size:clamp(42px,5.6vw,84px)}
+.of .lead{margin:20px 0 0;font-size:17px;color:var(--tx2);max-width:42ch}
+.pr{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 16px;margin-top:34px}
+.pr b{font-size:clamp(50px,5.6vw,84px);font-weight:600;letter-spacing:-.045em;line-height:.95;white-space:nowrap}
+.pr s{font-size:22px;color:var(--tx3)}
+.pr span{font-size:16px;color:var(--tx2)}
+.pr2{margin:12px 0 0;font-size:15px;color:var(--tx2)}
+.pr2 b{color:#f0d27a;font-weight:500}
+.of .acts{align-items:center}
+.ask{font-size:15px;color:var(--tx2);text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(255,255,255,.25);padding:12px 6px}
+.ask:hover{color:var(--tx)}
+.stp{list-style:none;margin:0;padding:0}
+.stp li{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 16px;padding:18px 0;border-top:1px solid rgba(232,196,100,.18)}
+.stp li:first-child{border-top:0;padding-top:0}
+.stp i{grid-row:span 2;font-style:normal;font-size:15px;font-weight:600;color:#f0d27a;padding-top:2px}
+.stp h3{margin:0;font-size:19px;font-weight:500;line-height:1.25}
+.stp p{margin:0;font-size:15px;color:var(--tx2)}
+
+/* patch · every detail, folded */
+.fold{border-top:1px solid var(--line)}
+.fold:last-child{border-bottom:1px solid var(--line)}
+.fold summary{display:grid;grid-template-columns:auto minmax(0,1fr) auto 24px;align-items:center;gap:18px;padding:24px 4px;cursor:pointer;list-style:none}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary svg{color:#f0d27a;width:24px;height:24px}
+.fold summary h3{margin:0;font-size:clamp(20px,2vw,28px);font-weight:500;letter-spacing:-.02em}
+.fold summary small{font-size:14px;color:var(--tx2)}
+.fold summary i{position:relative;width:16px;height:16px}
+.fold summary i::before,.fold summary i::after{content:"";position:absolute;left:0;top:7px;width:16px;height:2px;border-radius:2px;background:var(--tx2);transition:transform .25s}
+.fold summary i::after{transform:rotate(90deg)}
+.fold[open] summary i::after{transform:none}
+.fold .items{padding:0 0 34px;grid-template-columns:repeat(3,minmax(0,1fr))}
+
 @media (max-width:1100px){
-.idx{grid-template-columns:repeat(3,minmax(0,1fr))}
-.cnt{grid-template-columns:repeat(3,minmax(0,1fr))}
-.cnt>div:nth-child(4){border-left:0}
-.cnt>div:nth-child(n+4){border-top:1px solid var(--line)}
+.ah{grid-template-columns:auto minmax(0,1fr)}.ah p{grid-column:1/-1}
+.who{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fold .items{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:900px){
 .pks{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.phin{grid-template-columns:minmax(0,1fr)}
+.phin,.sp,.nx,.ofb>div{grid-template-columns:minmax(0,1fr)}
 .stage{padding:10px 0 20px}
 .stage>.float{width:min(320px,86%)}
-.chap{grid-template-columns:minmax(0,1fr)}
-.ch-h{position:static}
 .req{grid-template-columns:repeat(2,minmax(0,1fr))}
+.club .cnt{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:640px){
-.items{grid-template-columns:minmax(0,1fr)}
-.idx{grid-template-columns:repeat(2,minmax(0,1fr))}
-.cnt{grid-template-columns:repeat(2,minmax(0,1fr))}
-.cnt>div:nth-child(n){border-left:1px solid var(--line);border-top:1px solid var(--line)}
-.cnt>div:nth-child(odd){border-left:0}
-.cnt>div:nth-child(-n+2){border-top:0}
-.cnt>div:last-child{grid-column:1/-1;border-left:0}
+.ah{grid-template-columns:minmax(0,1fr)}
+.lab,.fx,.fold .items{grid-template-columns:minmax(0,1fr)}
+.who{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pk p{font-size:14px}
+.pk b,.pk.w b{font-size:clamp(38px,12vw,56px)}
+.shot{border-radius:18px}
+.shot figcaption{padding:12px 16px;font-size:13.5px}
+.club .cnt>div:nth-child(n){border-left:1px solid var(--line);border-top:1px solid var(--line)}
+.club .cnt>div:nth-child(odd){border-left:0}
+.club .cnt>div:nth-child(-n+2){border-top:0}
+.hit>button{grid-template-columns:44px minmax(0,1fr)}.hit em{grid-column:2}.hit img,.hit .ini{width:44px;height:44px}
+.fold summary{grid-template-columns:auto minmax(0,1fr) 20px}.fold summary small{display:none}
 .fc{display:none}
 .bars div{grid-template-columns:minmax(0,1fr) 92px;gap:10px}.bars b{font-size:13.5px}
 .acts{flex-direction:column}.acts .cta{width:100%}
+.clk{left:12px;right:12px;bottom:12px;transform:translateY(140%);justify-content:space-between}.clk.on{transform:none}
+.clk .n{min-width:0;flex:1}
 }
 @media (max-width:760px){.dl{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:560px){.req{grid-template-columns:minmax(0,1fr)}}
@@ -250,16 +361,16 @@
   <div class="wrap phin">
     <div>
       <span class="eyebrow g">Dzerofour Patch · 1.0</span>
-      <h1 data-kh="pH1">Every side of the game, <span class="gold-t">overhauled.</span></h1>
-      <p class="lead" data-k="pP">The 2026/27 season with a bigger database, new competitions, engine limits pushed past the stock game and brand-new menus. All of it installed from one launcher.</p>
+      <h1 data-kh="pH1">You know this game. <span class="gold-t">Not like this.</span></h1>
+      <p class="lead" data-k="pP">PES 2017, rebuilt for the 2026/27 season. Follow one match night, from the main menu to full time, and see how far it goes.</p>
       <div class="acts">
-        <a class="cta gold" href="member.html" data-k="pGet">Get the Overhaul</a>
-        <a class="cta ghost" href="#overhaul"><span data-k="pSee">See the full list</span><svg class="ic" style="transform:rotate(90deg)"><use href="#arr"/></svg></a>
+        <a class="cta gold" href="#menu"><span data-k="pGo">Start the match</span><svg class="ic" style="transform:rotate(90deg)"><use href="#arr"/></svg></a>
+        <a class="cta ghost" href="#offer" data-k="pGet">See the membership</a>
       </div>
-      <p class="beta"><b data-k="pOut">Out now</b><span data-k="pBeta">Public release, 15 December 2026. Updates keep arriving through the launcher while your membership is active.</span></p>
+      <p class="beta"><b data-k="pOut">Out now</b><span data-k="pBeta">Updates keep arriving through the launcher while your membership is active.</span></p>
     </div>
     <div class="stage">
-      <div class="fc a"><b class="gold-t" data-k="c1">25,219</b><span data-k="c1l">Players</span></div>
+      <div class="fc a"><b class="gold-t" data-k="c1">27,138</b><span data-k="c1l">Players</span></div>
       <div class="fc b"><b class="gold-t">92</b><span data-k="c2l">Competitions</span></div>
       <div class="fc c"><b class="gold-t">36</b><span data-k="c3l">Club Champions League</span></div>
       <div class="fc d"><b class="gold-t">48</b><span data-k="c4l">Team World Cup</span></div>
@@ -276,39 +387,121 @@
   </div>
 </section>
 
-<section class="packs" id="inside">
+<section class="act" id="menu" data-min="0" data-kn="nMenu">
   <div class="wrap">
-    <span class="eyebrow g" data-k="kEye">What's inside</span>
-    <h2 data-kh="kH">Everything on the pitch, <span class="gold-t">brand new.</span></h2>
+    <div class="ah" data-rv><span class="min gold-t">0'</span><div><span class="eyebrow g" data-k="a0e">Main menu</span><h2 data-kh="a0h">The first screen already gives it away.</h2></div><p data-k="a0p">Nothing here is edited from the original files. The main menu and the screens behind it were designed again from scratch.</p></div>
+    <figure data-pic="menu" class="shot media" data-rv><figcaption data-k="a0c">Main menu, straight from the game</figcaption></figure>
+    <a class="hook" href="#walkin"><span data-k="a0k">Pick a match. Then look who walks in.</span><svg class="ic"><use href="#arr"/></svg></a>
+  </div>
+</section>
+
+<section class="act" id="walkin" data-min="1" data-kn="nWalk">
+  <div class="wrap">
+    <div class="ah" data-rv><span class="min gold-t">1'</span><div><span class="eyebrow g" data-k="a1e">Match menu</span><h2 data-kh="a1h">Two teams, <span class="gold-t">face to face.</span></h2></div><p data-k="a1p">The match menu is now a 3D room. Change a kit and the player standing in front of you changes with it.</p></div>
+    <div class="media" data-gal="walk"></div>
+    <a class="hook" href="#inside"><span data-k="a1k">The shirts are real. So is everything else they wear.</span><svg class="ic"><use href="#arr"/></svg></a>
+  </div>
+</section>
+
+<section class="act" id="inside" data-min="12" data-kn="nGear">
+  <div class="wrap">
+    <div class="ah" data-rv><span class="min gold-t">12'</span><div><span class="eyebrow g" data-k="kEye">On the pitch</span><h2 data-kh="kH">Look down. <span class="gold-t">It goes to the laces.</span></h2></div><p data-k="kP">Balls that follow the competition, boots and gloves matched to the players who wear them, and a kit for almost every team.</p></div>
     <div class="pks" id="pks"></div>
-  </div>
-</section>
-
-<div class="wrap"><div class="cnt" id="cnt"></div></div>
-
-<section class="sec" id="overhaul">
-  <div class="wrap">
-    <div class="sh" data-rv>
-      <div>
-        <span class="eyebrow g" data-k="oEye">The Overhaul list</span>
-        <h2 data-kh="oH" style="max-width:16ch">Six chapters. <span class="gold-t">One patch.</span></h2>
-      </div>
-      <p data-k="oP">Everything in Overhaul Edition 1.0, chapter by chapter. Each item shows where it stands: done, in testing or still in progress.</p>
+    <div class="sp solo">
+      <div data-rv><h2 data-kh="a2h">Masks, snoods, even a pumpkin.</h2><p data-k="a2p">Seven masks and glasses, plus things players really wear. More than 2,300 players already have theirs. You can hand out the rest in Edit Mode, pumpkin included.</p><div class="tags" id="wear"></div></div>
     </div>
-    <nav class="idx" id="idx" aria-label="Chapters"></nav>
-    <div class="legend" id="legend"></div>
-    <div id="chaps"></div>
+    <a class="hook" href="#faces"><span data-k="a2k">Now take the mask off. The faces are the best part.</span><svg class="ic"><use href="#arr"/></svg></a>
   </div>
 </section>
 
-<section class="sec" id="install" style="padding-top:0">
+<section class="act" id="faces" data-min="23" data-kn="nFace">
+  <div class="wrap">
+    <div class="ah" data-rv><span class="min gold-t">23'</span><div><span class="eyebrow g" data-k="a3e">Faces</span><h2 data-kh="a3h">Do you <span class="gold-t">recognise them?</span></h2></div><p data-k="a3p">Every picture below was taken inside the game. Name the player first, then tap to check.</p></div>
+    <div class="who media" id="who"></div>
+    <p class="tally" id="tally" aria-live="polite"></p>
+    <a class="hook" href="#goal"><span data-k="a3k">Now picture one of them scoring.</span><svg class="ic"><use href="#arr"/></svg></a>
+  </div>
+</section>
+
+<section class="act" id="goal" data-min="44" data-kn="nGoal">
+  <div class="wrap">
+    <div class="ah" data-rv><span class="min gold-t">44'</span><div><span class="eyebrow g" data-k="a4e">Goal</span><h2 data-kh="a4h">It looks like <span class="gold-t">the broadcast.</span></h2></div><p data-k="a4p">Score bars, goal graphics and replays change with the competition, the way they do on TV.</p></div>
+    <div class="fx media" id="fx"></div>
+    <a class="hook" href="#club"><span data-k="a4k">Half-time. Enough about other people's clubs.</span><svg class="ic"><use href="#arr"/></svg></a>
+  </div>
+</section>
+
+<section class="act club" id="club" data-min="45" data-kn="nClub" data-lab="HT">
+  <div class="wrap">
+    <div class="top" data-rv><span class="eyebrow g" data-k="hE">Half-time</span><h2 data-kh="hH">Is <span class="gold-t">your club</span> in it?</h2><p data-k="hP">Type a name and open the squad. This is the database in the patch, not a sample.</p></div>
+    <div class="find">
+      <input id="q" type="search" autocomplete="off" spellcheck="false" aria-controls="hits">
+      <div class="try" id="try"></div>
+      <div class="hits" id="hits" aria-live="polite"></div>
+    </div>
+    <div class="cnt" id="cnt"></div>
+    <a class="hook" href="#season"><span data-k="hK">Found it? Here is the season it plays in.</span><svg class="ic"><use href="#arr"/></svg></a>
+  </div>
+</section>
+
+<section class="act" id="season" data-min="52" data-kn="nComp">
+  <div class="wrap">
+    <div class="ah" data-rv><span class="min gold-t">52'</span><div><span class="eyebrow g" data-k="a5e">The season</span><h2 data-kh="a5h">Today's formats. <span class="gold-t">Not 2017's.</span></h2></div><p data-k="a5p">The groups of four are gone from the Champions League, and the World Cup has grown. The calendar follows both.</p></div>
+    <figure data-pic="uel" class="shot media" data-rv><figcaption data-k="a5c">Europa League draw: four pots, 36 clubs, one table</figcaption></figure>
+    <div class="fx" id="fm"></div>
+    <h3 class="lgh" data-k="a5l">Leagues that were never in the original game</h3>
+    <div class="tags" id="lg"></div>
+    <a class="hook" href="#career"><span data-k="a5k">One match is never enough. So take the job.</span><svg class="ic"><use href="#arr"/></svg></a>
+  </div>
+</section>
+
+<section class="act" id="career" data-min="67" data-kn="nCar">
+  <div class="wrap">
+    <div class="ah" data-rv><span class="min gold-t">67'</span><div><span class="eyebrow g" data-k="a6e">Career</span><h2 data-kh="a6h">A club office <span class="gold-t">in your colours.</span></h2></div><p data-k="a6p">Master League and Become a Legend were redesigned around the club you pick. Squads hold up to 40 players, and season two sends clubs to Europe and Asia by where they really finished.</p></div>
+    <div class="media" data-gal="career"></div>
+    <a class="hook" href="#engine"><span data-k="a6k">Forty players a club? The original engine said no.</span><svg class="ic"><use href="#arr"/></svg></a>
+  </div>
+</section>
+
+<section class="act" id="engine" data-min="81" data-kn="nEng">
+  <div class="wrap">
+    <div class="ah" data-rv><span class="min gold-t">81'</span><div><span class="eyebrow g" data-k="a7e">The engine</span><h2 data-kh="a7h">So we went <span class="gold-t">inside the engine.</span></h2></div><p data-k="a7p">A bigger database does not fit in the original game. The limits had to be moved first, inside the exe itself.</p></div>
+    <div class="media" id="cmp"></div>
+    <a class="hook" href="#next"><span data-k="a7k">The board shows added time. There is more coming.</span><svg class="ic"><use href="#arr"/></svg></a>
+  </div>
+</section>
+
+<section class="act" id="next" data-min="90" data-kn="nNext">
+  <div class="wrap">
+    <div class="ah" data-rv><span class="min gold-t">90+</span><div><span class="eyebrow g" data-k="a8e">Added time</span><h2 data-kh="a8h">It is <span class="gold-t">still growing.</span></h2></div><p data-k="a8p">This is what we are building now. There is no date yet: it ships when it is ready, and it reaches members through the launcher.</p></div>
+    <div class="lab media" id="lab"></div>
+    <a class="hook" href="#offer"><span data-k="a8k">That is full time. The next match is yours.</span><svg class="ic"><use href="#arr"/></svg></a>
+  </div>
+</section>
+
+<section class="of" id="offer">
+  <div class="glow"></div>
+  <div class="wrap"><div class="ofb" data-rv><div>
+    <div>
+      <span class="eyebrow g" data-k="oE">Full time</span>
+      <h2 data-kh="oH">You have seen it. <span class="gold-t">Now play it.</span></h2>
+      <p class="lead" data-k="oP">One membership opens the whole patch, Dzerofour Launcher and every update for 12 months.</p>
+      <div class="pr"><b class="gold-t" data-k="nPrice">US$25</b><s data-promo data-k="nWas">US$30</s><span data-k="per">/ 12 months</span></div>
+      <p class="pr2"><b data-promo data-k="prE">Year-end price until 31 Dec 2026.</b> <span data-k="mon">About US$2.08 a month.</span></p>
+      <div class="acts"><a class="cta gold" href="member.html" data-k="cta">Become a member</a><a class="ask" data-wa="oAsk" href="#" data-k="oAskT">Still unsure? Ask the admin</a></div>
+    </div>
+    <ol class="stp" id="stp"></ol>
+  </div></div></div>
+</section>
+
+<section class="sec" id="install">
   <div class="wrap">
     <div class="sh" data-rv>
       <div>
         <span class="eyebrow" data-k="rEye">Before you install</span>
-        <h2 data-kh="rH">What your PC <span class="met">needs.</span></h2>
+        <h2 data-kh="rH">Will it run <span class="met">on your PC?</span></h2>
       </div>
-      <p data-k="rP">If the stock game already runs well on your PC, the Overhaul usually does too. Most of the patch is data: players, teams, competitions and menus.</p>
+      <p data-k="rP">If the original game already runs well on your PC, the Overhaul usually does too. Most of the patch is data: players, teams, competitions and menus.</p>
     </div>
     <div class="req" id="req"></div>
     <h3 class="dlh" data-k="dH">Download size</h3>
@@ -316,15 +509,26 @@
     <p class="rnote"><svg class="ic"><use href="#arr"/></svg><span data-kh="rN">Always start the game from <b>Dzerofour Launcher</b>. The patch files can't be read when the game is opened directly.</span></p>
   </div>
 </section>
+
+<section class="sec" id="overhaul" style="padding-top:0">
+  <div class="wrap">
+    <div class="sh" data-rv>
+      <div>
+        <span class="eyebrow g" data-k="lE">Every detail</span>
+        <h2 data-kh="lH">The full list, <span class="gold-t">chapter by chapter.</span></h2>
+      </div>
+      <p data-k="lP">For the ones who read the small print. Each item shows where it stands: done, in testing or still in progress.</p>
+    </div>
+    <div id="chaps" style="margin-top:40px"></div>
+  </div>
+</section>
 </main>
+
+<div class="clk" id="clk"><span class="m" id="clkM">0'</span><span class="n"><span id="clkN"></span><i></i></span><a class="cta gold" href="#offer" data-k="join">Join</a></div>
 
 <footer class="foot" id="community">
   <div class="glow"></div>
   <div class="wrap">
-    <div class="fcta"><div>
-      <div><h3 data-k="fH">Ready for the Overhaul Edition?</h3><p data-k="fP">One membership: the patch, the launcher and every update while you're active.</p></div>
-      <a class="cta gold" href="member.html" data-k="cta">Become a member</a>
-    </div></div>
     <div class="fgrid">
       <div class="fbrand">
         <a class="logo" href="./" aria-label="Dzerofour Project"><span class="badge"><svg class="mark"><use href="#d04"/></svg></span><span class="word">Dzerofour</span></a>
@@ -357,41 +561,84 @@
 <script>
 {
 const {T,esc}=DZ;
+/* Year-End Special: US$25 / Rp 250.000 until 31 Dec 2026 (WIB), then US$30 / Rp 300.000. Same rule as member.html */
+const PROMO=Date.now()<Date.parse("2027-01-01T00:00:00+07:00");
+if(!PROMO)document.querySelectorAll("[data-promo]").forEach(e=>e.remove());
+/* The page reads like one match night: each act ends with a line that opens the next one. Acts: section.act with data-min (minute). */
 DZ.text({
-en:{pH1:'Every side of the game, <span class="gold-t">overhauled.</span>',pP:"The 2026/27 season with a bigger database, new competitions, engine limits pushed past the stock game and brand-new menus. All of it installed from one launcher.",
-  pGet:"Get the Overhaul",pSee:"See the full list",pOut:"Out now",pBeta:"Public release, 15 December 2026. Updates keep arriving through the launcher while your membership is active.",
-  c1:"25,219",c1l:"Players",c2l:"Competitions",c3l:"Club Champions League",c4l:"Team World Cup",
-  kEye:"What's inside",kH:'Everything on the pitch, <span class="gold-t">brand new.</span>',
-  oEye:"The Overhaul list",oH:'Six chapters. <span class="gold-t">One patch.</span>',oP:"Everything in Overhaul Edition 1.0, chapter by chapter. Each item shows where it stands: done, in testing or still in progress.",
-  rEye:"Before you install",rH:'What your PC <span class="met">needs.</span>',rP:"If the stock game already runs well on your PC, the Overhaul usually does too. Most of the patch is data: players, teams, competitions and menus.",
+en:{pH1:'You know this game. <span class="gold-t">Not like this.</span>',pP:"PES 2017, rebuilt for the 2026/27 season. Follow one match night, from the main menu to full time, and see how far it goes.",
+  pGo:"Start the match",pGet:"See the membership",pOut:"Out now",pBeta:"Updates keep arriving through the launcher while your membership is active.",
+  c1:"27,138",c1l:"Players",c2l:"Competitions",c3l:"Club Champions League",c4l:"Team World Cup",join:"Join",
+  nMenu:"Main menu",nWalk:"Walk-in",nGear:"On the pitch",nFace:"Faces",nGoal:"Goal",nClub:"Your club",nComp:"The season",nCar:"The career",nEng:"The engine",nNext:"Added time",
+  a0e:"Main menu",a0h:"The first screen already gives it away.",a0p:"Nothing here is edited from the original files. The main menu and the screens behind it were designed again from scratch.",a0c:"Main menu, straight from the game",a0k:"Pick a match. Then look who walks in.",
+  a1e:"Match menu",a1h:'Two teams, <span class="gold-t">face to face.</span>',a1p:"The match menu is now a 3D room. Change a kit and the player standing in front of you changes with it.",a1k:"The shirts are real. So is everything else they wear.",
+  kEye:"On the pitch",kH:'Look down. <span class="gold-t">It goes to the laces.</span>',kP:"Balls that follow the competition, boots and gloves matched to the players who wear them, and a kit for almost every team.",
+  a2h:"Masks, snoods, even a pumpkin.",a2p:"Seven masks and glasses, plus things players really wear. More than 2,300 players already have theirs. You can hand out the rest in Edit Mode, pumpkin included.",a2k:"Now take the mask off. The faces are the best part.",
+  a3e:"Faces",a3h:'Do you <span class="gold-t">recognise them?</span>',a3p:"Every picture below was taken inside the game. Name the player first, then tap to check.",a3k:"Now picture one of them scoring.",
+  a4e:"Goal",a4h:'It looks like <span class="gold-t">the broadcast.</span>',a4p:"Score bars, goal graphics and replays change with the competition, the way they do on TV.",a4k:"Half-time. Enough about other people's clubs.",
+  hE:"Half-time",hH:'Is <span class="gold-t">your club</span> in it?',hP:"Type a name and open the squad. This is the database in the patch, not a sample.",hK:"Found it? Here is the season it plays in.",
+  a5e:"The season",a5h:'Today\'s formats. <span class="gold-t">Not 2017\'s.</span>',a5p:"The groups of four are gone from the Champions League, and the World Cup has grown. The calendar follows both.",a5c:"Europa League draw: four pots, 36 clubs, one table",a5l:"Leagues that were never in the original game",a5k:"One match is never enough. So take the job.",
+  a6e:"Career",a6h:'A club office <span class="gold-t">in your colours.</span>',a6p:"Master League and Become a Legend were redesigned around the club you pick. Squads hold up to 40 players, and season two sends clubs to Europe and Asia by where they really finished.",a6k:"Forty players a club? The original engine said no.",
+  a7e:"The engine",a7h:'So we went <span class="gold-t">inside the engine.</span>',a7p:"A bigger database does not fit in the original game. The limits had to be moved first, inside the exe itself.",a7k:"The board shows added time. There is more coming.",
+  a8e:"Added time",a8h:'It is <span class="gold-t">still growing.</span>',a8p:"This is what we are building now. There is no date yet: it ships when it is ready, and it reaches members through the launcher.",a8k:"That is full time. The next match is yours.",
+  oE:"Full time",oH:'You have seen it. <span class="gold-t">Now play it.</span>',oP:"One membership opens the whole patch, Dzerofour Launcher and every update for 12 months.",
+  nPrice:PROMO?"US$25":"US$30",nWas:"US$30",per:"/ 12 months",prE:"Year-end price until 31 Dec 2026.",mon:PROMO?"About US$2.08 a month.":"US$2.50 a month.",oAskT:"Still unsure? Ask the admin",oAsk:"Hi Prisko, I have a question about Exclusive Member.",
+  lE:"Every detail",lH:'The full list, <span class="gold-t">chapter by chapter.</span>',lP:"For the ones who read the small print. Each item shows where it stands: done, in testing or still in progress.",
+  rEye:"Before you install",rH:'Will it run <span class="met">on your PC?</span>',rP:"If the original game already runs well on your PC, the Overhaul usually does too. Most of the patch is data: players, teams, competitions and menus.",
   rN:"Always start the game from <b>Dzerofour Launcher</b>. The patch files can't be read when the game is opened directly.",dH:"Download size"},
-id:{pH1:'Setiap sisi game, <span class="gold-t">dirombak total.</span>',pP:"Musim 2026/27 dengan database lebih besar, kompetisi baru, batas mesin yang melewati game bawaan, dan menu yang serba baru. Semuanya dipasang dari satu launcher.",
-  pGet:"Dapatkan Overhaul",pSee:"Lihat daftar lengkap",pOut:"Sudah rilis",pBeta:"Rilis publik 15 Desember 2026. Update terus datang lewat launcher selama keanggotaanmu aktif.",
-  c1:"25.219",c1l:"Pemain",c2l:"Kompetisi",c3l:"Klub Liga Champions",c4l:"Tim Piala Dunia",
-  kEye:"Yang kamu dapat",kH:'Semua di lapangan, <span class="gold-t">serba baru.</span>',
-  oEye:"Daftar Overhaul",oH:'Enam bab. <span class="gold-t">Satu patch.</span>',oP:"Semua isi Overhaul Edition 1.0, bab demi bab. Setiap item menunjukkan statusnya: selesai, diuji, atau masih dikerjakan.",
-  rEye:"Sebelum memasang",rH:'Yang dibutuhkan <span class="met">PC-mu.</span>',rP:"Kalau game bawaan sudah lancar di PC-mu, Overhaul umumnya ikut lancar. Sebagian besar isi patch adalah data: pemain, tim, kompetisi, dan menu.",
+id:{pH1:'Kamu kenal game ini. <span class="gold-t">Tapi belum yang ini.</span>',pP:"PES 2017 yang dibangun ulang untuk musim 2026/27. Ikuti satu malam pertandingan, dari main menu sampai peluit akhir, dan lihat sejauh apa bedanya.",
+  pGo:"Mulai pertandingan",pGet:"Lihat keanggotaan",pOut:"Sudah rilis",pBeta:"Update terus datang lewat launcher selama keanggotaanmu aktif.",
+  c1:"27.138",c1l:"Pemain",c2l:"Kompetisi",c3l:"Klub Liga Champions",c4l:"Tim Piala Dunia",join:"Gabung",
+  nMenu:"Main menu",nWalk:"Masuk lapangan",nGear:"Di lapangan",nFace:"Wajah",nGoal:"Gol",nClub:"Klubmu",nComp:"Musimnya",nCar:"Kariernya",nEng:"Mesinnya",nNext:"Injury time",
+  a0e:"Main menu",a0h:"Dari layar pertama saja sudah ketahuan.",a0p:"Ini bukan editan dari file aslinya. Main menu dan layar-layar di baliknya dirancang ulang dari nol.",a0c:"Main menu, langsung dari game",a0k:"Pilih laga. Lalu lihat siapa yang masuk.",
+  a1e:"Match menu",a1h:'Dua tim, <span class="gold-t">berhadapan.</span>',a1p:"Match menu sekarang berupa ruangan 3D. Ganti kitnya, dan pemain yang berdiri di depanmu ikut berganti baju.",a1k:"Bajunya asli. Yang lain di badan mereka juga.",
+  kEye:"Di lapangan",kH:'Coba lihat ke bawah. <span class="gold-t">Sampai ke tali sepatu.</span>',kP:"Bola berganti mengikuti kompetisi, sepatu dan sarung tangan sesuai pemain yang memakainya, dan hampir semua tim punya kitnya sendiri.",
+  a2h:"Masker, buff, sampai kepala labu.",a2p:"Ada tujuh topeng dan kacamata, ditambah aksesoris yang memang dipakai pemain. Lebih dari 2.300 pemain sudah memakainya. Sisanya kamu yang bagikan di Edit Mode, termasuk labunya.",a2k:"Sekarang buka topengnya. Bagian terbaiknya justru wajahnya.",
+  a3e:"Wajah",a3h:'Kamu <span class="gold-t">kenal mereka?</span>',a3p:"Semua gambar di bawah diambil dari dalam game. Tebak dulu namanya, baru ketuk untuk melihat jawabannya.",a3k:"Sekarang bayangkan salah satu dari mereka mencetak gol.",
+  a4e:"Gol",a4h:'Rasanya seperti <span class="gold-t">nonton siaran TV.</span>',a4p:"Scoreboard, grafis gol, dan replay berganti mengikuti kompetisinya, seperti di TV.",a4k:"Turun minum. Cukup soal klub orang lain.",
+  hE:"Turun minum",hH:'<span class="gold-t">Klubmu</span> ada?',hP:"Ketik namanya, lalu buka skuadnya. Ini database yang ada di patch, bukan contoh.",hK:"Ketemu? Ini musim yang akan dijalaninya.",
+  a5e:"Musimnya",a5h:'Format hari ini. <span class="gold-t">Bukan format 2017.</span>',a5p:"Grup isi empat di Liga Champions sudah tidak ada, dan Piala Dunia makin besar. Kalendernya ikut menyesuaikan.",a5c:"Undian Liga Europa: empat pot, 36 klub, satu tabel",a5l:"Liga yang tidak pernah ada di game aslinya",a5k:"Satu laga tidak pernah cukup. Jadi, ambil jabatannya.",
+  a6e:"Karier",a6h:'Kantor klub <span class="gold-t">dengan warnamu.</span>',a6p:"Master League dan Become a Legend dirancang ulang mengikuti klub yang kamu pilih. Skuad muat sampai 40 pemain, dan di musim kedua klub lolos ke Eropa dan Asia sesuai peringkat akhirnya.",a6k:"40 pemain per klub? Mesin aslinya menolak.",
+  a7e:"Mesinnya",a7h:'Jadi kami masuk <span class="gold-t">ke dalam mesinnya.</span>',a7p:"Database sebesar ini tidak muat di game aslinya. Batasnya harus digeser dulu, langsung di dalam exe.",a7k:"Papan injury time diangkat. Masih ada lagi.",
+  a8e:"Injury time",a8h:'Ini <span class="gold-t">masih terus bertambah.</span>',a8p:"Ini yang sedang kami kerjakan. Belum ada tanggalnya: dirilis kalau sudah siap, dan sampai ke member lewat launcher.",a8k:"Peluit akhir. Laga berikutnya giliranmu.",
+  oE:"Peluit akhir",oH:'Kamu sudah melihatnya. <span class="gold-t">Sekarang mainkan.</span>',oP:"Satu keanggotaan membuka seluruh patch, Dzerofour Launcher, dan semua update selama 12 bulan.",
+  nPrice:PROMO?"Rp 250.000":"Rp 300.000",nWas:"Rp 300.000",per:"/ 12 bulan",prE:"Harga akhir tahun sampai 31 Des 2026.",mon:PROMO?"Sekitar Rp 21.000 per bulan.":"Rp 25.000 per bulan.",oAskT:"Masih ragu? Tanya admin",oAsk:"Halo Prisko, saya mau tanya soal Exclusive Member.",
+  lE:"Semua rinciannya",lH:'Daftar lengkap, <span class="gold-t">bab demi bab.</span>',lP:"Untuk yang suka membaca sampai habis. Setiap item menunjukkan statusnya: selesai, diuji, atau masih dikerjakan.",
+  rEye:"Sebelum memasang",rH:'PC-mu <span class="met">kuat?</span>',rP:"Kalau game aslinya sudah lancar di PC-mu, Overhaul umumnya ikut lancar. Sebagian besar isi patch adalah data: pemain, tim, kompetisi, dan menu.",
   rN:"Selalu jalankan game lewat <b>Dzerofour Launcher</b>. File patch tidak bisa dibaca bila game dibuka langsung.",dH:"Ukuran unduhan"}});
 
+/* content: edit here. Pictures in assets/img/patch are real screenshots from the game */
+const GAL={
+walk:[["match",{en:"Exhibition",id:"Exhibition"},{en:"Real Madrid against Arsenal",id:"Real Madrid lawan Arsenal"}],["kit",{en:"Change the kit",id:"Ganti kit"},{en:"Bellingham in Real Madrid's second kit. The room changes colour too",id:"Bellingham dengan kit kedua Real Madrid. Warna ruangannya ikut berganti"}],["acl2",{en:"AFC Champions League Two",id:"AFC Champions League Two"},{en:"Persib Bandung against Al-Nassr. The big continental cups have their own theme",id:"Persib Bandung lawan Al-Nassr. Kompetisi benua punya tema sendiri"}],["plan",{en:"Game Plan",id:"Game Plan"},{en:"Player photos and ratings on the board",id:"Foto pemain dan rating langsung di papan formasi"}]],
+career:[["ml",{en:"Master League",id:"Master League"},{en:"Day one at Arsenal",id:"Hari pertama di Arsenal"}],["team",{en:"Pick your club",id:"Pilih klub"},{en:"The full squad is listed before you sign",id:"Skuad lengkapnya terlihat sebelum kamu memilih"}],["bal",{en:"Become a Legend",id:"Become a Legend"},{en:"One player, one career, from the main menu",id:"Satu pemain, satu karier, dari main menu"}]]};
+const WEAR=[{en:"Protective mask",id:"Masker pelindung"},{en:"Sport shades",id:"Kacamata olahraga"},{en:"Snood",id:"Buff"},{en:"Necklace",id:"Kalung"},{en:"Bracelet",id:"Gelang"},{en:"Wrist tape",id:"Tape"},{en:"Knee pads",id:"Pelindung lutut"},{en:"Pumpkin head",id:"Kepala labu"}];
+/* picture, name, team in the patch */
+const WHO=[["f1","Cristiano Ronaldo","Al-Nassr FC"],["f2","Jude Bellingham","Real Madrid"],["f3","Bukayo Saka","Arsenal FC"],["f4","Marc Cucurella","Real Madrid"],["f5","Riccardo Calafiori","Arsenal FC"],["f6","Sadio Mané","Al-Nassr FC"]];
+const GOAL=[["28",{en:"Scoreboards",id:"Scoreboard"},{en:"One per competition, plus a general one for every other match.",id:"Satu untuk tiap kompetisi, ditambah scoreboard umum untuk laga lainnya."}],["233",{en:"Goal celebrations",id:"Selebrasi gol"},{en:"From eFootball, with teammates running in to join.",id:"Dari eFootball, lengkap dengan rekan setim yang ikut merayakan."}],["47",{en:"Derbies the commentators know",id:"Derby yang dikenali komentator"},{en:"With their own lines, plus lines for home stadiums. Optional sound add-on.",id:"Dengan kalimat khusus, ditambah kalimat untuk stadion kandang. Add-on suara, opsional."}]];
+const FORM=[["36",{en:"Clubs in the Champions League",id:"Klub di Liga Champions"},{en:"One table, eight different opponents each.",id:"Satu tabel, delapan lawan berbeda untuk tiap klub."}],["48",{en:"Teams at the World Cup",id:"Tim di Piala Dunia"},{en:"The expanded format, playable now.",id:"Format yang diperluas, sudah bisa dimainkan."}],["92",{en:"Competitions",id:"Kompetisi"},{en:"31 of them were never in the original game.",id:"31 di antaranya tidak ada di game aslinya."}]];
+const LAB=[[{en:"Stadium pack",id:"Paket stadion"},{en:"Real grounds with 3D crowds and flags in the home stands, built one by one.",id:"Stadion asli dengan penonton 3D dan bendera di tribun kandang, dibangun satu per satu."}],[{en:"Friendly Match Lobby",id:"Friendly Match Lobby"},{en:"Play friends online over Radmin VPN, hosted from the launcher.",id:"Main bareng teman lewat Radmin VPN, dengan launcher sebagai host."}]];
+const STP=[[{en:"Fill in the form",id:"Isi formulir"},{en:"Sign up on the membership page.",id:"Daftar lewat halaman keanggotaan."}],[{en:"Get your account",id:"Terima akun"},{en:"The admin sends it once your order is approved.",id:"Admin mengirimnya setelah order disetujui."}],[{en:"Press Install",id:"Tekan Pasang"},{en:"The launcher downloads the patch into your game folder.",id:"Launcher mengunduh patch langsung ke folder game."}],[{en:"Kick off",id:"Kick-off"},{en:"Your club is waiting.",id:"Klubmu sudah menunggu."}]];
+const TRY=["Persib Bandung","Arsenal FC","Galatasaray","Inter Miami","Persija Jakarta","Flamengo"];
+const KN={"nMenu": {"en": "Main menu", "id": "Main menu"}, "nWalk": {"en": "Walk-in", "id": "Masuk lapangan"}, "nGear": {"en": "On the pitch", "id": "Di lapangan"}, "nFace": {"en": "Faces", "id": "Wajah"}, "nGoal": {"en": "Goal", "id": "Gol"}, "nClub": {"en": "Your club", "id": "Klubmu"}, "nComp": {"en": "The season", "id": "Musimnya"}, "nCar": {"en": "The career", "id": "Kariernya"}, "nEng": {"en": "The engine", "id": "Mesinnya"}, "nNext": {"en": "Added time", "id": "Injury time"}};
 /* content: edit here. s = done | test | prog. k = big number (optional), by = credit, tags = chip list */
 const ST={done:{en:"Done",id:"Selesai"},test:{en:"Testing",id:"Diuji"},prog:{en:"In progress",id:"Dikerjakan"}};
-const COUNT=[[25219,{en:"Players",id:"Pemain"}],[774,{en:"Teams",id:"Tim"}],[92,{en:"Competitions",id:"Kompetisi"}],[19336,{en:"Minifaces",id:"Miniface"}],[40000,{en:"Player capacity",id:"Kapasitas pemain"}]];
+const COUNT=[[27138,{en:"Players",id:"Pemain"}],[774,{en:"Teams",id:"Tim"}],[92,{en:"Competitions",id:"Kompetisi"}],[22726,{en:"Minifaces",id:"Miniface"}],[40000,{en:"Player capacity",id:"Kapasitas pemain"}]];
 /* packs under the card: icon, number, name, text, w = wide tile. Keep the numbers equal to the items in CH */
 const PACK=[
   ["i-ball","340+",{en:"Balls",id:"Bola"},{en:"The match ball changes with the competition.",id:"Bola laga berganti mengikuti kompetisinya."}],
   ["i-glove","146",{en:"Goalkeeper gloves",id:"Sarung tangan kiper"},{en:"adidas, Nike, PUMA, Reusch, Uhlsport and more.",id:"adidas, Nike, PUMA, Reusch, Uhlsport, dan lainnya."}],
   ["i-boot","354",{en:"Boots",id:"Sepatu"},{en:"Thousands of players wear their real boots.",id:"Ribuan pemain memakai sepatu aslinya."}],
   ["i-sb","28",{en:"Animated scoreboards",id:"Scoreboard beranimasi"},{en:"Each one styled after its competition's TV broadcast.",id:"Masing-masing bergaya siaran TV kompetisinya."}],
-  ["i-kit",{en:"3,000+",id:"3.000+"},{en:"Kits for 691 teams",id:"Kit untuk 691 tim"},{en:"2026/27 clubs and national teams, plus classic and custom-made kits. One-click add-on.",id:"Klub dan timnas 2026/27, plus kit klasik dan buatan khusus. Add-on sekali klik."},1],
-  ["i-face",{en:"5,391",id:"5.391"},{en:"Real faces",id:"Real face"},{en:"From today's stars to the legends, in two one-click add-ons.",id:"Dari bintang masa kini sampai para legenda, dalam dua add-on sekali klik."},1]];
+  ["i-kit",{en:"3,200+",id:"3.200+"},{en:"Kits for 773 teams",id:"Kit untuk 773 tim"},{en:"2026/27 clubs and national teams, plus classic and custom-made kits. One-click add-on.",id:"Klub dan timnas 2026/27, plus kit klasik dan buatan khusus. Add-on sekali klik."},1],
+  ["i-face",{en:"5,962",id:"5.962"},{en:"Real faces",id:"Real face"},{en:"From today's stars to the legends, in one one-click add-on.",id:"Dari bintang masa kini sampai para legenda, dalam satu add-on sekali klik."},1]];
 const CH=[
 {id:"database",ic:"i-db",n:"Database 2026/27",d:{en:"Every player, team and coach for the new season.",id:"Semua pemain, tim, dan pelatih untuk musim baru."},items:[
-  {s:"done",k:{en:"25,219",id:"25.219"},t:{en:"Players",id:"Pemain"},d:{en:"A full database without a single dummy player.",id:"Database penuh tanpa satu pun pemain dummy."}},
+  {s:"done",k:{en:"27,138",id:"27.138"},t:{en:"Players",id:"Pemain"},d:{en:"A full database without a single dummy player.",id:"Database penuh tanpa satu pun pemain dummy."}},
   {s:"done",k:"774",t:{en:"Clubs & national teams",id:"Klub & timnas"},d:{en:"Every team carries its own logo and badge.",id:"Setiap tim punya logo dan badge sendiri."}},
-  {s:"done",k:{en:"19,336",id:"19.336"},t:{en:"Minifaces",id:"Miniface"},d:{en:"Player photos across menus and squad screens.",id:"Foto pemain di menu dan layar skuad."}},
-  {s:"test",k:{en:"5,789",id:"5.789"},t:{en:"Real faces",id:"Real face"},d:{en:"Players who get a real face with the facepack add-ons: Konami's own faces, Facepack 2026/27 and the new Facepack Update 01. Every face that FC 27 and eFootball could give us has been converted.",id:"Pemain yang punya real face bersama add-on facepack: face bawaan Konami, Facepack 2026/27, dan Facepack Update 01 yang baru. Semua face yang bisa diambil dari FC 27 dan eFootball sudah dikonversi."}},
+  {s:"done",k:{en:"22,726",id:"22.726"},t:{en:"Minifaces",id:"Miniface"},d:{en:"Player photos across menus and squad screens.",id:"Foto pemain di menu dan layar skuad."}},
+  {s:"done",k:{en:"5,962",id:"5.962"},t:{en:"Real faces",id:"Real face"},d:{en:"Players who get a real face with the Facepack 2026/27 add-on, on top of Konami's own faces.",id:"Pemain yang punya real face bersama add-on Facepack 2026/27, di luar face bawaan Konami."}},
   {s:"done",k:"546",t:{en:"Coaches",id:"Pelatih"},d:{en:"Real coaches on the bench, with their own minifaces.",id:"Pelatih asli di bangku cadangan, lengkap dengan miniface."}},
-  {s:"done",k:"327",t:{en:"New players in the latest update",id:"Pemain baru di update terbaru"},d:{en:"Squads keep following the season through launcher updates.",id:"Skuad terus mengikuti musim lewat update launcher."}},
+  {s:"done",k:{en:"1,466",id:"1.466"},t:{en:"New players in the latest update",id:"Pemain baru di update terbaru"},d:{en:"Squads as of 29 December 2026, with the January transfers announced so far.",id:"Skuad per 29 Desember 2026, dengan transfer Januari yang sudah diumumkan."}},
   {s:"done",k:"5",t:{en:"In-game languages",id:"Bahasa dalam game"},d:{en:"The in-game text in English, Indonesian, Bahasa Gaul, Spanish and Portuguese.",id:"Teks dalam game berbahasa Inggris, Indonesia, Bahasa Gaul, Spanyol, dan Portugis."},tags:["English","Indonesia","Bahasa Gaul","Español","Português"]}]},
 {id:"competitions",ic:"i-cup",n:{en:"Competitions",id:"Kompetisi"},d:{en:"More leagues and tournaments, in today's formats.",id:"Lebih banyak liga dan turnamen, dengan format terkini."},items:[
   {s:"done",k:"92",t:{en:"Competitions, 31 of them new",id:"Kompetisi, 31 di antaranya baru"},d:{en:"Leagues, cups and international tournaments for 2026/27.",id:"Liga, piala, dan turnamen internasional untuk 2026/27."}},
@@ -407,7 +654,10 @@ const CH=[
   {s:"done",t:{en:"Competition rules in the exe",id:"Regulasi kompetisi di exe"},d:{en:"Part of the rules lives in the exe, so the new formats patch the database and the exe together.",id:"Sebagian regulasi tertanam di exe, jadi format baru mengubah database dan exe sekaligus."}}]},
 {id:"visuals",ic:"i-eye",n:{en:"Menus & visuals",id:"Menu & tampilan"},d:{en:"A new look from the first screen to the final whistle.",id:"Tampilan baru dari layar pertama sampai peluit akhir."},items:[
   {s:"done",t:{en:"HUD written from zero",id:"HUD dibuat dari nol"},d:{en:"Not edited from Konami's files: every line-up, scoreboard and menu screen is built from scratch for the Overhaul Edition, with menus themed for every competition.",id:"Bukan editan file Konami: setiap line-up, scoreboard, dan layar menu dibuat dari nol untuk Overhaul Edition, dengan menu bertema untuk setiap kompetisi."}},
+  {s:"done",big:1,t:{en:"New menus across the game",id:"Menu baru di seluruh game"},d:{en:"Main Menu, Match Menu, Game Plan, cups and leagues, team selection, Edit Mode, Master League and Become a Legend, all redesigned. The big continental competitions have their own themes.",id:"Main Menu, Match Menu, Game Plan, cup dan league, pemilihan tim, Edit Mode, Master League, dan Become a Legend, semuanya dirancang ulang. Kompetisi antarklub benua punya tema sendiri."},
+    tags:["Main Menu","Match Menu","Game Plan","Edit Mode","Master League","Become a Legend"]},
   {s:"done",t:{en:"Intro & title screen",id:"Intro & layar judul"},d:{en:"Licence intro, title screen, menu font and competition videos.",id:"Intro lisensi, layar judul, font menu, dan video kompetisi."}},
+  {s:"done",t:{en:"Player accessories",id:"Aksesoris pemain"},d:{en:"Masks, glasses, snoods, necklaces, bracelets, tape and knee pads. Real players already wear theirs, and you can change them in Edit Mode.",id:"Topeng, kacamata, buff, kalung, gelang, tape, dan pelindung lutut. Banyak pemain sudah memakainya, dan bisa kamu ubah di Edit Mode."}},
   {s:"done",t:{en:"Miniface scoreboard",id:"Scoreboard miniface"},d:{en:"Player minifaces on the formation screen HUD.",id:"Miniface pemain di HUD layar formasi."}},
   {s:"done",big:1,t:{en:"Premier League & LaLiga presentation",id:"Presentasi Premier League & LaLiga"},d:{en:"Broadcast-style graphics for both leagues: scoreboards, a 4-column Premier League line-up, a Premier League goal celebration with the scorer's photo, and the LaLiga replay wipe and substitution panel.",id:"Grafis gaya siaran TV untuk kedua liga: scoreboard, line-up Premier League 4 kolom, selebrasi gol Premier League dengan foto pencetak gol, serta wipe replay dan panel pergantian pemain LaLiga."},
     tags:["Scoreboard",{en:"Line-up",id:"Line-up"},{en:"Goal celebration",id:"Selebrasi gol"},{en:"Replay wipe",id:"Wipe replay"},{en:"Substitutions",id:"Pergantian pemain"}]},
@@ -418,19 +668,20 @@ const CH=[
   {s:"done",t:{en:"Dzerofour pre-match cutscenes",id:"Cutscene pre-match Dzerofour"},d:{en:"New scenes before kick-off: entrance, players' tunnel, handshake, team photos and coin toss.",id:"Adegan baru sebelum kick-off: entrance, lorong pemain, salaman, foto tim, dan coin toss."}},
   {s:"done",k:"233",big:1,t:{en:"eFootball goal celebrations",id:"Selebrasi gol eFootball"},d:{en:"233 celebrations from eFootball, with teammates joining in and new cameras. Part of the main database, no add-on needed.",id:"233 selebrasi dari eFootball, lengkap dengan rekan setim yang ikut merayakan dan kamera baru. Bagian dari database utama, tanpa add-on."}},
   {s:"done",t:{en:"Pitch-side people",id:"Orang pinggir lapangan"},d:{en:"Photographers, stewards and staff now use eFootball models.",id:"Fotografer, petugas, dan staff kini memakai model eFootball."}},
-  {s:"done",t:{en:"3D crowd for everyone",id:"Penonton 3D untuk semua"},d:{en:"Every spectator in the stands is now 3D. A more detailed HD option can be switched on from the launcher and needs a strong graphics card.",id:"Semua penonton di tribun kini 3D. Pilihan HD yang lebih detail bisa dinyalakan dari launcher dan butuh kartu grafis yang kuat."}},
-  {s:"done",k:"691",t:"Kitpack 2.1 2026/27",d:{en:"2026/27 kits for 691 clubs and national teams, more than 3,000 kits including classic and custom-made ones, with 5 kit slots for every team and back numbers and names re-fitted for PES 2017. A one-click add-on.",id:"Kit 2026/27 untuk 691 klub dan timnas, lebih dari 3.000 kit termasuk kit klasik dan buatan khusus, dengan 5 slot kit untuk semua tim serta nomor dan nama punggung yang ditata ulang untuk PES 2017. Add-on sekali klik."},by:{en:"by All Kitmaker",id:"oleh All Kitmaker"}},
+  {s:"done",t:{en:"3D crowd for everyone",id:"Penonton 3D untuk semua"},d:{en:"Every spectator in the stands is 3D by default. In the launcher you can choose No Crowd, 2D, 3D Standard or the more detailed 3D HD.",id:"Semua penonton di tribun 3D secara bawaan. Di launcher kamu bisa memilih No Crowd, 2D, 3D Standard, atau 3D HD yang lebih detail."}},
+  {s:"done",k:"773",t:"Kitpack 2.2 2026/27",d:{en:"2026/27 kits for 773 clubs and national teams, more than 3,200 kits including classic and custom-made ones, with 5 kit slots for every team and back numbers and names re-fitted for PES 2017. A one-click add-on.",id:"Kit 2026/27 untuk 773 klub dan timnas, lebih dari 3.200 kit termasuk kit klasik dan buatan khusus, dengan 5 slot kit untuk semua tim serta nomor dan nama punggung yang ditata ulang untuk PES 2017. Add-on sekali klik."},by:{en:"by All Kitmaker",id:"oleh All Kitmaker"}},
   {s:"done",t:{en:"Stadium effect packs",id:"Paket efek stadion"},d:{en:"O.G Stadium Effect, as a one-click add-on.",id:"O.G Stadium Effect, sebagai add-on sekali klik."},by:{en:"by O.G Pitch",id:"oleh O.G Pitch"}},
-  {s:"done",k:{en:"2,689",id:"2.689"},big:1,t:"Facepack 2026/27",d:{en:"Real faces for 2,689 players from Europe, the Americas, Asia and Africa, plus legends, as a one-click add-on. Tattoos for 397 players come as a separate add-on.",id:"Real face untuk 2.689 pemain dari Eropa, Amerika, Asia, dan Afrika, plus para legenda, sebagai add-on sekali klik. Tattoo untuk 397 pemain hadir sebagai add-on tersendiri."},by:{en:"by DPP Facemaker, Kaze Facemaker & Wahyu Bagus",id:"oleh DPP Facemaker, Kaze Facemaker & Wahyu Bagus"}},
-  {s:"done",k:{en:"2,702",id:"2.702"},t:"Facepack Update 01",d:{en:"2,702 more real faces for players who had none, converted from FC 27 and eFootball, as a separate one-click add-on (about 10.4 GB, downloads in parts).",id:"2.702 real face tambahan untuk pemain yang belum punya face, dikonversi dari FC 27 dan eFootball, sebagai add-on sekali klik tersendiri (sekitar 10,4 GB, diunduh per bagian)."},by:{en:"by Prisko Jr Mod",id:"oleh Prisko Jr Mod"}},
+  {s:"done",k:{en:"5,962",id:"5.962"},big:1,t:"Facepack 2026/27",d:{en:"One pack replaces every older facepack: 2,848 faces from FC 27, 2,657 from eFootball and 457 for classic teams, the Dzerofour League and new players. A one-click add-on (about 29.6 GB, downloads in parts).",id:"Satu paket menggantikan semua facepack lama: 2.848 face dari FC 27, 2.657 dari eFootball, dan 457 untuk tim klasik, Dzerofour League, dan pemain baru. Add-on sekali klik (sekitar 29,6 GB, diunduh per bagian)."},by:{en:"by Prisko Jr Mod",id:"oleh Prisko Jr Mod"}},
+  {s:"done",k:"382",t:"Tattoo 2.0",d:{en:"Arm, hand and leg tattoos for 382 players, in each player's real skin colour. A one-click add-on that needs Facepack 2026/27.",id:"Tattoo lengan, tangan, dan kaki untuk 382 pemain, dengan warna kulit asli pemainnya. Add-on sekali klik yang membutuhkan Facepack 2026/27."},by:{en:"by All Tattoo Maker",id:"oleh All Tattoo Maker"}},
   {s:"done",k:"47",big:1,t:{en:"A commentary masterpiece",id:"Commentary masterpiece"},d:{en:"Something PES 2017 never had: eFootball commentary that knows the occasion, with lines for every home stadium and 47 derbies. It comes with a stadium announcer in 7 languages, chants and crowd sound, walk-out music and match sound effects, all in one one-click add-on.",id:"Sesuatu yang belum pernah ada di PES 2017: komentar eFootball yang paham suasana laga, dengan kalimat khusus untuk setiap stadion kandang dan 47 laga derby. Lengkap dengan pengumuman stadion dalam 7 bahasa, chant dan suara penonton, musik walk-out, serta efek suara laga, dalam satu add-on sekali klik."},
     tags:[{en:"Home stadiums",id:"Stadion kandang"},{en:"47 derbies",id:"47 derby"},{en:"Stadium announcer · 7 languages",id:"Pengumuman stadion · 7 bahasa"},"Chants","Walk-out music"]}]},
-{id:"launcher",ic:"i-rkt",n:"Dzerofour Launcher",d:{en:"Version 1.2.3. One place to install, update and play.",id:"Versi 1.2.3. Satu tempat untuk pasang, update, dan main."},items:[
-  {s:"done",k:{en:"1 button",id:"1 tombol"},t:{en:"Install the database",id:"Pasang database"},d:{en:"About 4.4 GB, straight into the game folder. Downloads resume if the connection drops.",id:"Sekitar 4,4 GB, langsung ke folder game. Unduhan bisa dilanjutkan bila koneksi terputus."}},
+{id:"launcher",ic:"i-rkt",n:"Dzerofour Launcher",d:{en:"Version 1.2.4. One place to install, update and play.",id:"Versi 1.2.4. Satu tempat untuk pasang, update, dan main."},items:[
+  {s:"done",k:{en:"1 button",id:"1 tombol"},t:{en:"Install the database",id:"Pasang database"},d:{en:"About 4.9 GB, straight into the game folder. Downloads resume if the connection drops.",id:"Sekitar 4,9 GB, langsung ke folder game. Unduhan bisa dilanjutkan bila koneksi terputus."}},
   {s:"done",t:{en:"Update notifications",id:"Pemberitahuan update"},d:{en:"The launcher checks for new versions of itself, the database and add-ons, and you install them with one click. Only the files that changed are downloaded, and big add-ons download in parts.",id:"Launcher memeriksa versi baru launcher, database, dan add-on, lalu kamu memasangnya dengan satu klik. Hanya file yang berubah yang diunduh, dan add-on besar diunduh per bagian."}},
   {s:"done",t:{en:"New look",id:"Tampilan baru"},d:{en:"Sign in and play from one window, resize it freely, and pick the UI size you like. Downloads use several connections at once.",id:"Masuk dan main dari satu jendela, ubah ukuran jendela sesukamu, dan pilih ukuran UI. Unduhan memakai beberapa sambungan sekaligus."}},
   {s:"done",t:"Mod List",d:{en:"Arrange your mods. The one at the bottom has the highest priority.",id:"Atur mod-mu. Mod paling bawah punya prioritas tertinggi."}},
-  {s:"done",t:{en:"One-click add-ons",id:"Add-on sekali klik"},d:{en:"Credits for every add-on, and new add-ons arrive without a launcher update.",id:"Kredit untuk setiap add-on, dan add-on baru hadir tanpa update launcher."}},
+  {s:"done",t:"Showcase",d:{en:"Every add-on in one gallery: kits, faces, tattoos, sound and stadium effects. One click to install, with credits for every maker.",id:"Semua add-on dalam satu galeri: kit, face, tattoo, suara, dan efek stadion. Sekali klik untuk memasang, lengkap dengan kredit pembuatnya."}},
+  {s:"done",t:{en:"In-game screenshots",id:"Screenshot dalam game"},d:{en:"Press one key while playing. No other program needed.",id:"Tekan satu tombol saat bermain, tanpa program lain."}},
   {s:"done",t:"Stadium Manager",d:{en:"Pick stadiums and stadium effects from the launcher.",id:"Pilih stadion dan efek stadion dari launcher."}},
   {s:"done",t:"Developer Mode",d:{en:"Use a stadium from any folder by adding a small marker file, then pick as many teams as you like to play there. Shown when Developer Mode is on.",id:"Pakai stadion dari folder mana pun cukup dengan file penanda kecil, lalu pilih tim pemakainya sebanyak apa pun. Tampil saat Mode Pengembang aktif."}},
   {s:"done",t:{en:"Camera presets",id:"Preset kamera"},d:{en:"Set the Broadcast and Player cameras in the launcher, or pick the Dzerofour preset. In a match, change them from Pause.",id:"Atur kamera Siaran Langsung dan Pemain di launcher, atau pilih preset Dzerofour. Saat laga, ubah dari menu Pause."}},
@@ -441,47 +692,97 @@ const CH=[
   {s:"prog",t:"Friendly Match Lobby",d:{en:"Play friends online over Radmin VPN. One launcher hosts, and matches run directly between players.",id:"Main bareng teman lewat Radmin VPN. Satu launcher jadi host, laga berjalan langsung antar pemain."}},
   {s:"done",t:"One Kick-Off",d:{en:"Kick-offs taken by a single player, switched on from the launcher.",id:"Kick-off oleh satu pemain, dinyalakan dari launcher."}}]}];
 const CMP=[[{en:"Players",id:"Pemain"},20800,40000],[{en:"Teams",id:"Tim"},648,2500],[{en:"First-stage Champions League matches",id:"Laga tahap awal Liga Champions"},96,144]];
-const REQ=[["i-win",{en:"Windows 10 or 11",id:"Windows 10 atau 11"},{en:"64-bit",id:"64-bit"}],["i-hd",{en:"About 5 GB free",id:"Sekitar 5 GB kosong"},{en:"On the game drive, or 30 GB with every add-on",id:"Di drive game, atau 30 GB dengan semua add-on"}],
+const REQ=[["i-win",{en:"Windows 10 or 11",id:"Windows 10 atau 11"},{en:"64-bit",id:"64-bit"}],["i-hd",{en:"About 6 GB free",id:"Sekitar 6 GB kosong"},{en:"On the game drive, or 40 GB with every add-on",id:"Di drive game, atau 40 GB dengan semua add-on"}],
   ["i-net",".NET 8 Desktop Runtime",{en:"x64, needed by the launcher",id:"x64, dibutuhkan launcher"}],["i-wifi",{en:"Internet connection",id:"Koneksi internet"},{en:"To sign in, install and update",id:"Untuk login, pasang, dan update"}]];
-/* download size: Launcher 1.2.2 + Database 1.0.12 manifest r20261225-2158 (1 GB = 1024 MB, same as the launcher) */
-const SIZE=[[{en:"4.48 GB",id:"4,48 GB"},{en:"Required",id:"Wajib"},{en:"Launcher and database. Enough to play the full Overhaul.",id:"Launcher dan database. Sudah cukup untuk main Overhaul lengkap."}],
-  [{en:"24.96 GB",id:"24,96 GB"},{en:"Optional add-ons",id:"Add-on opsional"},{en:"Facepack 2026/27 11.04 GB, Facepack Update 01 10.35 GB, Sound 1.66 GB, Kitpack 2.1.1 1.69 GB, Stadium Effect 114 MB, Tattoo 109 MB, Face LOD 2 MB. Pick only what you want.",id:"Facepack 2026/27 11,04 GB, Facepack Update 01 10,35 GB, Sound 1,66 GB, Kitpack 2.1.1 1,69 GB, Stadium Effect 114 MB, Tattoo 109 MB, Face LOD 2 MB. Pilih yang kamu mau saja."}],
-  [{en:"29.44 GB",id:"29,44 GB"},{en:"Required + optional",id:"Wajib + opsional"},{en:"Everything, with every add-on installed. The PES 2017 game itself is not included.",id:"Semuanya, dengan semua add-on terpasang. Belum termasuk game PES 2017-nya."}]];
+/* download size: Launcher 1.2.4 + Database 1.1.0 (1 GB = 1024 MB, same as the launcher) */
+const SIZE=[[{en:"4.95 GB",id:"4,95 GB"},{en:"Required",id:"Wajib"},{en:"Launcher and database. Enough to play the full Overhaul.",id:"Launcher dan database. Sudah cukup untuk main Overhaul lengkap."}],
+  [{en:"33.49 GB",id:"33,49 GB"},{en:"Optional add-ons",id:"Add-on opsional"},{en:"Facepack 2026/27 29.56 GB, Kitpack 2.2 2.05 GB, Sound 1.66 GB, Stadium Effect 114 MB, Tattoo 106 MB. Pick only what you want.",id:"Facepack 2026/27 29,56 GB, Kitpack 2.2 2,05 GB, Sound 1,66 GB, Stadium Effect 114 MB, Tattoo 106 MB. Pilih yang kamu mau saja."}],
+  [{en:"38.43 GB",id:"38,43 GB"},{en:"Required + optional",id:"Wajib + opsional"},{en:"Everything, with every add-on installed. The PES 2017 game itself is not included.",id:"Semuanya, dengan semua add-on terpasang. Belum termasuk game PES 2017-nya."}]];
+
+/* pictures: "" = numbered placeholder. Fill with a file in assets/img/patch, e.g. menu:"menu.webp" (16:9; faces 3:4) */
+const PIC={menu:"menu.webp",match:"match.webp",kit:"kit.webp",acl2:"acl2.webp",plan:"plan.webp",f1:"wajah-1.webp",f2:"wajah-2.webp",f3:"wajah-3.webp",f4:"wajah-4.webp",f5:"wajah-5.webp",f6:"wajah-6.webp",uel:"uel.webp",ml:"ml.webp",team:"team.webp",bal:"bal.webp"};
+const NO=Object.keys(PIC),id=x=>document.getElementById(x),tr=o=>esc(T(o));
+const pic=(k,alt)=>PIC[k]?`<img${k==="menu"?"":' loading="lazy"'} src="assets/img/patch/${PIC[k]}" alt="${esc(alt)}">`:`<span class="ph0"><b class="gold-t">${NO.indexOf(k)+1}</b><small>${esc(alt)}</small></span>`;
 
 const fmt=n=>n.toLocaleString(DZ.lang==="id"?"id-ID":"en-US");
-const chip=s=>`<span class="st ${s}">${esc(T(ST[s]))}</span>`;
-const all=CH.flatMap(c=>c.items);
+const chip=s=>`<span class="st ${s}">${tr(ST[s])}</span>`;
 
 /* numbers count up once when they come into view */
 const cObs="IntersectionObserver" in window&&matchMedia("(prefers-reduced-motion:no-preference)").matches?new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;cObs.unobserve(e.target);
   const el=e.target,to=+el.dataset.n,t0=performance.now(),step=now=>{const p=Math.min(1,(now-t0)/1600);el.textContent=fmt(Math.round(to*(1-Math.pow(1-p,3))));if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.4}):null;
 let counted=false,jumped=false;
 
-const draw=()=>{
-  document.getElementById("pks").innerHTML=PACK.map(p=>`<article class="pk${p[4]?" w":""}" data-rv><span class="ico"><svg class="ic"><use href="#${p[0]}"/></svg></span><b class="gold-t">${esc(T(p[1]))}</b><h3>${esc(T(p[2]))}</h3><p>${esc(T(p[3]))}</p></article>`).join("");
-  const cnt=document.getElementById("cnt");
-  cnt.innerHTML=COUNT.map(c=>`<div><b class="met" data-n="${c[0]}">${counted||!cObs?fmt(c[0]):"0"}</b><span>${esc(T(c[1]))}</span></div>`).join("");
-  if(!counted&&cObs){cnt.querySelectorAll("[data-n]").forEach(b=>cObs.observe(b));counted=true}
+/* picture with tabs */
+const gal={walk:0,career:0};
+const drawGal=n=>{const el=document.querySelector(`[data-gal=${n}]`),g=GAL[n],a=g[gal[n]];
+  el.innerHTML=`<div class="tabs">${g.map((x,i)=>`<button type="button" data-i="${i}" aria-pressed="${i===gal[n]}">${tr(x[1])}</button>`).join("")}</div><figure class="shot">${pic(a[0],T(a[1])+": "+T(a[2]))}<figcaption>${tr(a[2])}</figcaption></figure>`};
+document.querySelectorAll("[data-gal]").forEach(el=>el.addEventListener("click",e=>{const b=e.target.closest("[data-i]");if(!b)return;gal[el.dataset.gal]=+b.dataset.i;drawGal(el.dataset.gal);el.querySelector(`[data-i="${b.dataset.i}"]`).focus()}));
 
-  document.getElementById("idx").innerHTML=CH.map((c,i)=>{const done=c.items.filter(x=>x.s==="done").length;
-    return `<a class="ix" href="#${c.id}" data-rv><span class="no">0${i+1}</span><h3>${esc(T(c.n))}</h3><span class="pgb" style="--w:${Math.round(done/c.items.length*100)}%"><i></i></span><small>${done}/${c.items.length} ${esc(T(ST.done)).toLowerCase()}</small></a>`}).join("");
-  const n=s=>all.filter(x=>x.s===s).length;
-  document.getElementById("legend").innerHTML=["done","test","prog"].map(s=>`<span>${chip(s)}${n(s)}</span>`).join("");
+/* who is this? */
+const seen=new Set();
+const drawWho=()=>{id("who").innerHTML=WHO.map((w,i)=>{const on=seen.has(i);return `<button type="button" data-w="${i}" aria-expanded="${on}">${pic(w[0],on?w[1]:DZ.lang==="id"?"Wajah pemain":"Player face")}<span>${on?`<b>${esc(w[1])}</b><small>${esc(w[2])}</small>`:`<span class="q" style="position:static;padding:0;background:none">${DZ.lang==="id"?"Siapa ini?":"Who is this?"}</span>`}</span></button>`}).join("");
+  const n=seen.size,all=n===WHO.length;
+  id("tally").innerHTML=DZ.lang==="id"?(all?`Itu baru enam. Facepack-nya berisi <b>5.962</b> wajah.`:n?`${n} dari ${WHO.length} sudah terbuka.`:`Ada ${WHO.length} pemain. Kenal semuanya?`):(all?`That was six. The facepack holds <b>5,962</b>.`:n?`${n} of ${WHO.length} opened.`:`${WHO.length} players. Can you name them all?`)};
+id("who").addEventListener("click",e=>{const b=e.target.closest("[data-w]");if(!b)return;const i=+b.dataset.w;seen.add(i);drawWho();id("who").querySelector(`[data-w="${i}"]`).focus()});
 
-  document.getElementById("chaps").innerHTML=CH.map((c,i)=>{const done=c.items.filter(x=>x.s==="done").length;
-    const cmp=c.cmp?`<div class="cmp" data-rv><div><div class="ch2"><span>${DZ.lang==="id"?"Bawaan vs Dzerofour":"Stock vs Dzerofour"}</span><span class="lg"><span><i></i>${DZ.lang==="id"?"Exe bawaan":"Stock exe"}</span><span><i class="g"></i>${DZ.lang==="id"?"Exe Dzerofour":"Dzerofour exe"}</span></span></div>`+
-      CMP.map(r=>`<div class="row" data-rv><h4>${esc(T(r[0]))}</h4><div class="bars"><div class="s"><span class="t"><i style="--w:${(r[1]/r[2]*100).toFixed(1)}%"></i></span><b>${fmt(r[1])}</b></div><div class="g"><span class="t"><i style="--w:100%"></i></span><b class="gold-t">${fmt(r[2])}</b></div></div></div>`).join("")+
-      `<p class="foot2">${DZ.lang==="id"?"Database 2026/27 kini berisi 25.219 pemain, jauh di atas batas bawaan.":"The 2026/27 database now holds 25,219 players, far past the stock limit."}</p></div></div>`:"";
-    return `<section class="chap" id="${c.id}"><div class="ch-h"><span class="no gold-t">0${i+1}</span><span class="ico"><svg class="ic"><use href="#${c.ic}"/></svg></span><h2>${esc(T(c.n))}</h2><p>${esc(T(c.d))}</p><small>${c.items.length} ${DZ.lang==="id"?"item":"items"} · ${done} ${esc(T(ST.done)).toLowerCase()}</small></div>
-      <div class="items">${cmp}${c.items.map(x=>`<article class="it${x.big?" big":""}" data-rv><div class="top">${x.k?`<span class="k met">${esc(T(x.k))}</span>`:"<span></span>"}${chip(x.s)}</div>
-        <h3>${esc(T(x.t))}</h3><p>${esc(T(x.d))}</p>${x.tags?`<div class="tags">${x.tags.map(g=>`<span>${esc(T(g))}</span>`).join("")}</div>`:""}${x.by?`<span class="by">${esc(T(x.by))}</span>`:""}</article>`).join("")}</div></section>`}).join("");
+/* club finder: loads the Database ID data only when the reader gets near it */
+let DBT=null,load=null,open=null;
+const norm=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ø/gi,"o").replace(/ł/gi,"l").replace(/đ/gi,"d").replace(/ß/g,"ss").toLowerCase();
+const js=src=>new Promise((ok,no)=>{const s=document.createElement("script");s.src=src;s.onload=ok;s.onerror=no;document.head.append(s)});
+const need=()=>load||(load=Promise.all([js("assets/data/database.js"),js("assets/data/logos.js")]).then(()=>{
+  const C=window.DATABASE_CATALOG,lg=new Set((window.DB_LOGOS.t||[]).map(String)),comp={};
+  C.groups.forEach(g=>g.competitions.forEach(c=>c.teams.forEach(t=>{if(!comp[t])comp[t]=c.name})));
+  DBT=Object.entries(C.teams).map(([k,v])=>({k,n:v.n,s:norm(v.n),p:v.p,c:comp[k]||"",l:lg.has(k)}));find()}).catch(()=>{load=null}));
+const find=()=>{const v=norm(id("q").value.trim()),h=id("hits"),L=DZ.lang==="id";
+  if(v.length<2){h.innerHTML="";return}
+  if(!DBT){h.innerHTML=`<p class="none">${L?"Memuat database…":"Loading the database…"}</p>`;need();return}
+  const score=t=>t.s===v?0:(" "+t.s+" ").includes(" "+v+" ")?1:t.s.startsWith(v)?2:t.s.includes(" "+v)?3:t.s.includes(v)?4:9;
+  const r=DBT.map(t=>[score(t),t]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]||b[1].p.length-a[1].p.length||a[1].n.localeCompare(b[1].n)).slice(0,4).map(x=>x[1]);
+  if(!r.length){h.innerHTML=`<p class="none">${L?`Belum ketemu. Coba nama pendeknya, atau <a href="${DZ.WA("Halo Prisko, apakah klub ini ada di Dzerofour Patch: "+id("q").value.trim())}">tanya admin</a>.`:`No match. Try the short name, or <a href="${DZ.WA("Hi Prisko, is this club in Dzerofour Patch: "+id("q").value.trim())}">ask the admin</a>.`}</p>`;return}
+  h.innerHTML=r.map(t=>{const on=open===t.k;return `<div class="hit"><button type="button" data-t="${t.k}" aria-expanded="${on}">${t.l?`<img src="assets/img/db/team/${t.k}.webp" alt="">`:`<span class="ini">${esc(t.n.slice(0,2).toUpperCase())}</span>`}<span><b>${esc(t.n)}</b><small>${esc(t.c)}</small></span><em>${on?(L?"Tutup":"Close"):L?`${t.p.length} pemain`:`${t.p.length} players`}</em></button>${on?`<div class="sq"><div class="tags">${t.p.slice(0,11).map(p=>`<span>${esc(p[1])}</span>`).join("")}</div><p class="tally" style="font-size:14.5px">${t.p.length>11?(L?`dan ${t.p.length-11} pemain lain. `:`and ${t.p.length-11} more. `):""}<a class="ask" style="padding:0" href="database.html#team=${t.k}">${L?"Lihat skuad lengkap":"See the full squad"}</a></p></div>`:""}</div>`}).join("")};
+id("q").addEventListener("input",()=>{open=null;find()});id("q").addEventListener("focus",need);
+id("hits").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;open=open===b.dataset.t?null:b.dataset.t;find();id("hits").querySelector(`[data-t="${b.dataset.t}"]`).focus()});
+id("try").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;id("q").value=b.textContent;open=null;need().then(()=>{const t=DBT&&DBT.find(x=>x.s.includes(norm(b.textContent)));if(t)open=t.k;find()})});
+if("IntersectionObserver" in window){const o=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){o.disconnect();need()}},{rootMargin:"900px"});o.observe(id("club"))}
 
-  document.getElementById("req").innerHTML=REQ.map(r=>`<div data-rv><svg class="ic"><use href="#${r[0]}"/></svg><h3>${esc(T(r[1]))}</h3><p>${esc(T(r[2]))}</p></div>`).join("");
-  document.getElementById("dl").innerHTML=SIZE.map(r=>`<div data-rv><b>${esc(T(r[0]))}</b><h3>${esc(T(r[1]))}</h3><p>${esc(T(r[2]))}</p></div>`).join("");
-  DZ.reveal(document.querySelectorAll("#pks [data-rv],#idx [data-rv],#chaps [data-rv],#req [data-rv],#dl [data-rv]"))
-  if(!jumped){jumped=true;const h=location.hash&&document.getElementById(location.hash.slice(1));if(h)(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>requestAnimationFrame(()=>h.scrollIntoView({behavior:"instant"})))}};
+/* match clock */
+const acts=[...document.querySelectorAll(".act")],offer=id("offer"),clk=id("clk");
+const tick=()=>{const y=innerHeight*.45,first=acts[0].getBoundingClientRect().top,off=offer.getBoundingClientRect().top;
+  const on=first<y&&off>innerHeight*.75;clk.classList.toggle("on",on);if(!on)return;
+  let i=0;acts.forEach((a,k)=>{if(a.getBoundingClientRect().top<y)i=k});
+  const r=acts[i].getBoundingClientRect(),p=Math.min(1,Math.max(0,(y-r.top)/r.height)),m=+acts[i].dataset.min,nx=acts[i+1]?+acts[i+1].dataset.min:m;
+  id("clkM").textContent=acts[i].dataset.lab||(m>=90?"90+"+(1+Math.floor(p*4)):Math.floor(m+(nx-m)*p)+"'");
+  id("clkN").textContent=T(KN[acts[i].dataset.kn]);clk.style.setProperty("--p",((i+p)/acts.length*100).toFixed(1)+"%")};
+let raf=0;["scroll","resize"].forEach(e=>addEventListener(e,()=>{if(!raf)raf=requestAnimationFrame(()=>{raf=0;tick()})},{passive:true}));
+
+const facts=(el,a)=>id(el).innerHTML=a.map(f=>`<div data-rv><b class="met">${esc(f[0])}</b><h3>${tr(f[1])}</h3><p>${tr(f[2])}</p></div>`).join("");
+const tags=(el,a)=>id(el).innerHTML=a.map(g=>`<span>${tr(g)}</span>`).join("");
+const item=x=>`<article class="it"><div class="top">${x.k?`<span class="k met">${tr(x.k)}</span>`:"<span></span>"}${chip(x.s)}</div><h3>${tr(x.t)}</h3><p>${tr(x.d)}</p>${x.tags?`<div class="tags">${x.tags.map(g=>`<span>${tr(g)}</span>`).join("")}</div>`:""}${x.by?`<span class="by">${tr(x.by)}</span>`:""}</article>`;
+
+const draw=()=>{const L=DZ.lang==="id";
+  document.querySelectorAll("[data-pic]").forEach(f=>{const c=f.querySelector("figcaption");f.innerHTML=pic(f.dataset.pic,c.textContent)+c.outerHTML});
+  drawGal("walk");drawGal("career");drawWho();find();
+  id("pks").innerHTML=PACK.map(p=>`<article class="pk${p[4]?" w":""}" data-rv><span class="ico"><svg class="ic"><use href="#${p[0]}"/></svg></span><b class="gold-t">${tr(p[1])}</b><h3>${tr(p[2])}</h3><p>${tr(p[3])}</p></article>`).join("");
+  tags("wear",WEAR);facts("fx",GOAL);facts("fm",FORM);tags("lg",CH[1].items.find(x=>x.tags).tags);
+  id("lab").innerHTML=LAB.map(x=>`<article class="it"><div class="top"><span></span>${chip("prog")}</div><h3>${tr(x[0])}</h3><p>${tr(x[1])}</p></article>`).join("");
+  id("stp").innerHTML=STP.map((s,i)=>`<li><i>${i+1}</i><h3>${tr(s[0])}</h3><p>${tr(s[1])}</p></li>`).join("");
+  id("q").placeholder=L?"Nama klub atau timnas":"Club or national team";id("q").setAttribute("aria-label",id("q").placeholder);
+  id("try").innerHTML=TRY.map(t=>`<button type="button">${esc(t)}</button>`).join("");
+  id("cnt").innerHTML=COUNT.slice(0,4).map(c=>`<div><b class="met" data-n="${c[0]}">${counted||!cObs?fmt(c[0]):"0"}</b><span>${tr(c[1])}</span></div>`).join("");
+  if(!counted&&cObs){id("cnt").querySelectorAll("[data-n]").forEach(b=>cObs.observe(b));counted=true}
+  id("cmp").innerHTML=`<div class="cmp" data-rv><div><div class="ch2"><span>${L?"Bawaan vs Dzerofour":"Stock vs Dzerofour"}</span><span class="lg"><span><i></i>${L?"Exe bawaan":"Stock exe"}</span><span><i class="g"></i>${L?"Exe Dzerofour":"Dzerofour exe"}</span></span></div>`+
+    CMP.map(r=>`<div class="row" data-rv><h4>${tr(r[0])}</h4><div class="bars"><div class="s"><span class="t"><i style="--w:${(r[1]/r[2]*100).toFixed(1)}%"></i></span><b>${fmt(r[1])}</b></div><div class="g"><span class="t"><i style="--w:100%"></i></span><b class="gold-t">${fmt(r[2])}</b></div></div></div>`).join("")+
+    `<p class="foot2">${L?"Database 2026/27 kini berisi 27.138 pemain, jauh di atas batas bawaan.":"The 2026/27 database now holds 27,138 players, far past the stock limit."}</p></div></div>`;
+  const op=[...document.querySelectorAll(".fold")].map(d=>d.open);
+  id("chaps").innerHTML=CH.map((c,i)=>{const done=c.items.filter(x=>x.s==="done").length;
+    return `<details class="fold" id="${c.id}"${op[i]?" open":""}><summary><svg class="ic"><use href="#${c.ic}"/></svg><h3>${tr(c.n)}</h3><small>${done}/${c.items.length} ${esc(T(ST.done)).toLowerCase()}</small><i aria-hidden="true"></i></summary><div class="items">${c.items.map(item).join("")}</div></details>`}).join("");
+  id("req").innerHTML=REQ.map(r=>`<div data-rv><svg class="ic"><use href="#${r[0]}"/></svg><h3>${tr(r[1])}</h3><p>${tr(r[2])}</p></div>`).join("");
+  id("dl").innerHTML=SIZE.map(r=>`<div data-rv><b>${tr(r[0])}</b><h3>${tr(r[1])}</h3><p>${tr(r[2])}</p></div>`).join("");
+  DZ.reveal(document.querySelectorAll("#pks [data-rv],#fx [data-rv],#fm [data-rv],#cmp [data-rv],#req [data-rv],#dl [data-rv]"));tick();
+  /* old links such as #visuals or #limits open their chapter */
+  if(!jumped){jumped=true;const h=location.hash&&id(location.hash.slice(1));if(h){if(h.tagName==="DETAILS")h.open=true;(document.fonts?document.fonts.ready:Promise.resolve()).then(()=>requestAnimationFrame(()=>h.scrollIntoView({behavior:"instant"})))}}};
 DZ.onLang(draw);
-DZ.tilt(document.getElementById("ecard"));
+DZ.tilt(id("ecard"));
 }
 </script>
 </body>
