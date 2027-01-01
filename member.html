@@ -71,12 +71,6 @@
 .amt b{font-size:clamp(48px,5.6vw,76px);font-weight:600;letter-spacing:-.04em;line-height:.9}
 .amt span{font-size:15px;color:var(--tx2)}
 .pa>p{margin:14px 0 0;color:var(--tx2);font-size:15.5px;max-width:38ch}
-/* year-end special (elements with data-promo are removed once it ends) */
-.promo{display:inline-flex;align-items:stretch;margin-top:22px;border-radius:999px;border:1px solid rgba(232,196,100,.6);overflow:hidden;font-size:11.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
-.promo b{padding:6px 12px;color:#f0d27a;background:rgba(212,171,69,.08);font-weight:600}
-.promo span{padding:6px 12px;background:linear-gradient(180deg,#f3d77e,#c49a35);color:#1c1506}
-.amt .was{font-size:clamp(18px,1.8vw,24px);font-weight:500;color:var(--tx2);text-decoration:line-through;text-decoration-thickness:1.5px}
-.save{display:inline-block;margin-top:14px;font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;padding:5px 12px;border-radius:999px;border:1px solid rgba(157,255,200,.35);color:var(--mint);background:rgba(157,255,200,.06)}
 .inc{list-style:none;margin:0;padding:8px 0 8px clamp(28px,4vw,64px);border-left:1px solid rgba(232,196,100,.18);display:grid;gap:18px}
 .inc li{display:flex;gap:12px;align-items:flex-start;font-size:16.5px}
 .inc svg{margin-top:2px;color:var(--tx2)}
@@ -192,7 +186,7 @@ details p{margin:-4px 0 0;padding:0 50px 24px 0;color:var(--tx2);font-size:15.5p
         <a class="cta gold" href="https://bit.ly/dzerofourmember" data-k="mJoin">Join now</a>
         <a class="cta ghost" data-wa="mAskMsg" href="#"><svg class="ic"><use href="#wa"/></svg><span data-k="mAsk">Chat with the admin</span></a>
       </div>
-      <ul class="pts"><li data-k="m1">12 months</li><li data-k="m3">One PC at a time</li><li data-promo data-k="m2">Year-end special until 31 Dec 2026</li></ul>
+      <ul class="pts"><li data-k="m1">12 months</li><li data-k="m3">One PC at a time</li></ul>
     </div>
     <div class="stage">
       <div class="back" aria-hidden="true"></div>
@@ -223,9 +217,7 @@ details p{margin:-4px 0 0;padding:0 50px 24px 0;color:var(--tx2);font-size:15.5p
       <article class="plan gold" data-rv><div class="pl">
         <div class="pa">
           <div class="plh"><h3>Exclusive Member</h3><span class="badge2" data-k="nB">12 months</span></div>
-          <div class="promo" data-promo><b data-k="prT">✦ Year-end special</b><span data-k="prE">Ends 31 Dec 2026</span></div>
-          <div class="amt"><b class="gold-t" data-k="nPrice">US$25</b><s class="was" data-promo data-k="nWas">US$30</s><span data-k="per">/ 12 months</span></div>
-          <span class="save" data-promo data-k="prS">Save US$5</span>
+          <div class="amt"><b class="gold-t" data-k="nPrice">US$25</b><span data-k="per">/ 12 months</span></div>
           <p data-k="nD">Everything you need to play the Overhaul Edition.</p>
           <a class="cta gold" href="https://bit.ly/dzerofourmember" data-k="mJoin">Join now</a>
         </div>
@@ -319,23 +311,20 @@ details p{margin:-4px 0 0;padding:0 50px 24px 0;color:var(--tx2);font-size:15.5p
 <script>
 {
 const {T,esc}=DZ;
-/* Year-End Special (Promotion\Final): US$25 / Rp 250.000 until 31 Dec 2026 (WIB), then the regular US$30 / Rp 300.000 */
-const PROMO=Date.now()<Date.parse("2027-01-01T00:00:00+07:00");
-if(!PROMO)document.querySelectorAll("[data-promo]").forEach(e=>e.remove());
 DZ.text({
 en:{mH1:'Your pass to the <span class="gold-t">Overhaul Edition.</span>',mP:"One membership for Dzerofour Patch, Dzerofour Launcher and every update while you're active.",
-  mJoin:"Join now",mAsk:"Chat with the admin",mAskMsg:"Hi Prisko, I have a question about Exclusive Member.",m1:"12 months",m3:"One PC at a time",m2:"Year-end special until 31 Dec 2026",pDur:"12 Months",
+  mJoin:"Join now",mAsk:"Chat with the admin",mAskMsg:"Hi Admin, I have a question about Exclusive Member.",m1:"12 months",m3:"One PC at a time",pDur:"12 Months",
   plEye:"Membership",plH:'One price. <span class="met">Every update.</span>',plP:"Pay for 12 months and everything released while you're active is yours to install.",
-  nB:"12 months",nPrice:PROMO?"US$25":"US$30",nWas:"US$30",prT:"✦ Year-end special",prE:"Ends 31 Dec 2026",prS:"Save US$5",per:"/ 12 months",nD:"Everything you need to play the Overhaul Edition.",
+  nB:"12 months",nPrice:"US$25",per:"/ 12 months",nD:"Everything you need to play the Overhaul Edition.",
   nx:"Toolkit apps are sold separately.",nxA:"See the toolkit",
   inEye:"What's inside",inH:'Built for the <span class="met">2026/27 season.</span>',inP:"Dzerofour Patch, Overhaul Edition 1.0, installed and kept up to date by Dzerofour Launcher.",
   stEye:"How to join",stH:'Four steps <span class="met">to kick-off.</span>',
   exT:"Already a member?",exP:"Every member from the old system re-registers through the same form by <b>December 23, 2026</b>. It's free if your membership runs until <b>May 7, 2027</b> or later.",exB:"Re-register",
   fqH:'Questions, <span class="met">answered.</span>'},
 id:{mH1:'Tiketmu ke <span class="gold-t">Overhaul Edition.</span>',mP:"Satu keanggotaan untuk Dzerofour Patch, Dzerofour Launcher, dan semua update selama masa aktif.",
-  mJoin:"Daftar sekarang",mAsk:"Chat admin",mAskMsg:"Halo Prisko, saya mau tanya soal Exclusive Member.",m1:"12 bulan",m3:"Satu PC dalam satu waktu",m2:"Promo akhir tahun sampai 31 Des 2026",pDur:"12 Bulan",
+  mJoin:"Daftar sekarang",mAsk:"Chat admin",mAskMsg:"Halo Admin, saya mau tanya soal Exclusive Member.",m1:"12 bulan",m3:"Satu PC dalam satu waktu",pDur:"12 Bulan",
   plEye:"Keanggotaan",plH:'Satu harga. <span class="met">Semua update.</span>',plP:"Bayar untuk 12 bulan, dan semua yang rilis selama masa aktif bisa langsung kamu pasang.",
-  nB:"12 bulan",nPrice:PROMO?"Rp 250.000":"Rp 300.000",nWas:"Rp 300.000",prT:"✦ Promo akhir tahun",prE:"Sampai 31 Des 2026",prS:"Hemat Rp 50.000",per:"/ 12 bulan",nD:"Semua yang kamu butuhkan untuk main Overhaul Edition.",
+  nB:"12 bulan",nPrice:"Rp 250.000",per:"/ 12 bulan",nD:"Semua yang kamu butuhkan untuk main Overhaul Edition.",
   nx:"Aplikasi Toolkit dijual terpisah.",nxA:"Lihat toolkit",
   inEye:"Isinya",inH:'Dibangun untuk <span class="met">musim 2026/27.</span>',inP:"Dzerofour Patch, Overhaul Edition 1.0, dipasang dan diperbarui lewat Dzerofour Launcher.",
   stEye:"Cara bergabung",stH:'Empat langkah <span class="met">menuju kick-off.</span>',

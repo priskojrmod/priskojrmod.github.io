@@ -7,19 +7,19 @@ const $=id=>document.getElementById(id);
 let lang="en";
 try{if(localStorage.getItem("dz-lang")==="id")lang="id"}catch(e){}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const WA=t=>"https://wa.me/62895609621497?text="+encodeURIComponent(t);
+const WA=t=>"https://wa.me/6283168067396?text="+encodeURIComponent(t);
 
 const L={
 en:{home:"Home",patch:"Patch",toolkit:"Toolkit",updates:"Updates",community:"Community",dbid:"Database ID",cta:"Become a member",
   fH:"Ready for the Overhaul Edition?",fP:"One membership: the patch, the launcher and every update while you're active.",
   fTag:"Make your game dreams come true. A project by Prisko Jr Mod.",fc1:"Project",fJoin:"Join",
   fLegal:"© 2026 Dzerofour Project by Prisko Jr Mod. Fan-made, not affiliated with or endorsed by Konami or Electronic Arts. eFootball is a trademark of Konami Digital Entertainment. FC 27 is a trademark of Electronic Arts.",
-  wa:"Hi Prisko, I have a question.",top:"Back to top",btn:"ID",btnL:"Ganti ke Bahasa Indonesia",open:"Open menu",close:"Close menu"},
+  wa:"Hi Admin, I have a question.",top:"Back to top",btn:"ID",btnL:"Ganti ke Bahasa Indonesia",open:"Open menu",close:"Close menu"},
 id:{home:"Beranda",patch:"Patch",toolkit:"Toolkit",updates:"Update",community:"Komunitas",dbid:"Database ID",cta:"Jadi member",
   fH:"Siap main Overhaul Edition?",fP:"Satu keanggotaan: patch, launcher, dan semua update selama masa aktif.",
   fTag:"Wujudkan game impianmu. Sebuah proyek dari Prisko Jr Mod.",fc1:"Proyek",fJoin:"Daftar",
   fLegal:"© 2026 Dzerofour Project oleh Prisko Jr Mod. Karya penggemar, tidak berafiliasi dengan atau didukung oleh Konami maupun Electronic Arts. eFootball adalah merek dagang Konami Digital Entertainment. FC 27 adalah merek dagang Electronic Arts.",
-  wa:"Halo Prisko, saya mau tanya.",top:"Kembali ke atas",btn:"EN",btnL:"Switch to English",open:"Buka menu",close:"Tutup menu"}};
+  wa:"Halo Admin, saya mau tanya.",top:"Kembali ke atas",btn:"EN",btnL:"Switch to English",open:"Buka menu",close:"Tutup menu"}};
 
 const renders=[];
 const rvObs="IntersectionObserver" in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");rvObs.unobserve(e.target)}}),{threshold:.12}):null;

@@ -240,7 +240,6 @@
 .of .lead{margin:20px 0 0;font-size:17px;color:var(--tx2);max-width:42ch}
 .pr{display:flex;align-items:baseline;flex-wrap:wrap;gap:8px 16px;margin-top:34px}
 .pr b{font-size:clamp(50px,5.6vw,84px);font-weight:600;letter-spacing:-.045em;line-height:.95;white-space:nowrap}
-.pr s{font-size:22px;color:var(--tx3)}
 .pr span{font-size:16px;color:var(--tx2)}
 .pr2{margin:12px 0 0;font-size:15px;color:var(--tx2)}
 .pr2 b{color:#f0d27a;font-weight:500}
@@ -486,8 +485,8 @@
       <span class="eyebrow g" data-k="oE">Full time</span>
       <h2 data-kh="oH">You have seen it. <span class="gold-t">Now play it.</span></h2>
       <p class="lead" data-k="oP">One membership opens the whole patch, Dzerofour Launcher and every update for 12 months.</p>
-      <div class="pr"><b class="gold-t" data-k="nPrice">US$25</b><s data-promo data-k="nWas">US$30</s><span data-k="per">/ 12 months</span></div>
-      <p class="pr2"><b data-promo data-k="prE">Year-end price until 31 Dec 2026.</b> <span data-k="mon">About US$2.08 a month.</span></p>
+      <div class="pr"><b class="gold-t" data-k="nPrice">US$25</b><span data-k="per">/ 12 months</span></div>
+      <p class="pr2"><span data-k="mon">About US$2.08 a month.</span></p>
       <div class="acts"><a class="cta gold" href="member.html" data-k="cta">Become a member</a><a class="ask" data-wa="oAsk" href="#" data-k="oAskT">Still unsure? Ask the admin</a></div>
     </div>
     <ol class="stp" id="stp"></ol>
@@ -561,9 +560,6 @@
 <script>
 {
 const {T,esc}=DZ;
-/* Year-End Special: US$25 / Rp 250.000 until 31 Dec 2026 (WIB), then US$30 / Rp 300.000. Same rule as member.html */
-const PROMO=Date.now()<Date.parse("2027-01-01T00:00:00+07:00");
-if(!PROMO)document.querySelectorAll("[data-promo]").forEach(e=>e.remove());
 /* The page reads like one match night: each act ends with a line that opens the next one. Acts: section.act with data-min (minute). */
 DZ.text({
 en:{pH1:'You know this game. <span class="gold-t">Not like this.</span>',pP:"PES 2017, rebuilt for the 2026/27 season. Follow one match night, from the main menu to full time, and see how far it goes.",
@@ -582,7 +578,7 @@ en:{pH1:'You know this game. <span class="gold-t">Not like this.</span>',pP:"PES
   a7e:"The engine",a7h:'So we went <span class="gold-t">inside the engine.</span>',a7p:"A bigger database does not fit in the original game. The limits had to be moved first, inside the exe itself.",a7k:"The board shows added time. There is more coming.",
   a8e:"Added time",a8h:'It is <span class="gold-t">still growing.</span>',a8p:"This is what we are building now. There is no date yet: it ships when it is ready, and it reaches members through the launcher.",a8k:"That is full time. The next match is yours.",
   oE:"Full time",oH:'You have seen it. <span class="gold-t">Now play it.</span>',oP:"One membership opens the whole patch, Dzerofour Launcher and every update for 12 months.",
-  nPrice:PROMO?"US$25":"US$30",nWas:"US$30",per:"/ 12 months",prE:"Year-end price until 31 Dec 2026.",mon:PROMO?"About US$2.08 a month.":"US$2.50 a month.",oAskT:"Still unsure? Ask the admin",oAsk:"Hi Prisko, I have a question about Exclusive Member.",
+  nPrice:"US$25",per:"/ 12 months",mon:"About US$2.08 a month.",oAskT:"Still unsure? Ask the admin",oAsk:"Hi Admin, I have a question about Exclusive Member.",
   lE:"Every detail",lH:'The full list, <span class="gold-t">chapter by chapter.</span>',lP:"For the ones who read the small print. Each item shows where it stands: done, in testing or still in progress.",
   rEye:"Before you install",rH:'Will it run <span class="met">on your PC?</span>',rP:"If the original game already runs well on your PC, the Overhaul usually does too. Most of the patch is data: players, teams, competitions and menus.",
   rN:"Always start the game from <b>Dzerofour Launcher</b>. The patch files can't be read when the game is opened directly.",dH:"Download size"},
@@ -602,7 +598,7 @@ id:{pH1:'Kamu kenal game ini. <span class="gold-t">Tapi belum yang ini.</span>',
   a7e:"Mesinnya",a7h:'Jadi kami masuk <span class="gold-t">ke dalam mesinnya.</span>',a7p:"Database sebesar ini tidak muat di game aslinya. Batasnya harus digeser dulu, langsung di dalam exe.",a7k:"Papan injury time diangkat. Masih ada lagi.",
   a8e:"Injury time",a8h:'Ini <span class="gold-t">masih terus bertambah.</span>',a8p:"Ini yang sedang kami kerjakan. Belum ada tanggalnya: dirilis kalau sudah siap, dan sampai ke member lewat launcher.",a8k:"Peluit akhir. Laga berikutnya giliranmu.",
   oE:"Peluit akhir",oH:'Kamu sudah melihatnya. <span class="gold-t">Sekarang mainkan.</span>',oP:"Satu keanggotaan membuka seluruh patch, Dzerofour Launcher, dan semua update selama 12 bulan.",
-  nPrice:PROMO?"Rp 250.000":"Rp 300.000",nWas:"Rp 300.000",per:"/ 12 bulan",prE:"Harga akhir tahun sampai 31 Des 2026.",mon:PROMO?"Sekitar Rp 21.000 per bulan.":"Rp 25.000 per bulan.",oAskT:"Masih ragu? Tanya admin",oAsk:"Halo Prisko, saya mau tanya soal Exclusive Member.",
+  nPrice:"Rp 250.000",per:"/ 12 bulan",mon:"Sekitar Rp 21.000 per bulan.",oAskT:"Masih ragu? Tanya admin",oAsk:"Halo Admin, saya mau tanya soal Exclusive Member.",
   lE:"Semua rinciannya",lH:'Daftar lengkap, <span class="gold-t">bab demi bab.</span>',lP:"Untuk yang suka membaca sampai habis. Setiap item menunjukkan statusnya: selesai, diuji, atau masih dikerjakan.",
   rEye:"Sebelum memasang",rH:'PC-mu <span class="met">kuat?</span>',rP:"Kalau game aslinya sudah lancar di PC-mu, Overhaul umumnya ikut lancar. Sebagian besar isi patch adalah data: pemain, tim, kompetisi, dan menu.",
   rN:"Selalu jalankan game lewat <b>Dzerofour Launcher</b>. File patch tidak bisa dibaca bila game dibuka langsung.",dH:"Ukuran unduhan"}});
@@ -738,7 +734,7 @@ const find=()=>{const v=norm(id("q").value.trim()),h=id("hits"),L=DZ.lang==="id"
   if(!DBT){h.innerHTML=`<p class="none">${L?"Memuat database…":"Loading the database…"}</p>`;need();return}
   const score=t=>t.s===v?0:(" "+t.s+" ").includes(" "+v+" ")?1:t.s.startsWith(v)?2:t.s.includes(" "+v)?3:t.s.includes(v)?4:9;
   const r=DBT.map(t=>[score(t),t]).filter(x=>x[0]<9).sort((a,b)=>a[0]-b[0]||b[1].p.length-a[1].p.length||a[1].n.localeCompare(b[1].n)).slice(0,4).map(x=>x[1]);
-  if(!r.length){h.innerHTML=`<p class="none">${L?`Belum ketemu. Coba nama pendeknya, atau <a href="${DZ.WA("Halo Prisko, apakah klub ini ada di Dzerofour Patch: "+id("q").value.trim())}">tanya admin</a>.`:`No match. Try the short name, or <a href="${DZ.WA("Hi Prisko, is this club in Dzerofour Patch: "+id("q").value.trim())}">ask the admin</a>.`}</p>`;return}
+  if(!r.length){h.innerHTML=`<p class="none">${L?`Belum ketemu. Coba nama pendeknya, atau <a href="${DZ.WA("Halo Admin, apakah klub ini ada di Dzerofour Patch: "+id("q").value.trim())}">tanya admin</a>.`:`No match. Try the short name, or <a href="${DZ.WA("Hi Admin, is this club in Dzerofour Patch: "+id("q").value.trim())}">ask the admin</a>.`}</p>`;return}
   h.innerHTML=r.map(t=>{const on=open===t.k;return `<div class="hit"><button type="button" data-t="${t.k}" aria-expanded="${on}">${t.l?`<img src="assets/img/db/team/${t.k}.webp" alt="">`:`<span class="ini">${esc(t.n.slice(0,2).toUpperCase())}</span>`}<span><b>${esc(t.n)}</b><small>${esc(t.c)}</small></span><em>${on?(L?"Tutup":"Close"):L?`${t.p.length} pemain`:`${t.p.length} players`}</em></button>${on?`<div class="sq"><div class="tags">${t.p.slice(0,11).map(p=>`<span>${esc(p[1])}</span>`).join("")}</div><p class="tally" style="font-size:14.5px">${t.p.length>11?(L?`dan ${t.p.length-11} pemain lain. `:`and ${t.p.length-11} more. `):""}<a class="ask" style="padding:0" href="database.html#team=${t.k}">${L?"Lihat skuad lengkap":"See the full squad"}</a></p></div>`:""}</div>`}).join("")};
 id("q").addEventListener("input",()=>{open=null;find()});id("q").addEventListener("focus",need);
 id("hits").addEventListener("click",e=>{const b=e.target.closest("[data-t]");if(!b)return;open=open===b.dataset.t?null:b.dataset.t;find();id("hits").querySelector(`[data-t="${b.dataset.t}"]`).focus()});

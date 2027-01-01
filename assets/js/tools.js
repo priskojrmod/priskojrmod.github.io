@@ -50,7 +50,7 @@ const TOOLS=[
 
 const TX={all:{en:"All",id:"Semua"},rel:{en:"Released",id:"Rilis"},soon:{en:"Coming soon",id:"Segera hadir"},lic:{en:"Personal licence",id:"Lisensi pribadi"},
   buy:{en:"Buy now",id:"Beli sekarang"},ask:{en:"Ask about the release",id:"Tanya jadwal rilis"},more:{en:"See the app",id:"Lihat aplikasi"},none:{en:"No apps here yet.",id:"Belum ada aplikasi di sini."},
-  buyMsg:{en:"Hi Prisko, I would like to buy ",id:"Halo Prisko, saya mau beli "},askMsg:{en:"Hi Prisko, when will this be released: ",id:"Halo Prisko, kapan rilis: "}};
+  buyMsg:{en:"Hi Admin, I would like to buy ",id:"Halo Admin, saya mau beli "},askMsg:{en:"Hi Admin, when will this be released: ",id:"Halo Admin, kapan rilis: "}};
 
 /* the logo on its background: the silver mark on a dark app tile, over a blurred glow */
 const art=(t,cls="")=>{const m=`-webkit-mask-image:url(assets/img/tools/logo/${t.id}.svg);mask-image:url(assets/img/tools/logo/${t.id}.svg)`;
