@@ -7,7 +7,7 @@ const $=id=>document.getElementById(id);
 let lang="en";
 try{if(localStorage.getItem("dz-lang")==="id")lang="id"}catch(e){}
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const WA=t=>"https://wa.me/6283168067396?text="+encodeURIComponent(t);
+const WA=t=>"https://wa.me/6283847574672?text="+encodeURIComponent(t);
 
 const L={
 en:{home:"Home",patch:"Patch",toolkit:"Toolkit",updates:"Updates",community:"Community",dbid:"Database ID",cta:"Become a member",
