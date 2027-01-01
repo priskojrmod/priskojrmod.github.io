@@ -183,7 +183,7 @@ details p{margin:-4px 0 0;padding:0 50px 24px 0;color:var(--tx2);font-size:15.5p
       <h1 data-kh="mH1">Your pass to the <span class="gold-t">Overhaul Edition.</span></h1>
       <p class="lead" data-k="mP">One membership for Dzerofour Patch, Dzerofour Launcher and every update while you're active.</p>
       <div class="acts">
-        <a class="cta gold" href="https://bit.ly/dzerofourmember" data-k="mJoin">Join now</a>
+        <a class="cta gold" data-wa="mJoinMsg" href="#" data-k="mJoin">Join now</a>
         <a class="cta ghost" data-wa="mAskMsg" href="#"><svg class="ic"><use href="#wa"/></svg><span data-k="mAsk">Chat with the admin</span></a>
       </div>
       <ul class="pts"><li data-k="m1">12 months</li><li data-k="m3">One PC at a time</li></ul>
@@ -219,7 +219,7 @@ details p{margin:-4px 0 0;padding:0 50px 24px 0;color:var(--tx2);font-size:15.5p
           <div class="plh"><h3>Exclusive Member</h3><span class="badge2" data-k="nB">12 months</span></div>
           <div class="amt"><b class="gold-t" data-k="nPrice">US$25</b><span data-k="per">/ 12 months</span></div>
           <p data-k="nD">Everything you need to play the Overhaul Edition.</p>
-          <a class="cta gold" href="https://bit.ly/dzerofourmember" data-k="mJoin">Join now</a>
+          <a class="cta gold" data-wa="mJoinMsg" href="#" data-k="mJoin">Join now</a>
         </div>
         <ul class="inc" data-inc></ul>
       </div></article>
@@ -257,8 +257,8 @@ details p{margin:-4px 0 0;padding:0 50px 24px 0;color:var(--tx2);font-size:15.5p
   <div class="wrap">
     <div class="exist" data-rv><div>
       <span class="ico"><svg class="ic"><use href="#bell"/></svg></span>
-      <div><h3 data-k="exT">Already a member?</h3><p data-kh="exP">Every member from the old system re-registers through the same form by <b>December 23, 2026</b>. It's free if your membership runs until <b>May 7, 2027</b> or later.</p></div>
-      <a class="cta gold" href="https://bit.ly/dzerofourmember" data-k="exB">Re-register</a>
+      <div><h3 data-k="exT">Already a member?</h3><p data-kh="exP">Every member from the old system re-registers through the admin by <b>December 23, 2026</b>. It's free if your membership runs until <b>May 7, 2027</b> or later.</p></div>
+      <a class="cta gold" data-wa="exMsg" href="#" data-k="exB">Re-register</a>
     </div></div>
   </div>
 </section>
@@ -313,33 +313,33 @@ details p{margin:-4px 0 0;padding:0 50px 24px 0;color:var(--tx2);font-size:15.5p
 const {T,esc}=DZ;
 DZ.text({
 en:{mH1:'Your pass to the <span class="gold-t">Overhaul Edition.</span>',mP:"One membership for Dzerofour Patch, Dzerofour Launcher and every update while you're active.",
-  mJoin:"Join now",mAsk:"Chat with the admin",mAskMsg:"Hi Admin, I have a question about Exclusive Member.",m1:"12 months",m3:"One PC at a time",pDur:"12 Months",
+  mJoin:"Join now",mAsk:"Chat with the admin",mAskMsg:"Hi Admin, I have a question about Exclusive Member.",mJoinMsg:"Hi Admin, I'd like to join Dzerofour Patch Exclusive Member.",exMsg:"Hi Admin, I'm a member from the old system and I'd like to re-register.",m1:"12 months",m3:"One PC at a time",pDur:"12 Months",
   plEye:"Membership",plH:'One price. <span class="met">Every update.</span>',plP:"Pay for 12 months and everything released while you're active is yours to install.",
   nB:"12 months",nPrice:"US$25",per:"/ 12 months",nD:"Everything you need to play the Overhaul Edition.",
   nx:"Toolkit apps are sold separately.",nxA:"See the toolkit",
   inEye:"What's inside",inH:'Built for the <span class="met">2026/27 season.</span>',inP:"Dzerofour Patch, Overhaul Edition 1.0, installed and kept up to date by Dzerofour Launcher.",
   stEye:"How to join",stH:'Four steps <span class="met">to kick-off.</span>',
-  exT:"Already a member?",exP:"Every member from the old system re-registers through the same form by <b>December 23, 2026</b>. It's free if your membership runs until <b>May 7, 2027</b> or later.",exB:"Re-register",
+  exT:"Already a member?",exP:"Every member from the old system re-registers through the admin by <b>December 23, 2026</b>. It's free if your membership runs until <b>May 7, 2027</b> or later.",exB:"Re-register",
   fqH:'Questions, <span class="met">answered.</span>'},
 id:{mH1:'Tiketmu ke <span class="gold-t">Overhaul Edition.</span>',mP:"Satu keanggotaan untuk Dzerofour Patch, Dzerofour Launcher, dan semua update selama masa aktif.",
-  mJoin:"Daftar sekarang",mAsk:"Chat admin",mAskMsg:"Halo Admin, saya mau tanya soal Exclusive Member.",m1:"12 bulan",m3:"Satu PC dalam satu waktu",pDur:"12 Bulan",
+  mJoin:"Daftar sekarang",mAsk:"Chat admin",mAskMsg:"Halo Admin, saya mau tanya soal Exclusive Member.",mJoinMsg:"Halo Admin, saya mau daftar Dzerofour Patch Exclusive Member.",exMsg:"Halo Admin, saya member dari sistem lama dan mau daftar ulang.",m1:"12 bulan",m3:"Satu PC dalam satu waktu",pDur:"12 Bulan",
   plEye:"Keanggotaan",plH:'Satu harga. <span class="met">Semua update.</span>',plP:"Bayar untuk 12 bulan, dan semua yang rilis selama masa aktif bisa langsung kamu pasang.",
   nB:"12 bulan",nPrice:"Rp 250.000",per:"/ 12 bulan",nD:"Semua yang kamu butuhkan untuk main Overhaul Edition.",
   nx:"Aplikasi Toolkit dijual terpisah.",nxA:"Lihat toolkit",
   inEye:"Isinya",inH:'Dibangun untuk <span class="met">musim 2026/27.</span>',inP:"Dzerofour Patch, Overhaul Edition 1.0, dipasang dan diperbarui lewat Dzerofour Launcher.",
   stEye:"Cara bergabung",stH:'Empat langkah <span class="met">menuju kick-off.</span>',
-  exT:"Sudah jadi member?",exP:"Semua member dari sistem lama daftar ulang lewat form yang sama paling lambat <b>23 Desember 2026</b>. Gratis bila masa aktif sampai <b>7 Mei 2027</b> atau lebih.",exB:"Daftar ulang",
+  exT:"Sudah jadi member?",exP:"Semua member dari sistem lama daftar ulang lewat admin paling lambat <b>23 Desember 2026</b>. Gratis bila masa aktif sampai <b>7 Mei 2027</b> atau lebih.",exB:"Daftar ulang",
   fqH:'Pertanyaan, <span class="met">terjawab.</span>'}});
 
 /* content lists: edit here */
 const INC=[{en:"Dzerofour Patch · Overhaul Edition 1.0",id:"Dzerofour Patch · Overhaul Edition 1.0"},{en:"A Dzerofour Launcher account",id:"Akun Dzerofour Launcher"},{en:"Every update while you're active",id:"Semua update selama masa aktif"},{en:"Database install and updates from the launcher",id:"Pasang dan update database dari launcher"},{en:"Mod List and one-click add-ons",id:"Mod List dan add-on sekali klik"}];
 const STATS=[[{en:"27,138",id:"27.138"},{en:"Players",id:"Pemain"},{en:"Not a single dummy",id:"Tanpa satu pun pemain dummy"}],["92",{en:"Competitions",id:"Kompetisi"},{en:"31 of them new",id:"31 di antaranya baru"}],[{en:"22,726",id:"22.726"},{en:"Minifaces",id:"Miniface"},{en:"Player photos",id:"Foto pemain"}],["774",{en:"Teams",id:"Tim"},{en:"Clubs and national teams, each with its own badge",id:"Klub dan timnas, masing-masing dengan badge sendiri"}],["4",{en:"Launcher languages",id:"Bahasa launcher"},{en:"English, Indonesian, Portuguese, Spanish",id:"Inggris, Indonesia, Portugis, Spanyol"}],[{en:"±4.9 GB",id:"±4,9 GB"},{en:"Database download",id:"Unduhan database"},{en:"Resumes if interrupted",id:"Bisa dilanjutkan bila terputus"}]];
-const STEPS=[[{en:"Fill in the form",id:"Isi formulir"},{en:"Sign up through the membership form.",id:"Daftar lewat formulir keanggotaan."}],[{en:"Get your account",id:"Terima akun"},{en:"Once your order is approved, the admin sends your launcher account.",id:"Setelah order disetujui, admin mengirim akun launcher-mu."}],[{en:"Sign in",id:"Masuk"},{en:"Sign in to Dzerofour Launcher, one PC at a time.",id:"Login di Dzerofour Launcher, satu PC dalam satu waktu."}],[{en:"Install and play",id:"Pasang dan main"},{en:"Press Install, pick your add-ons in Showcase, then play.",id:"Tekan Pasang, pilih add-on di Showcase, lalu main."}]];
+const STEPS=[[{en:"Message the admin",id:"Chat admin"},{en:"Order on WhatsApp. The admin guides you through payment and sign-up.",id:"Pesan lewat WhatsApp. Admin memandu pembayaran dan pendaftarannya."}],[{en:"Get your account",id:"Terima akun"},{en:"Once your order is approved, the admin sends your launcher account.",id:"Setelah order disetujui, admin mengirim akun launcher-mu."}],[{en:"Sign in",id:"Masuk"},{en:"Sign in to Dzerofour Launcher, one PC at a time.",id:"Login di Dzerofour Launcher, satu PC dalam satu waktu."}],[{en:"Install and play",id:"Pasang dan main"},{en:"Press Install, pick your add-ons in Showcase, then play.",id:"Tekan Pasang, pilih add-on di Showcase, lalu main."}]];
 const FAQ=[
-[{en:"How do I get Dzerofour Patch?",id:"Bagaimana cara mendapatkan Dzerofour Patch?"},{en:"Become an Exclusive Member through the sign-up form. Once your order is approved, the admin sends your launcher account. Sign in to Dzerofour Launcher and press Install.",id:"Jadi Exclusive Member lewat form pendaftaran. Setelah order disetujui, admin mengirim akun launcher. Login di Dzerofour Launcher, lalu tekan Pasang."}],
+[{en:"How do I get Dzerofour Patch?",id:"Bagaimana cara mendapatkan Dzerofour Patch?"},{en:"Message the admin on WhatsApp to become an Exclusive Member. Once your order is approved, the admin sends your launcher account. Sign in to Dzerofour Launcher and press Install.",id:"Chat admin lewat WhatsApp untuk jadi Exclusive Member. Setelah order disetujui, admin mengirim akun launcher. Login di Dzerofour Launcher, lalu tekan Pasang."}],
 [{en:"Are the toolkit apps included?",id:"Apakah aplikasi Toolkit termasuk?"},{en:"No. The toolkit apps are sold separately with a personal licence: one account, one PC at a time.",id:"Tidak. Aplikasi Toolkit dijual terpisah dengan lisensi pribadi: satu akun, satu PC dalam satu waktu."}],
 [{en:"How many PCs can I use?",id:"Bisa dipakai di berapa PC?"},{en:"One account signs in on one PC at a time.",id:"Satu akun login di satu PC dalam satu waktu."}],
-[{en:"I'm an existing member. Do I need to re-register?",id:"Saya member lama. Perlu daftar ulang?"},{en:"Yes. Every member from the old system fills in the same form by December 23, 2026. It's free if your membership runs until May 7, 2027 or later.",id:"Ya. Semua member dari sistem lama mengisi form yang sama paling lambat 23 Desember 2026. Gratis bila masa aktif sampai 7 Mei 2027 atau lebih."}],
+[{en:"I'm an existing member. Do I need to re-register?",id:"Saya member lama. Perlu daftar ulang?"},{en:"Yes. Every member from the old system re-registers through the admin by December 23, 2026. It's free if your membership runs until May 7, 2027 or later.",id:"Ya. Semua member dari sistem lama daftar ulang lewat admin paling lambat 23 Desember 2026. Gratis bila masa aktif sampai 7 Mei 2027 atau lebih."}],
 [{en:"The launcher shows a DZ-xx code. What does it mean?",id:"Launcher menampilkan kode DZ-xx. Apa artinya?"},{en:"It's a problem code. Message the admin on WhatsApp with the code so you can be helped right away.",id:"Itu kode kendala. Chat admin lewat WhatsApp dan sebutkan kodenya supaya bisa langsung dibantu."}]];
 
 const draw=()=>{
