@@ -14,10 +14,10 @@
 <script>
 /* Old pages of the previous site move to the matching part of the new homepage. */
 (function(){
-  var p=location.pathname.replace(/\/+$/,"").toLowerCase();
-  var map={"/membership.html":"member.html","/membership":"member.html","/member":"member.html","/progress.html":"patchoverhaul.html","/progress":"patchoverhaul.html","/patch":"patchoverhaul.html","/patch.html":"patchoverhaul.html",
+  var p=location.pathname.replace(/\/+$/,"").toLowerCase().replace(/^\/dzerofour(?=\/|$)/,"");   // /dzerofour/ = the old site, now closed
+  var map={"":"","/membership.html":"member.html","/membership":"member.html","/member":"member.html","/progress.html":"patchoverhaul.html","/progress":"patchoverhaul.html","/patch":"patchoverhaul.html","/patch.html":"patchoverhaul.html",
     "/tools.html":"toolkit.html","/tools":"toolkit.html","/tool.html":"toolkit.html","/tool":"toolkit.html","/toolkit":"toolkit.html",
-    "/database":"database.html","/competitions.html":"database.html","/competitions":"database.html",
+    "/database":"database.html","/database.html":"database.html","/competitions.html":"database.html","/competitions":"database.html",
     "/showcase.html":"","/showcase":"","/index.html":""};
   if(Object.prototype.hasOwnProperty.call(map,p)) location.replace("/"+map[p]);
 })();
